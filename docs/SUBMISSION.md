@@ -2,6 +2,12 @@
 
 Track: **Theme: Rethinking Waste**
 
+Links (paste into Devpost):
+- Live demo: https://whale.deployxa.online
+- Code: https://github.com/Anurag-S1ngh/whale
+- API docs: https://whale-api.deployxa.online/docs
+- Video: _add after recording_
+
 Tagline: *Bake to demand, not to habit. Whale cut a real bakery's waste by 50% in replay while turning fewer customers away.*
 
 ---
