@@ -3,7 +3,8 @@ import Link from "next/link";
 import data from "@/data/backtest.json";
 import type { Backtest, PolicyKey } from "@/lib/types";
 import { eur, int, kg, pct, productName } from "@/lib/format";
-import { CountUp } from "@/components/CountUp";
+import { RollingNumber } from "@/components/motion/RollingNumber";
+import { Tilt } from "@/components/motion/Tilt";
 import { PageHero } from "@/components/PageHero";
 import { CalibrationChart, FrontierChart, WeeklyChart } from "./Charts";
 
@@ -38,7 +39,7 @@ export default function ImpactPage() {
 
   return (
     <>
-      <PageHero eyebrow="The evidence" title="Six months of real sales, replayed">
+      <PageHero eyebrow="The evidence" title="Six months of real sales, replayed" cast={[2, 1]}>
         <p>
           The model was trained on Jan 2021 to Mar 2022 and never saw the {bt.open_days} days below ({bt.test_period[0]}{" "}
           to {bt.test_period[1]}, {bt.products.length} products). Each policy decides how much to bake. Then real demand
@@ -46,45 +47,42 @@ export default function ImpactPage() {
         </p>
       </PageHero>
 
-      <div className="mx-auto max-w-7xl px-5 pb-24 md:px-8">
-        <dl className="-mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Stat tone="forest" delay={0} label="Waste cut vs habit" value={h.waste_cut_pct} format="pct" />
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" aria-label="Headline results">
+          <Stat tone="bg-green-soft" delay={0} label="Waste cut vs habit" value={pct(h.waste_cut_pct)} />
           <Stat
-            tone="charcoal"
-            delay={100}
+            tone="bg-yellow-soft"
+            delay={80}
             label="Food saved per week"
-            value={h.waste_kg_per_week}
-            format="kg"
+            value={kg(h.waste_kg_per_week)}
             sub={`${int(h.waste_units_per_week)} items`}
           />
           <Stat
-            tone="aqua"
-            delay={200}
+            tone="bg-blue-soft"
+            delay={160}
             label="CO₂e avoided per week"
-            value={h.co2_kg_per_week}
-            format="kg"
+            value={kg(h.co2_kg_per_week)}
             sub="at 1.3 kg CO₂e per kg bread"
           />
           <Stat
-            tone="charcoal"
-            delay={300}
+            tone="bg-red-soft"
+            delay={240}
             label="Extra profit per week"
-            value={h.profit_gain_eur_per_week}
-            format="eur"
+            value={eur(h.profit_gain_eur_per_week)}
             sub={`demand met ${pct(h.fill_rate_habit)} → ${pct(h.fill_rate_proof)}`}
           />
-        </dl>
+        </ul>
 
         <Section id="policies" title="Every policy, same days">
-          <div className="sheet overflow-x-auto">
+          <div className="ui overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
-              <thead className="text-sm text-body">
+              <thead className="text-[13px] whitespace-nowrap text-body">
                 <tr>
-                  <th className="px-4 py-3 text-left font-semibold">Policy</th>
-                  <th className="px-3 py-3 text-right font-semibold">Waste</th>
-                  <th className="px-3 py-3 text-right font-semibold">Demand met</th>
-                  <th className="px-3 py-3 text-right font-semibold">Product-days with a miss</th>
-                  <th className="px-3 py-3 text-right font-semibold">Profit</th>
+                  <th className="px-4 py-3 text-left font-medium">Policy</th>
+                  <th className="px-3 py-3 text-right font-medium">Waste</th>
+                  <th className="px-3 py-3 text-right font-medium">Demand met</th>
+                  <th className="px-3 py-3 text-right font-medium">Product-days with a miss</th>
+                  <th className="px-3 py-3 text-right font-medium">Profit</th>
                 </tr>
               </thead>
               <tbody>
@@ -92,10 +90,10 @@ export default function ImpactPage() {
                   const m = bt.policies[key];
                   const best = key === "proof_replan";
                   return (
-                    <tr key={key} className={`border-t border-line ${best ? "bg-[#dcf2c8]" : ""}`}>
+                    <tr key={key} className={`border-t border-line ${best ? "bg-green-soft/70" : ""}`}>
                       <td className="px-4 py-3">
-                        <div className={best ? "font-semibold" : ""}>{name}</div>
-                        <div className="text-xs text-body">{what}</div>
+                        <div className={best ? "font-medium" : ""}>{name}</div>
+                        <div className="text-[13px] text-body">{what}</div>
                       </td>
                       <td className="num px-3 py-3 text-right">{kg(m.waste_kg)}</td>
                       <td className="num px-3 py-3 text-right">{pct(m.fill_rate, 1)}</td>
@@ -107,14 +105,14 @@ export default function ImpactPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 max-w-3xl leading-relaxed text-body">
+          <p className="mx-auto mt-6 max-w-[640px] text-center text-body">
             Baking less always cuts waste, so waste alone proves nothing. The plain forecast wastes little because it
             runs out on {pct(bt.policies.plain.stockout_rate)} of product-days. Proof is the only policy that cuts waste{" "}
             <em>and</em> turns fewer customers away than the habit: {int(bt.policies.proof_replan.lost_sales_units)}{" "}
             missed sales instead of {int(habit.lost_sales_units)} (
             {pct(1 - bt.policies.proof_replan.lost_sales_units / habit.lost_sales_units)} fewer).
           </p>
-          <p className="mt-3 max-w-3xl leading-relaxed text-body">
+          <p className="mx-auto mt-3 max-w-[640px] text-center text-body">
             One honest trade-off: Proof runs out on slightly more product-days (
             {pct(bt.policies.proof_replan.stockout_rate)} vs {pct(habit.stockout_rate)}). It bakes lean, so it often
             sells the last croissant late in the day. The habit runs out less often, but when it misses, it misses big:
@@ -123,40 +121,44 @@ export default function ImpactPage() {
         </Section>
 
         <Section id="frontier" title="Less waste at every level of service">
-          <p className="mb-6 max-w-3xl text-lg leading-relaxed text-body">
+          <p className="mx-auto mb-8 max-w-[560px] text-center text-body">
             Each curve turns one knob: the habit&apos;s buffer, or how cautious Proof is. Lower and further right is
             better. At the habit&apos;s level of service, the one-bake version already needs about{" "}
             {kg(bt.frontier.proof.length ? interpWaste(bt, habit.fill_rate) : 0)} of waste instead of{" "}
             {kg(habit.waste_kg)}. Baking in waves moves the whole curve: even its leanest setting meets more demand than
             the habit does.
           </p>
-          <div className="sheet p-4 md:p-6">
-            <FrontierChart bt={bt} />
+          <div className="card p-3 md:p-4">
+            <div className="ui p-3 md:p-5">
+              <FrontierChart bt={bt} />
+            </div>
           </div>
         </Section>
 
         <Section id="weekly" title="Week by week">
-          <p className="mb-6 max-w-3xl text-lg leading-relaxed text-body">
+          <p className="mx-auto mb-8 max-w-[560px] text-center text-body">
             Watch late August. The town&apos;s summer rush ends, but a baker going by the last four weeks keeps baking
             for crowds that have left. Proof reads the change within days, and its waste stays flat all season.
           </p>
-          <div className="sheet p-4 md:p-6">
-            <WeeklyChart bt={bt} />
+          <div className="card p-3 md:p-4">
+            <div className="ui p-3 md:p-5">
+              <WeeklyChart bt={bt} />
+            </div>
           </div>
         </Section>
 
         <Section id="sensitivity" title="What if our assumptions are wrong?">
-          <p className="mb-6 max-w-3xl text-lg leading-relaxed text-body">
+          <p className="mx-auto mb-8 max-w-[560px] text-center text-body">
             Two numbers aren&apos;t in the data: what an item costs to bake, and how big a buffer the baker really uses.
             We varied both. {allWin ? "Proof wins on waste, demand met and profit in every cell." : "Results below."}
           </p>
-          <div className="sheet overflow-x-auto">
+          <div className="ui overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
-              <thead className="text-sm text-body">
+              <thead className="text-[13px] whitespace-nowrap text-body">
                 <tr>
-                  <th className="px-4 py-3 text-left font-semibold">Cost to bake ↓ · Habit buffer →</th>
+                  <th className="px-4 py-3 text-left font-medium">Cost to bake ↓ · Habit buffer →</th>
                   {buffers.map((b) => (
-                    <th key={b} className="num px-3 py-3 text-right font-semibold">
+                    <th key={b} className="num px-3 py-3 text-right font-medium">
                       +{Math.round(b * 100)}%
                     </th>
                   ))}
@@ -171,8 +173,8 @@ export default function ImpactPage() {
                       const cut = 1 - s.proof_waste_kg / s.habit_waste_kg;
                       return (
                         <td key={b} className="num px-3 py-3 text-right">
-                          <div className="text-forest font-semibold">−{pct(cut)} waste</div>
-                          <div className="text-xs text-body">
+                          <div className="font-medium text-green-ink">−{pct(cut)} waste</div>
+                          <div className="text-[13px] text-body">
                             +{((s.proof_fill_rate - s.habit_fill_rate) * 100).toFixed(1)} pts met ·{" "}
                             {eur((s.proof_profit_eur - s.habit_profit_eur) / bt.weeks)}/wk
                           </div>
@@ -187,28 +189,30 @@ export default function ImpactPage() {
         </Section>
 
         <Section id="calibration" title="Can the forecast's ranges be trusted?">
-          <p className="mb-6 max-w-3xl text-lg leading-relaxed text-body">
+          <p className="mx-auto mb-8 max-w-[560px] text-center text-body">
             If the forecast says demand will be below X on 80% of days, it should be. Proof&apos;s ranges sit close to
             the diagonal. A model trained on raw sales sits below it: it learned that demand stops when the shelf is
             empty, and systematically under-bakes. We detected sell-outs on {pct(bt.censoring.stockout_days_share)} of
             product-days in this period.
           </p>
-          <div className="sheet p-4 md:p-6">
-            <CalibrationChart bt={bt} />
+          <div className="card p-3 md:p-4">
+            <div className="ui p-3 md:p-5">
+              <CalibrationChart bt={bt} />
+            </div>
           </div>
         </Section>
 
         <Section id="products" title="Product by product">
-          <div className="sheet overflow-x-auto">
+          <div className="ui overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
-              <thead className="text-sm text-body">
+              <thead className="text-[13px] whitespace-nowrap text-body">
                 <tr>
-                  <th className="px-4 py-3 text-left font-semibold">Product</th>
-                  <th className="px-3 py-3 text-right font-semibold">Price</th>
-                  <th className="px-3 py-3 text-right font-semibold">Binned, habit</th>
-                  <th className="px-3 py-3 text-right font-semibold">Binned, Proof</th>
-                  <th className="px-3 py-3 text-right font-semibold">Missed, habit</th>
-                  <th className="px-3 py-3 text-right font-semibold">Missed, Proof</th>
+                  <th className="px-4 py-3 text-left font-medium">Product</th>
+                  <th className="px-3 py-3 text-right font-medium">Price</th>
+                  <th className="px-3 py-3 text-right font-medium">Binned, habit</th>
+                  <th className="px-3 py-3 text-right font-medium">Binned, Proof</th>
+                  <th className="px-3 py-3 text-right font-medium">Missed, habit</th>
+                  <th className="px-3 py-3 text-right font-medium">Missed, Proof</th>
                 </tr>
               </thead>
               <tbody className="num">
@@ -218,13 +222,13 @@ export default function ImpactPage() {
                     <td className="px-3 py-2 text-right">{eur(p.price, 2)}</td>
                     <td className="px-3 py-2 text-right">{int(p.habit_waste)}</td>
                     <td
-                      className={`px-3 py-2 text-right ${p.proof_waste <= p.habit_waste ? "text-forest" : "text-danger"}`}
+                      className={`px-3 py-2 text-right ${p.proof_waste <= p.habit_waste ? "text-green-ink" : "text-red-ink"}`}
                     >
                       {int(p.proof_waste)}
                     </td>
                     <td className="px-3 py-2 text-right">{int(p.habit_lost)}</td>
                     <td
-                      className={`px-3 py-2 text-right ${p.proof_lost <= p.habit_lost ? "text-forest" : "text-danger"}`}
+                      className={`px-3 py-2 text-right ${p.proof_lost <= p.habit_lost ? "text-green-ink" : "text-red-ink"}`}
                     >
                       {int(p.proof_lost)}
                     </td>
@@ -233,9 +237,9 @@ export default function ImpactPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-5 text-body">
+          <p className="mt-6 text-center text-body">
             Assumptions and limits are on the{" "}
-            <Link href="/method" className="link text-forest">
+            <Link href="/method" className="link">
               Method
             </Link>{" "}
             page.
@@ -259,43 +263,36 @@ function interpWaste(bt: Backtest, fill: number) {
   return pts[pts.length - 1].waste_kg;
 }
 
-const TONES = {
-  forest: { card: "on-dark bg-forest", label: "text-white/85", value: "text-bright", sub: "text-white/80" },
-  charcoal: { card: "on-dark bg-charcoal", label: "text-white/85", value: "text-bright", sub: "text-white/80" },
-  aqua: { card: "bg-aqua", label: "text-ink", value: "text-forest", sub: "text-ink" },
-} as const;
-
 function Stat({
   label,
   value,
-  format,
   sub,
   tone,
   delay,
 }: {
   label: string;
-  value: number;
-  format: "pct" | "kg" | "eur";
+  value: string;
   sub?: string;
-  tone: keyof typeof TONES;
+  tone: string;
   delay: number;
 }) {
-  const t = TONES[tone];
   return (
-    <div className={`rise rounded-[28px] p-7 ${t.card}`} style={{ animationDelay: `${delay}ms` }}>
-      <dt className={`font-semibold ${t.label}`}>{label}</dt>
-      <dd className={`mt-3 text-[48px] ${t.value}`}>
-        <CountUp value={value} format={format} className="figure" />
-      </dd>
-      {sub && <dd className={`mt-2 text-sm font-semibold ${t.sub}`}>{sub}</dd>}
-    </div>
+    <li className="pop" style={{ animationDelay: `${delay}ms` }}>
+      <Tilt className="card h-full px-3 py-5 text-center sm:p-6">
+        <p className="text-body">{label}</p>
+        <p className={`mx-auto mt-3 inline-flex rounded-full px-3 py-2 sm:px-4 ${tone}`}>
+          <RollingNumber text={value} className="figure text-[28px] text-ink sm:text-[40px]" />
+        </p>
+        {sub && <p className="mt-2 text-[13px] text-body">{sub}</p>}
+      </Tilt>
+    </li>
   );
 }
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-20 md:mt-28">
-      <h2 id={id} className="display mb-6 max-w-4xl text-[clamp(2.25rem,5vw,3.75rem)] text-balance text-ink">
+    <section aria-labelledby={id} className="mt-24 md:mt-32">
+      <h2 id={id} className="heading mx-auto mb-4 max-w-3xl text-center text-[clamp(2rem,4.2vw,2.75rem)] text-balance">
         {title}
       </h2>
       {children}

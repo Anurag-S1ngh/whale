@@ -14,13 +14,13 @@ import {
 import type { Backtest } from "@/lib/types";
 
 const axis = { fontSize: 12, fill: "var(--body)" };
-const tooltipStyle = { background: "#fff", border: "1px solid var(--line)", borderRadius: 12, fontSize: 12 };
+const tooltipStyle = { background: "#fff", border: "none", borderRadius: 14, fontSize: 12, boxShadow: "var(--shadow-soft)" };
 
 export function FrontierChart({ bt }: { bt: Backtest }) {
   const series = [
-    { key: "habit", name: "Baker's habit (buffer −20% to +50%)", color: "var(--muted)", dash: "4 3" },
-    { key: "proof", name: "Proof, one bake at opening", color: "var(--teal)", dash: undefined },
-    { key: "proof_replan", name: "Proof, bakes in waves", color: "var(--forest)", dash: undefined },
+    { key: "habit", name: "Baker's habit (buffer −20% to +50%)", color: "var(--faint)", dash: "4 3" },
+    { key: "proof", name: "Proof, one bake at opening", color: "#e0a93a", dash: undefined },
+    { key: "proof_replan", name: "Proof, bakes in waves", color: "var(--blue-ink)", dash: undefined },
   ] as const;
   const h = bt.policies.habit;
   const p = bt.policies.proof_replan;
@@ -64,7 +64,7 @@ export function FrontierChart({ bt }: { bt: Backtest }) {
             />
           ))}
           <ReferenceDot x={h.fill_rate} y={h.waste_kg} r={6} fill="#fff" stroke="var(--ink)" strokeWidth={2} />
-          <ReferenceDot x={p.fill_rate} y={p.waste_kg} r={6} fill="var(--bright)" stroke="var(--forest)" strokeWidth={3} />
+          <ReferenceDot x={p.fill_rate} y={p.waste_kg} r={6} fill="var(--blue)" stroke="var(--ink)" strokeWidth={3} />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -81,8 +81,8 @@ export function WeeklyChart({ bt }: { bt: Backtest }) {
           <YAxis tick={axis} tickFormatter={(v) => `${v} kg`} />
           <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${Math.round(Number(v))} kg`} />
           <Legend wrapperStyle={{ fontSize: 12 }} />
-          <Line dataKey="habit" name="Baker's habit" stroke="var(--muted)" strokeDasharray="4 3" dot={false} isAnimationActive={false} />
-          <Line dataKey="proof_replan" name="Proof" stroke="var(--forest)" strokeWidth={3} dot={false} isAnimationActive={false} />
+          <Line dataKey="habit" name="Baker's habit" stroke="var(--faint)" strokeDasharray="4 3" dot={false} isAnimationActive={false} />
+          <Line dataKey="proof_replan" name="Proof" stroke="var(--blue-ink)" strokeWidth={3} dot={false} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -112,9 +112,9 @@ export function CalibrationChart({ bt }: { bt: Backtest }) {
           <YAxis domain={[0, 1]} tick={axis} tickFormatter={(v) => `${Math.round(v * 100)}%`} />
           <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${(Number(v) * 100).toFixed(1)}%`} />
           <Legend wrapperStyle={{ fontSize: 12, paddingTop: 16 }} />
-          <Line dataKey="ideal" name="Perfectly calibrated" stroke="#b9c2b1" dot={false} isAnimationActive={false} />
-          <Line dataKey="naive" name="Trained on raw sales" stroke="var(--muted)" strokeDasharray="4 3" dot={false} isAnimationActive={false} />
-          <Line dataKey="corrected" name="Proof (sell-outs corrected)" stroke="var(--forest)" strokeWidth={3} dot={false} isAnimationActive={false} />
+          <Line dataKey="ideal" name="Perfectly calibrated" stroke="var(--line)" dot={false} isAnimationActive={false} />
+          <Line dataKey="naive" name="Trained on raw sales" stroke="var(--faint)" strokeDasharray="4 3" dot={false} isAnimationActive={false} />
+          <Line dataKey="corrected" name="Proof (sell-outs corrected)" stroke="var(--blue-ink)" strokeWidth={3} dot={false} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>

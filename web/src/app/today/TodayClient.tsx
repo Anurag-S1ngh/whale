@@ -5,7 +5,8 @@ import { ApiUnreachable, getDay, getDays } from "@/lib/api";
 import type { DayInfo, DayItem, DayPlan } from "@/lib/types";
 import { hourLabel, int, productName } from "@/lib/format";
 import { ApiDown } from "@/components/ApiDown";
-import { CountUp } from "@/components/CountUp";
+import { RollingNumber } from "@/components/motion/RollingNumber";
+import { PlayIcon } from "@/components/Nav";
 import { PageHero } from "@/components/PageHero";
 import { WhyPanel } from "./WhyPanel";
 
@@ -111,6 +112,7 @@ export function TodayClient() {
     <>
       <PageHero
         eyebrow="Replay of a real day"
+        cast={[0, 3]}
         title={plan ? `${plan.weekday}, ${formatDate(plan.date)}` : "Loading…"}
         actions={
           <div className="flex items-center gap-2">
@@ -128,7 +130,7 @@ export function TodayClient() {
                 setHour(7);
                 setPlaying(false);
               }}
-              className="num h-11 rounded-full border-2 border-forest bg-white px-4 text-[15px] font-semibold text-forest"
+              className="num min-h-11 rounded-full bg-cream px-4 text-[15px] font-medium text-ink sm:min-h-10"
             >
               {days.map((d) => (
                 <option key={d.date} value={d.date}>
@@ -156,18 +158,19 @@ export function TodayClient() {
 
       <div className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-14">
         {/* Clock */}
-        <div className="on-dark rounded-[32px] bg-charcoal p-6 text-white md:p-7">
+        <div className="card p-5 md:p-6">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <button
               onClick={() => {
                 if (clock >= closed) setHour(7);
                 setPlaying((p) => !p);
               }}
-              className="pill pill-bright min-w-28"
+              className="pill pill-primary min-w-28"
             >
+              {!playing && <PlayIcon />}
               {playing ? "Pause" : clock >= closed ? "Replay" : "Play day"}
             </button>
-            <div className="figure w-36 text-5xl text-bright" aria-live="polite">
+            <div className="figure w-32 text-[44px] text-ink" aria-live="polite">
               {isClosed ? "Closed" : hourLabel(clock)}
             </div>
             <div className="min-w-0 flex-1 basis-64">
@@ -187,10 +190,10 @@ export function TodayClient() {
                 }}
                 className="h-11 w-full"
               />
-              <div className="num flex justify-between gap-2 text-xs font-semibold text-white/80">
+              <div className="num flex justify-between gap-2 text-[13px] text-body">
                 <span>07:00 open</span>
                 {plan?.checks.slice(1).map((c) => (
-                  <span key={c} className={clock >= c ? "text-bright" : ""}>
+                  <span key={c} className={clock >= c ? "font-medium text-ink" : ""}>
                     {hourLabel(c)} check
                   </span>
                 ))}
@@ -199,7 +202,7 @@ export function TodayClient() {
             </div>
           </div>
           {plan?.checks.includes(clock) && !isClosed && (
-            <p className="mt-4 font-semibold text-bright">
+            <p className="pop mt-4 inline-block rounded-[18px] rounded-bl-md bg-white px-4 py-2.5 text-ink shadow-soft">
               {clock === 7
                 ? "Opening bake: enough for the morning, not the whole day."
                 : `${hourLabel(clock)} check: Proof compares sales so far with the forecast and bakes more only where the day is running hot.`}
@@ -209,41 +212,41 @@ export function TodayClient() {
 
         <div className="mt-4 grid items-start gap-4 lg:grid-cols-[1.35fr_1fr]">
           {/* Bake sheet */}
-          <section aria-labelledby="sheet" className={`sheet overflow-hidden transition-opacity ${loading ? "opacity-60" : ""}`}>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 px-6 pt-6 pb-4">
-              <h2 id="sheet" className="text-[22px] font-semibold text-ink">
+          <section aria-labelledby="sheet" className={`card min-w-0 p-3 transition-opacity md:p-4 ${loading ? "opacity-60" : ""}`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 px-3 pt-2 pb-4">
+              <h2 id="sheet" className="heading text-[22px]">
                 Bake sheet
               </h2>
               <span className="text-sm text-body">Select a product to see why</span>
             </div>
-            <div className="max-h-[600px] overflow-auto lg:max-h-[1010px]">
+            <div className="ui max-h-[600px] overflow-auto lg:max-h-[1000px]">
               <table className="w-full min-w-[560px] text-sm">
-                <thead className="sticky top-0 z-10 bg-surface text-xs text-body">
+                <thead className="sticky top-0 z-10 bg-white text-[13px] whitespace-nowrap text-body">
                   <tr className="border-b border-line">
-                    <th className="sticky left-0 bg-surface px-6 py-2 text-left font-semibold">Product</th>
+                    <th className="sticky left-0 bg-white px-5 py-3 text-left font-medium">Product</th>
                     {plan?.checks.map((c) => (
-                      <th key={c} className="num px-2 py-2 text-right font-semibold">
+                      <th key={c} className="num px-2 py-3 text-right font-medium">
                         {hourLabel(c)}
                       </th>
                     ))}
-                    <th className="px-2 py-2 text-right font-semibold">Sold</th>
-                    <th className="px-2 py-2 text-right font-semibold">On shelf</th>
-                    <th className="px-6 py-2 text-left font-semibold">Status</th>
+                    <th className="px-2 py-3 text-right font-medium">Sold</th>
+                    <th className="px-2 py-3 text-right font-medium">On shelf</th>
+                    <th className="px-5 py-3 text-left font-medium">Status</th>
                   </tr>
                 </thead>
                 <tbody>
                   {live?.map(({ it, s }) => {
                     const active = item?.article === it.article;
-                    const rowBg = active ? "bg-[#dcf2c8]" : "bg-surface";
+                    const rowBg = active ? "bg-yellow-soft" : "bg-white";
                     return (
                       <tr
                         key={it.article}
                         onClick={() => setSelected(it.article)}
-                        className={`cursor-pointer border-b border-line/70 ${rowBg}`}
+                        className={`cursor-pointer border-t border-line ${rowBg} ${active ? "" : "hover:bg-cream-2"}`}
                       >
-                        <td className={`sticky left-0 px-6 py-2.5 ${rowBg}`}>
+                        <td className={`sticky left-0 px-5 py-2.5 ${rowBg}`}>
                           <button
-                            className="min-h-6 text-left font-semibold text-ink"
+                            className="min-h-8 text-left font-medium text-ink"
                             onClick={() => setSelected(it.article)}
                             aria-pressed={active}
                           >
@@ -257,11 +260,11 @@ export function TodayClient() {
                           return (
                             <td key={c} className="num px-2 py-2.5 text-right">
                               {!shown ? (
-                                <span className="text-muted" aria-label="not yet">
+                                <span className="text-faint" aria-label="not yet">
                                   ·
                                 </span>
                               ) : v > 0 ? (
-                                <span className={c === clock ? "font-bold text-forest" : "text-ink"}>
+                                <span className={c === clock ? "inline-block rounded-full bg-blue-soft px-2 font-medium text-blue-ink" : "text-ink"}>
                                   {c === 7 ? int(v) : `+${int(v)}`}
                                 </span>
                               ) : (
@@ -274,7 +277,7 @@ export function TodayClient() {
                         <td className="num px-2 py-2.5 text-right text-ink">
                           {isClosed ? int(it.proof.waste) : int(s.shelf)}
                         </td>
-                        <td className="px-6 py-2.5">
+                        <td className="px-5 py-2.5">
                           <Status s={s} closed={isClosed} it={it} justChecked={plan!.checks.includes(clock)} />
                         </td>
                       </tr>
@@ -285,11 +288,11 @@ export function TodayClient() {
             </div>
           </section>
 
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {item && plan && <WhyPanel item={item} plan={plan} clock={clock} closed={isClosed} />}
 
-            <section className="on-dark rounded-[32px] bg-forest p-7 text-white" aria-labelledby="settings">
-              <h2 id="settings" className="text-[22px] font-semibold text-bright">
+            <section className="card p-6" aria-labelledby="settings">
+              <h2 id="settings" className="heading text-[22px]">
                 Your economics
               </h2>
               <Slider
@@ -321,14 +324,14 @@ export function TodayClient() {
         {plan && (
           <section
             aria-labelledby="eod"
-            className={`mt-4 rounded-[32px] p-7 md:p-8 ${isClosed ? "rise on-dark bg-forest text-white" : "sheet"}`}
+            className={`card mt-4 p-6 md:p-8 ${isClosed ? "pop" : ""}`}
           >
-            <h2 id="eod" className={`text-[22px] font-semibold ${isClosed ? "text-bright" : "text-ink"}`}>
+            <h2 id="eod" className="heading text-[22px]">
               {isClosed ? "End of day" : "At closing"}
-              {!isClosed && <span className="ml-2 text-sm font-normal text-body">play the day to reveal</span>}
+              {!isClosed && <span className="ml-2 font-sans text-[13px] text-body">play the day to reveal</span>}
             </h2>
             {isClosed ? (
-              <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 <Compare
                   label="Binned"
                   habit={`${int(plan.totals.habit.waste_units)} items · ${Math.round(plan.totals.habit.waste_kg)} kg`}
@@ -383,13 +386,13 @@ function Status({
 
 function Badge({ tone, children }: { tone: "good" | "action" | "danger" | "muted"; children: React.ReactNode }) {
   const cls = {
-    good: "bg-bright/60 text-forest",
-    action: "bg-forest text-bright",
-    danger: "bg-danger-soft text-danger",
-    muted: "bg-white text-body",
+    good: "bg-green-soft text-green-ink",
+    action: "bg-black text-white",
+    danger: "bg-red-soft text-red-ink",
+    muted: "bg-cream text-body",
   }[tone];
   return (
-    <span className={`inline-block whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${cls}`}>{children}</span>
+    <span className={`inline-block whitespace-nowrap rounded-full px-3 py-1 text-[13px] font-medium ${cls}`}>{children}</span>
   );
 }
 
@@ -409,15 +412,17 @@ function Compare({
   neutral?: boolean;
 }) {
   return (
-    <div className="rounded-3xl bg-white/8 p-5">
-      <p className="font-semibold text-white/85">{label}</p>
-      <p className="num mt-1 text-sm text-white/85">Habit {habit}</p>
-      <p className="mt-4 text-sm font-semibold text-white/85">Proof</p>
-      <p className="mt-1">
-        <span className={`figure text-[44px] ${neutral || better ? "text-bright" : "text-[#ffb3a6]"}`}>
-          <CountUp value={proof} />
+    <div className="ui p-5">
+      <p className="font-medium text-ink">{label}</p>
+      <p className="num mt-1 text-[13px] text-body">Habit {habit}</p>
+      <p className="mt-4 text-[13px] text-body">Proof</p>
+      <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
+        <span
+          className={`inline-flex rounded-full px-3 py-1 ${neutral ? "bg-cream" : better ? "bg-green-soft" : "bg-red-soft"}`}
+        >
+          <RollingNumber text={int(proof)} className="figure text-[36px] text-ink" />
         </span>
-        {proofSuffix && <span className="ml-1 text-sm font-semibold text-white/85">{proofSuffix}</span>}
+        {proofSuffix && <span className="text-[13px] text-body">{proofSuffix}</span>}
       </p>
     </div>
   );
@@ -436,9 +441,11 @@ function Slider(props: {
 }) {
   return (
     <div className="mt-5">
-      <div className="flex justify-between gap-3 text-sm font-semibold">
-        <label htmlFor={props.id}>{props.label}</label>
-        <span className="figure text-lg text-bright">{props.display}</span>
+      <div className="flex justify-between gap-3">
+        <label htmlFor={props.id} className="font-medium text-ink">
+          {props.label}
+        </label>
+        <span className="figure rounded-full bg-white px-3 py-1 text-base text-ink">{props.display}</span>
       </div>
       <input
         id={props.id}
@@ -450,7 +457,7 @@ function Slider(props: {
         onChange={(e) => props.onChange(Number(e.target.value))}
         className="mt-1 h-11 w-full"
       />
-      {props.hint && <p className="text-sm text-white/80">{props.hint}</p>}
+      {props.hint && <p className="text-[13px] text-body">{props.hint}</p>}
     </div>
   );
 }

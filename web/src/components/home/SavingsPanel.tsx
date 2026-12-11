@@ -1,18 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { CountUp } from "@/components/CountUp";
+import { RollingNumber } from "@/components/motion/RollingNumber";
 
-type Totals = { kg: number; items: number; co2: number; eur: number };
+type Totals = { kg: string; items: string; co2: string; eur: string };
 
-/** White calculator panel: switch the savings between per week and the whole replay period. */
+/** Interface fragment: switch the savings between per week and the whole replay period. */
 export function SavingsPanel({ perWeek, total, days }: { perWeek: Totals; total: Totals; days: number }) {
   const [mode, setMode] = useState<"week" | "total">("week");
   const t = mode === "week" ? perWeek : total;
 
   return (
-    <div className="panel p-5">
-      <div role="radiogroup" aria-label="Period" className="inline-flex rounded-full bg-surface p-1">
+    <div className="ui p-4">
+      <div role="radiogroup" aria-label="Period" className="flex rounded-full bg-cream p-1">
         {(
           [
             ["week", "Per week"],
@@ -25,39 +25,38 @@ export function SavingsPanel({ perWeek, total, days }: { perWeek: Totals; total:
             role="radio"
             aria-checked={mode === k}
             onClick={() => setMode(k)}
-            className={`min-h-9 rounded-full px-4 text-sm font-semibold transition-colors ${
-              mode === k ? "bg-forest text-bright" : "text-forest hover:bg-tint"
-            }`}
+            className={`pill min-h-10 flex-1 px-3 text-sm ${mode === k ? "bg-white text-ink shadow-soft" : "text-body"}`}
           >
             {label}
           </button>
         ))}
       </div>
-
-      <p className="mt-4 text-sm font-semibold text-body">Food saved</p>
-      <p className="mt-1 text-[44px] text-forest">
-        <CountUp key={`kg-${mode}`} value={t.kg} format="kg" className="figure" />
-      </p>
-      <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-line pt-4 text-sm">
-        <div>
-          <dt className="text-body">Items</dt>
+      <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
+        <div className="rounded-2xl bg-cream-2 px-1 py-3">
+          <dt className="text-[13px] text-body">Items</dt>
           <dd className="figure mt-1 text-lg text-ink">
-            <CountUp key={`i-${mode}`} value={t.items} />
+            <RollingNumber text={t.items} />
           </dd>
         </div>
-        <div>
-          <dt className="text-body">CO₂e</dt>
+        <div className="rounded-2xl bg-cream-2 px-1 py-3">
+          <dt className="text-[13px] text-body">CO₂e</dt>
           <dd className="figure mt-1 text-lg text-ink">
-            <CountUp key={`c-${mode}`} value={t.co2} format="kg" />
+            <RollingNumber text={t.co2} />
           </dd>
         </div>
-        <div>
-          <dt className="text-body">Profit</dt>
+        <div className="rounded-2xl bg-cream-2 px-1 py-3">
+          <dt className="text-[13px] text-body">Profit</dt>
           <dd className="figure mt-1 text-lg text-ink">
-            <CountUp key={`e-${mode}`} value={t.eur} format="eur" />
+            <RollingNumber text={t.eur} />
           </dd>
         </div>
       </dl>
+      <p className="sr-only" aria-live="polite">
+        {mode === "week" ? "Per week" : `Over ${days} days`}: {t.kg} of food saved
+      </p>
+      <p className="mt-3 text-center text-[13px] text-body">
+        Food saved <span className="figure text-base text-ink">{t.kg}</span>
+      </p>
     </div>
   );
 }

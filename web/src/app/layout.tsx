@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Archivo_Black, Inter } from "next/font/google";
+import { DM_Sans, Inter } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import "./globals.css";
 
-const display = Archivo_Black({ variable: "--font-display", subsets: ["latin"], weight: "400" });
+const display = DM_Sans({ variable: "--font-display", subsets: ["latin"], weight: ["500"] });
 const body = Inter({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -18,13 +18,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Nav />
         <main className="flex-1">{children}</main>
-        <footer className="on-dark bg-forest px-5 py-10 text-sm text-bright md:px-8">
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <span className="display text-2xl">Proof</span>
-            <span className="font-semibold">Arbiter Hacks V1, Rethinking Waste</span>
-            <span className="text-bright/90">
-              Data: French bakery daily sales (Kaggle, M. Gimbert), Jan 2021 to Sep 2022
-            </span>
+        <footer className="mt-24 bg-cream-2 px-5 py-10 md:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col gap-3 text-[13px] md:flex-row md:items-center md:justify-between">
+            <span className="heading text-xl">Proof</span>
+            <span>Arbiter Hacks V1, Rethinking Waste</span>
+            <span>Data: French bakery daily sales (Kaggle, M. Gimbert), Jan 2021 to Sep 2022</span>
           </div>
         </footer>
       </body>

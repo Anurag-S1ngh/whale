@@ -12,8 +12,8 @@ export default function MethodPage() {
   const a = bt.assumptions;
   return (
     <article>
-      <PageHero eyebrow="Method" title="How we measured it, and what we assumed" />
-      <div className="mx-auto max-w-3xl px-5 pb-24 text-lg leading-relaxed md:px-8">
+      <PageHero eyebrow="Method" title="How we measured it, and what we assumed" cast={[1, 0]} />
+      <div className="mx-auto max-w-[640px] px-5 md:px-8">
         <H>The problem</H>
         <P>
           Independent bakeries decide every morning how much of each item to bake, usually from memory of recent weeks
@@ -63,8 +63,8 @@ export default function MethodPage() {
           Baking one too many costs the bake cost <em>c</em> plus a waste penalty <em>w</em>. Baking one too few costs
           the margin <em>p − c</em>. The expected-profit-maximizing quantity is the demand quantile at
         </P>
-        <div className="my-6 rounded-[28px] bg-aqua p-6 md:p-8">
-          <pre className="figure overflow-x-auto text-[clamp(1.5rem,4vw,2.5rem)] text-forest">
+        <div className="card my-6 p-3 md:p-4">
+          <pre className="ui figure overflow-x-auto px-6 py-8 text-center text-[clamp(1.5rem,4vw,2.25rem)] text-ink">
             CR = (p − c) / (p + w)
           </pre>
         </div>
@@ -97,9 +97,9 @@ export default function MethodPage() {
           in every cell.
         </P>
 
-        <div className="on-dark mt-14 rounded-[32px] bg-forest p-7 text-white md:p-9">
-          <h2 className="text-[22px] font-semibold text-bright">How we&apos;d measure it in a real shop</h2>
-          <p className="mt-3 text-white/90">
+        <div className="pop mt-14 rounded-[24px] bg-yellow-soft p-7 md:p-9">
+          <h2 className="heading text-[22px]">How we&apos;d measure it in a real shop</h2>
+          <p className="mt-3 text-ink">
             A 4-week pilot. Weeks 1–2 the baker bakes as usual and weighs the end-of-day bin per product. Weeks 3–4 they
             follow Proof&apos;s sheet. We compare kg binned per week and the share of product-days that sold out before
             17:00 (from the till&apos;s last-sale times). Success: at least 30% less waste with no increase in
@@ -108,7 +108,7 @@ export default function MethodPage() {
         </div>
 
         <H>Limits, stated plainly</H>
-        <ul className="mt-4 list-disc space-y-3 pl-5 text-body marker:text-forest">
+        <ul className="mt-4 list-disc space-y-3 pl-5 text-body marker:text-faint">
           <li>
             The dataset has no waste records. Waste is simulated from each policy&apos;s bake against estimated demand.
             The habit baseline is our model of a baker, not this baker&apos;s actual records.
@@ -142,9 +142,9 @@ export default function MethodPage() {
 }
 
 function H({ children }: { children: React.ReactNode }) {
-  return <h2 className="display mt-16 text-[clamp(1.75rem,4vw,2.5rem)] text-balance text-ink">{children}</h2>;
+  return <h2 className="heading mt-14 text-[clamp(1.6rem,3.4vw,2rem)] text-balance">{children}</h2>;
 }
 
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-4 text-body">{children}</p>;
+  return <p className="mt-3 text-body">{children}</p>;
 }

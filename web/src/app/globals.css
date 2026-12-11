@@ -1,178 +1,240 @@
 @import "tailwindcss";
 
 /*
-  Palette: flat colour, no gradients, no shadows.
-  bright  #9FE870  hero background, accents on dark cards
-  forest  #163300  text on bright, primary buttons, dark cards
-  charcoal#21231D  dark cards
-  aqua    #A0E1E1  light cards
-  ink     #0E0F0C  headings on white
-  body    #454745  body text on white (9.4:1)
+  Soft, joyful palette. Lots of white; bright colours live in the illustrations.
+  Text colours are checked for 4.5:1 on white and cream:
+    ink    #343433  12.5:1
+    body   #6A6866   5.6:1 on white, 5.1:1 on cream (the lighter #848281 is decoration only)
+    red-ink/green-ink/blue-ink are darker shades of the illustration colours, for text.
 */
 :root {
-  --bright: #9fe870;
-  --bright-deep: #8fd65f;
-  --forest: #163300;
-  --charcoal: #21231d;
-  --aqua: #a0e1e1;
-  --ink: #0e0f0c;
-  --body: #454745;
-  --muted: #6a6c6a;
   --white: #ffffff;
-  --surface: #f2f5ef;
-  --line: #dfe4da;
-  --danger: #a8200d;
-  --danger-soft: #fbe6e2;
-  --teal: #1f7a7a;
-  --tint: rgb(22 51 0 / 0.08);
-  --tint-strong: rgb(22 51 0 / 0.14);
+  --cream: #f6f4ef;
+  --cream-2: #fbfaf9;
+  --beige: #efe8dc;
+  --ink: #343433;
+  --body: #6a6866;
+  --faint: #848281;
+  --line: #e9e5dd;
+  --black: #171717;
+  --blue: #00b3ff;
+  --red: #ff3f00;
+  --yellow: #ffce6d;
+  --green: #0aa96a;
+  --blue-ink: #0072a3;
+  --red-ink: #c83200;
+  --green-ink: #077a4c;
+  --red-soft: #ffe9e1;
+  --green-soft: #def5ea;
+  --yellow-soft: #fff3d9;
+  --blue-soft: #dff4ff;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-soft: 0 1px 2px rgb(52 52 51 / 0.06), 0 8px 24px rgb(52 52 51 / 0.08);
 }
 
 @theme inline {
-  --color-bright: var(--bright);
-  --color-bright-deep: var(--bright-deep);
-  --color-forest: var(--forest);
-  --color-charcoal: var(--charcoal);
-  --color-aqua: var(--aqua);
+  --color-white: var(--white);
+  --color-cream: var(--cream);
+  --color-cream-2: var(--cream-2);
+  --color-beige: var(--beige);
   --color-ink: var(--ink);
   --color-body: var(--body);
-  --color-muted: var(--muted);
-  --color-surface: var(--surface);
+  --color-faint: var(--faint);
   --color-line: var(--line);
-  --color-danger: var(--danger);
-  --color-danger-soft: var(--danger-soft);
-  --color-teal: var(--teal);
-  --color-tint: var(--tint);
-  --color-tint-strong: var(--tint-strong);
+  --color-black: var(--black);
+  --color-blue: var(--blue);
+  --color-red: var(--red);
+  --color-yellow: var(--yellow);
+  --color-green: var(--green);
+  --color-blue-ink: var(--blue-ink);
+  --color-red-ink: var(--red-ink);
+  --color-green-ink: var(--green-ink);
+  --color-red-soft: var(--red-soft);
+  --color-green-soft: var(--green-soft);
+  --color-yellow-soft: var(--yellow-soft);
+  --color-blue-soft: var(--blue-soft);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
-  --font-mono: var(--font-body);
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
+  --shadow-soft: var(--shadow-soft);
 }
 
 body {
   background: var(--white);
   color: var(--body);
   font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-/* Heavy, compact, uppercase display face. Used for headlines and large numbers. */
-.display {
-  font-family: var(--font-display), "Arial Black", sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 0.87;
+/* Round, friendly headings at weight 500. */
+.heading {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
 }
 
-/* Big numbers: display face, but numerals keep their case and stay tabular. */
+/* Big numbers in the heading face. */
 .figure {
-  font-family: var(--font-display), "Arial Black", sans-serif;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1;
-  letter-spacing: -0.01em;
 }
 
-/* Small numbers in tables and controls. */
 .num {
   font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background: var(--bright);
-  color: var(--forest);
+  background: var(--yellow);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--forest);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-/* On dark surfaces the focus ring switches to bright green. */
-.on-dark :focus-visible {
-  outline-color: var(--bright);
+  outline: 3px solid var(--blue-ink);
+  outline-offset: 3px;
+  border-radius: 10px;
 }
 
 input[type="range"] {
-  accent-color: var(--forest);
-}
-.on-dark input[type="range"] {
-  accent-color: var(--bright);
+  accent-color: var(--black);
 }
 
 @layer components {
-  /* Fully rounded pills, 44px tall, 15px semibold. */
+  /* Fully rounded pills, 40px tall (44px touch target via min-height on small screens), 15px medium. */
   .pill {
-    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold whitespace-nowrap;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium whitespace-nowrap select-none sm:min-h-10;
     transition:
-      transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      transform 420ms var(--spring),
       background-color 160ms ease;
   }
   .pill:hover:not(:disabled) {
-    transform: scale(1.03);
+    transform: translateY(-1px) scale(1.02);
   }
+  /* Squash on press, spring back on release. */
   .pill:active:not(:disabled) {
-    transform: scale(0.98);
+    transform: scale(1.04, 0.9);
+    transition-duration: 90ms;
   }
   .pill:disabled {
     @apply cursor-not-allowed opacity-50;
   }
   .pill-primary {
-    @apply bg-forest text-bright;
+    @apply bg-black text-white;
   }
   .pill-secondary {
-    @apply bg-tint text-forest hover:bg-tint-strong;
+    @apply bg-cream text-ink hover:bg-beige;
   }
-  /* Outline pill for white surfaces. */
-  .pill-ghost {
-    @apply border-2 border-forest bg-white text-forest;
-  }
-  /* Pill on dark cards. */
-  .pill-bright {
-    @apply bg-bright text-forest;
-  }
-  .pill-sm {
-    @apply h-11 px-4 text-sm;
+  .pill-white {
+    @apply bg-white text-ink hover:bg-cream-2;
   }
 
-  /* Underlined semibold links. */
   .link {
-    @apply font-semibold underline decoration-2 underline-offset-4;
+    @apply font-medium text-ink underline decoration-faint decoration-2 underline-offset-4 hover:decoration-ink;
   }
 
-  /* White panel for product interfaces inside colour cards. */
-  .panel {
-    @apply rounded-[20px] bg-white text-ink;
+  /* Soft cream surface, no border. */
+  .card {
+    @apply rounded-[24px] bg-cream;
   }
-
-  /* Neutral container on white pages. */
-  .sheet {
-    @apply rounded-3xl bg-surface;
+  /* White interface fragment inside a card, with its own soft shadow and heavy rounding. */
+  .ui {
+    @apply rounded-[20px] bg-white text-ink shadow-soft;
   }
 
   .eyebrow {
-    @apply text-sm font-semibold uppercase tracking-[0.08em];
+    @apply text-[13px] font-medium text-body;
   }
 }
 
-/* Cards rise into place, staggered, with a slight overshoot. */
-@keyframes rise {
-  from {
-    transform: translateY(72px);
+/* ---------- Motion ---------- */
+
+/* Pop in: scale from 0.8 with a small overshoot. */
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
     opacity: 0;
   }
-  to {
-    transform: translateY(0);
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
     opacity: 1;
   }
 }
-.rise {
-  animation: rise 720ms cubic-bezier(0.34, 1.45, 0.64, 1) both;
+.pop {
+  animation: pop 620ms var(--spring) both;
+}
+
+/* Characters: bob, sway and blink on independent loops. */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+/* Coins spin now and then: one turn, then a long rest. */
+@keyframes spin-now-and-then {
+  0%,
+  78% {
+    transform: rotateY(0);
+  }
+  92%,
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0);
+  }
+  50% {
+    transform: scale(1.15) rotate(12deg);
+  }
+}
+.anim-bob {
+  animation: bob var(--dur, 3.2s) ease-in-out var(--delay, 0s) infinite;
+}
+.anim-sway {
+  transform-origin: 50% 100%;
+  animation: sway var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+.anim-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink var(--blink, 4.5s) linear var(--delay, 0s) infinite;
+}
+.anim-spin {
+  animation: spin-now-and-then var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+.anim-twinkle {
+  animation: twinkle var(--dur, 2.8s) ease-in-out var(--delay, 0s) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -181,9 +243,5 @@ input[type="range"] {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .pill:hover:not(:disabled),
-  .pill:active:not(:disabled) {
-    transform: none;
   }
 }
