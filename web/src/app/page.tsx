@@ -24,8 +24,7 @@ export default function Home() {
           <LeftCluster className="-ml-[12%] hidden h-[560px] w-[112%] lg:block" />
           <div className="px-5 pt-6 pb-14 text-center lg:px-2 lg:py-20">
             <MobileCluster className="mx-auto mb-6 h-[150px] w-full max-w-[360px] lg:hidden" />
-            <p className="eyebrow pop">For bakeries · Rethinking Waste</p>
-            <h1 className="heading pop mt-4 text-[clamp(2.6rem,6.4vw,4.25rem)]">
+            <h1 className="heading pop text-[clamp(2.6rem,6.4vw,4.25rem)]">
               Bake to demand,
               <br />
               not to habit.
