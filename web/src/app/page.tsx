@@ -4,7 +4,6 @@ import type { Backtest } from "@/lib/types";
 import { eur, int, kg, pct } from "@/lib/format";
 import { LeftCluster, MobileCluster, RightCluster } from "@/components/illustrations/Clusters";
 import { RollingNumber } from "@/components/motion/RollingNumber";
-import { Tilt } from "@/components/motion/Tilt";
 import { SavingsPanel } from "@/components/home/SavingsPanel";
 import { PlayIcon } from "@/components/Nav";
 
@@ -165,13 +164,13 @@ export default function Home() {
 function Stat({ label, value, sub, tone, delay }: { label: string; value: string; sub?: string; tone: string; delay: number }) {
   return (
     <li className="pop" style={{ animationDelay: `${delay}ms` }}>
-      <Tilt className="card h-full px-3 py-5 text-center sm:p-6">
+      <div className="card h-full px-3 py-5 text-center sm:p-6">
         <p className="text-body">{label}</p>
         <div className={`mx-auto mt-3 inline-flex rounded-full px-3 py-2 sm:px-4 ${tone}`}>
           <RollingNumber text={value} className="figure text-[28px] text-ink sm:text-[40px]" />
         </div>
         {sub && <p className="mt-2 text-[13px] text-body">{sub}</p>}
-      </Tilt>
+      </div>
     </li>
   );
 }
@@ -179,7 +178,7 @@ function Stat({ label, value, sub, tone, delay }: { label: string; value: string
 function Step({ n, title, ui, children }: { n: string; title: string; ui: React.ReactNode; children: React.ReactNode }) {
   return (
     <li>
-      <Tilt className="card flex h-full flex-col overflow-hidden">
+      <div className="card flex h-full flex-col overflow-hidden">
         {/* A cropped piece of the real interface, bleeding off the top of the card. */}
         <div className="relative h-48 overflow-hidden px-6" aria-hidden="true">
           <div className="absolute inset-x-6 -top-3">{ui}</div>
@@ -191,7 +190,7 @@ function Step({ n, title, ui, children }: { n: string; title: string; ui: React.
           <h3 className="heading mt-3 text-[22px]">{title}</h3>
           <p className="mt-2 text-body">{children}</p>
         </div>
-      </Tilt>
+      </div>
     </li>
   );
 }

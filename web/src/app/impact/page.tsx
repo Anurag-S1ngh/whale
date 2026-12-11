@@ -4,7 +4,6 @@ import data from "@/data/backtest.json";
 import type { Backtest, PolicyKey } from "@/lib/types";
 import { eur, int, kg, pct, productName } from "@/lib/format";
 import { RollingNumber } from "@/components/motion/RollingNumber";
-import { Tilt } from "@/components/motion/Tilt";
 import { PageHero } from "@/components/PageHero";
 import { CalibrationChart, FrontierChart, WeeklyChart } from "./Charts";
 
@@ -278,13 +277,13 @@ function Stat({
 }) {
   return (
     <li className="pop" style={{ animationDelay: `${delay}ms` }}>
-      <Tilt className="card h-full px-3 py-5 text-center sm:p-6">
+      <div className="card h-full px-3 py-5 text-center sm:p-6">
         <p className="text-body">{label}</p>
         <p className={`mx-auto mt-3 inline-flex rounded-full px-3 py-2 sm:px-4 ${tone}`}>
           <RollingNumber text={value} className="figure text-[28px] text-ink sm:text-[40px]" />
         </p>
         {sub && <p className="mt-2 text-[13px] text-body">{sub}</p>}
-      </Tilt>
+      </div>
     </li>
   );
 }
