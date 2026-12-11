@@ -20,4 +20,5 @@ RUN uv sync --frozen --no-dev && uv run --no-dev python -m whale_ml.backtest --r
 
 ENV PORT=8790
 EXPOSE 8790
-CMD ["sh", "-c", "uv run --no-dev uvicorn whale_ml.api:app --host 0.0.0.0 --port ${PORT}"]
+# Run straight from the built environment (no re-sync at startup).
+CMD ["sh", "-c", "/app/ml/.venv/bin/uvicorn whale_ml.api:app --host 0.0.0.0 --port ${PORT}"]

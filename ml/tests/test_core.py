@@ -70,3 +70,13 @@ def test_censoring_flags_busy_item_that_went_silent_but_not_slow_item():
     assert flagged["stockout"]
     assert flagged["demand"] > flagged["qty"]
     assert not out.loc[(test_day, "BREAD")]["stockout"]
+
+
+def test_root_route_answers_health_checks():
+    """Hosting platforms probe GET /; it must return 200 without loading the replay data."""
+    from fastapi.routing import APIRoute
+
+    from whale_ml.api import app, root
+
+    assert any(isinstance(r, APIRoute) and r.path == "/" for r in app.routes)
+    assert root()["ok"] is True

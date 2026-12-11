@@ -54,6 +54,12 @@ def impact() -> dict:
     return json.loads(path.read_text())
 
 
+@app.get("/")
+def root() -> dict:
+    """Hosts health-check the root path."""
+    return {"service": "whale-api", "ok": True, "docs": "/docs"}
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True}

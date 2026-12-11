@@ -53,6 +53,7 @@ jobs:
         run: |
           docker run -d --name whale -p 8790:8790 whale-api
           for i in $(seq 1 30); do curl -fsS localhost:8790/api/health && break; sleep 2; done
+          curl -fsS localhost:8790/ ; echo
           curl -fsS localhost:8790/api/days | head -c 200; echo
           curl -fsS "localhost:8790/api/day/2022-06-22" -o /dev/null
           docker stats --no-stream whale
