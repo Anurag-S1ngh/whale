@@ -19,8 +19,8 @@ const tooltipStyle = { background: "#fff", border: "none", borderRadius: 14, fon
 export function FrontierChart({ bt }: { bt: Backtest }) {
   const series = [
     { key: "habit", name: "Baker's habit (buffer −20% to +50%)", color: "var(--faint)", dash: "4 3" },
-    { key: "proof", name: "Proof, one bake at opening", color: "#e0a93a", dash: undefined },
-    { key: "proof_replan", name: "Proof, bakes in waves", color: "var(--blue-ink)", dash: undefined },
+    { key: "proof", name: "Whale, one bake at opening", color: "#e0a93a", dash: undefined },
+    { key: "proof_replan", name: "Whale, bakes in waves", color: "var(--blue-ink)", dash: undefined },
   ] as const;
   const h = bt.policies.habit;
   const p = bt.policies.proof_replan;
@@ -82,7 +82,7 @@ export function WeeklyChart({ bt }: { bt: Backtest }) {
           <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${Math.round(Number(v))} kg`} />
           <Legend wrapperStyle={{ fontSize: 12 }} />
           <Line dataKey="habit" name="Baker's habit" stroke="var(--faint)" strokeDasharray="4 3" dot={false} isAnimationActive={false} />
-          <Line dataKey="proof_replan" name="Proof" stroke="var(--blue-ink)" strokeWidth={3} dot={false} isAnimationActive={false} />
+          <Line dataKey="proof_replan" name="Whale" stroke="var(--blue-ink)" strokeWidth={3} dot={false} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -114,7 +114,7 @@ export function CalibrationChart({ bt }: { bt: Backtest }) {
           <Legend wrapperStyle={{ fontSize: 12, paddingTop: 16 }} />
           <Line dataKey="ideal" name="Perfectly calibrated" stroke="var(--line)" dot={false} isAnimationActive={false} />
           <Line dataKey="naive" name="Trained on raw sales" stroke="var(--faint)" strokeDasharray="4 3" dot={false} isAnimationActive={false} />
-          <Line dataKey="corrected" name="Proof (sell-outs corrected)" stroke="var(--blue-ink)" strokeWidth={3} dot={false} isAnimationActive={false} />
+          <Line dataKey="corrected" name="Whale (sell-outs corrected)" stroke="var(--blue-ink)" strokeWidth={3} dot={false} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>

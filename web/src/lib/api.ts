@@ -23,7 +23,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     res = await fetch(`${API_URL}${path}`, init);
   } catch {
-    throw new ApiUnreachable(`Can't reach the Proof API at ${API_URL}.`);
+    throw new ApiUnreachable(`Can't reach the Whale API at ${API_URL}.`);
   }
   return json<T>(res);
 }

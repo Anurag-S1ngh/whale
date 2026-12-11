@@ -4,7 +4,7 @@ import type { Backtest } from "@/lib/types";
 import { kg, pct } from "@/lib/format";
 import { PageHero } from "@/components/PageHero";
 
-export const metadata: Metadata = { title: "Method · Proof" };
+export const metadata: Metadata = { title: "Method · Whale" };
 
 const bt = data as unknown as Backtest;
 
@@ -18,7 +18,7 @@ export default function MethodPage() {
         <P>
           Independent bakeries decide every morning how much of each item to bake, usually from memory of recent weeks
           plus a safety margin. Bread and pastries don&apos;t keep. Whatever isn&apos;t sold by closing is binned or
-          given away. Under-bake, and customers walk out empty-handed. Proof targets the bake decision itself, which is
+          given away. Under-bake, and customers walk out empty-handed. Whale targets the bake decision itself, which is
           the point where the waste is created.
         </P>
 
@@ -82,7 +82,7 @@ export default function MethodPage() {
             .slice(1)
             .map((c) => `${c}:00`)
             .join(" and ")}
-          , Proof compares sales so far with what a normal day would have sold by then. It updates the rest-of-day
+          , Whale compares sales so far with what a normal day would have sold by then. It updates the rest-of-day
           forecast, leaning on the forecast while there&apos;s little evidence. It then bakes up to the newsvendor level
           for the rest of the day, but no more than the window until the next check needs at 90% confidence. Leftovers
           carry over, so early waves rarely cause waste.
@@ -93,7 +93,7 @@ export default function MethodPage() {
           Each policy&apos;s bakes go on the shelf, and that day&apos;s real hourly demand takes from it. Unmet demand
           is a lost sale, and stock left at closing is waste. The baseline is the baker&apos;s habit: average of the
           same weekday over the last 4 weeks, plus {Math.round(a.habit_buffer * 100)}%, baked at opening. The
-          sensitivity grid on the Impact page varies the buffer from 0% to 25% and the cost from 25% to 45%. Proof wins
+          sensitivity grid on the Impact page varies the buffer from 0% to 25% and the cost from 25% to 45%. Whale wins
           in every cell.
         </P>
 
@@ -101,7 +101,7 @@ export default function MethodPage() {
           <h2 className="heading text-[22px]">How we&apos;d measure it in a real shop</h2>
           <p className="mt-3 text-ink">
             A 4-week pilot. Weeks 1–2 the baker bakes as usual and weighs the end-of-day bin per product. Weeks 3–4 they
-            follow Proof&apos;s sheet. We compare kg binned per week and the share of product-days that sold out before
+            follow Whale&apos;s sheet. We compare kg binned per week and the share of product-days that sold out before
             17:00 (from the till&apos;s last-sale times). Success: at least 30% less waste with no increase in
             sell-outs. The replay predicts about {kg(bt.headline.waste_kg_per_week)} a week for this shop.
           </p>
@@ -128,7 +128,7 @@ export default function MethodPage() {
             conservative.
           </li>
           <li>
-            Proof doesn&apos;t win every day: it wastes less than the habit on about two days in three. The gains are
+            Whale doesn&apos;t win every day: it wastes less than the habit on about two days in three. The gains are
             averages over {bt.open_days} days.
           </li>
           <li>

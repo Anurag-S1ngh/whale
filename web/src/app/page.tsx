@@ -30,7 +30,7 @@ export default function Home() {
               not to habit.
             </h1>
             <p className="pop mx-auto mt-5 max-w-[420px] text-[15px] text-body" style={{ animationDelay: "80ms" }}>
-              Every evening, small bakeries throw out unsold bread they baked out of habit. Proof tells the baker how
+              Every evening, small bakeries throw out unsold bread they baked out of habit. Whale tells the baker how
               much of each item to bake and when to bake more. It weighs the cost of a wasted croissant against a lost
               sale.
             </p>
@@ -91,7 +91,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-5 pt-24 md:px-8 md:pt-32" aria-labelledby="how">
         <h2 id="how" className="heading text-center text-[clamp(2rem,4.2vw,2.75rem)]">
-          How Proof decides
+          How Whale decides
         </h2>
         <ol className="mt-10 grid gap-4 md:grid-cols-3">
           <Step n="1" title="Forecast a range, not a number" ui={<RangeFragment />}>
@@ -100,7 +100,7 @@ export default function Home() {
             shelf is empty.
           </Step>
           <Step n="2" title="Pick the amount that pays" ui={<TradeOffFragment />}>
-            A croissant costs about €0.42 to bake and sells for €1.20. Proof weighs a leftover (cost plus a waste
+            A croissant costs about €0.42 to bake and sells for €1.20. Whale weighs a leftover (cost plus a waste
             penalty) against a missed sale (lost margin) and picks the point in the range where the two balance. This
             is the newsvendor model from operations research.
           </Step>
@@ -138,7 +138,7 @@ export default function Home() {
                   <td className="px-5 py-4 text-right">{eur(habit.profit_eur)}</td>
                 </tr>
                 <tr className="border-t border-line bg-green-soft/60">
-                  <td className="px-5 py-4 font-medium text-ink">Proof</td>
+                  <td className="px-5 py-4 font-medium text-ink">Whale</td>
                   <td className="figure px-5 py-4 text-right text-lg text-ink">{int(proof.baked_units)}</td>
                   <td className="figure px-5 py-4 text-right text-lg text-green-ink">
                     {int(proof.waste_units)} <span className="font-sans text-sm text-body">({kg(proof.waste_kg)})</span>

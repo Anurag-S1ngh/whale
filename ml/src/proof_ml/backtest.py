@@ -70,7 +70,7 @@ def frontier(rp: Replay) -> dict[str, list[dict[str, float]]]:
 
 
 def sensitivity(rp: Replay) -> list[dict[str, float]]:
-    """Does Proof (with re-planning) still beat habit if our assumptions are off?"""
+    """Does Whale (with re-planning) still beat habit if our assumptions are off?"""
     out = []
     for cost_ratio in (0.25, 0.35, 0.45):
         for buffer in (0.0, 0.10, 0.15, 0.25):

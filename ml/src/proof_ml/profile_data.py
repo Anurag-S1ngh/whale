@@ -1,4 +1,4 @@
-"""Day-1 gate: does the dataset support the Proof plan? Run: uv run python -m proof_ml.profile_data"""
+"""Day-1 gate: does the dataset support the Whale plan? Run: uv run python -m proof_ml.profile_data"""
 
 from __future__ import annotations
 

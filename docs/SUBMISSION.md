@@ -1,20 +1,20 @@
-# Devpost submission draft: Proof
+# Devpost submission draft: Whale
 
 Track: **Theme: Rethinking Waste**
 
-Tagline: *Bake to demand, not to habit. Proof cut a real bakery's waste by 49% in replay while turning fewer customers away.*
+Tagline: *Bake to demand, not to habit. Whale cut a real bakery's waste by 49% in replay while turning fewer customers away.*
 
 ---
 
 ## Theme paragraph (required)
 
 Independent bakeries bake every morning from habit: the last few weeks plus a safety margin, all at opening. Whatever
-isn't sold by closing is binned, because bread and pastries don't keep. Proof targets that bake decision, the point
+isn't sold by closing is binned, because bread and pastries don't keep. Whale targets that bake decision, the point
 where the waste is created. It forecasts a range of demand per product, picks the amount that balances a wasted item
 against a lost sale, and re-plans at 11:00 and 14:00. We'd measure it with a 4-week pilot in one shop. For two weeks
-the baker bakes as usual and weighs the end-of-day bin per product. For two weeks they follow Proof's sheet. Success
+the baker bakes as usual and weighs the end-of-day bin per product. For two weeks they follow Whale's sheet. Success
 means at least 30% fewer kg binned per week with no rise in sell-outs, which we track from the till's last-sale times.
-Replayed on 180 unseen days of a real French bakery's sales, Proof cut simulated waste by 49% (~126 kg a week) and
+Replayed on 180 unseen days of a real French bakery's sales, Whale cut simulated waste by 49% (~126 kg a week) and
 reduced missed sales by 37%.
 
 ---
@@ -27,9 +27,9 @@ than throwing some away. We wanted to make that decision with data, without aski
 
 ## What it does
 
-Proof gives a bakery a bake sheet for the day, and shows its working:
+Whale gives a bakery a bake sheet for the day, and shows its working:
 
-- **Today:** replays a real day from the dataset hour by hour. You see the opening bake, Proof's top-ups at 11:00
+- **Today:** replays a real day from the dataset hour by hour. You see the opening bake, Whale's top-ups at 11:00
   and 14:00, what sold, and what's left on the shelf. At closing it compares the bin with the baker's habit. Select
   any product to see *why*: its demand range, the cost trade-off in euros, and an hourly chart of stock vs.
   customers.
@@ -38,7 +38,7 @@ Proof gives a bakery a bake sheet for the day, and shows its working:
 - **Your bakery:** upload your own sales CSV and get tomorrow's sheet.
 
 On 180 days the model never saw, compared with the baker's habit (same weekday over the last 4 weeks, +15%):
-**49% less waste, demand met 85.0% → 90.5%, 37% fewer missed sales, about €510 a week more profit.** Proof wins on
+**49% less waste, demand met 85.0% → 90.5%, 37% fewer missed sales, about €510 a week more profit.** Whale wins on
 all three in every cell of a sensitivity grid that varies the bake cost and the habit's buffer.
 
 ## How we built it
@@ -71,14 +71,14 @@ all three in every cell of a sensitivity grid that varies the bake cost and the 
 
 ## Accomplishments we're proud of
 
-- Results on unseen days, with a sensitivity grid where Proof wins in every cell.
+- Results on unseen days, with a sensitivity grid where Whale wins in every cell.
 - Forecast ranges that are close to calibrated, and evidence that correcting for sell-outs is what makes them so.
 - A replay you can watch: the "why" for every number fits in two sentences of euros.
 
 ## What we learned
 
 Most of the waste comes from the decision rule, not the forecast. Baking everything at opening forces a big safety
-margin. Splitting the day into waves let Proof bake less *and* run out less.
+margin. Splitting the day into waves let Whale bake less *and* run out less.
 
 ## What's next
 
@@ -98,14 +98,14 @@ python · pandas · lightgbm · scikit-learn · fastapi · next.js · react · t
 
 | Time | Screen | Say |
 |---|---|---|
-| 0:00 | Home page | "Every evening, small bakeries throw out bread they baked out of habit. Proof tells the baker how much to bake, and when, so less ends up in the bin." |
+| 0:00 | Home page | "Every evening, small bakeries throw out bread they baked out of habit. Whale tells the baker how much to bake, and when, so less ends up in the bin." |
 | 0:15 | Home: the result card | "We replayed it on six months of real sales from a French bakery that the model never saw. 49% less waste, and more customers served, not fewer." |
-| 0:30 | Today, Wednesday 22 June 2022, 07:00 | "This is a real Wednesday. At opening, Proof doesn't bake for the whole day, just enough for the morning." |
-| 0:45 | Select Croissant → Why panel | "Why 30 croissants? A leftover costs €1.02 to bake and throw away. A missed sale costs 78 cents. So Proof bakes to the point where that trade-off balances, inside this forecast range." |
+| 0:30 | Today, Wednesday 22 June 2022, 07:00 | "This is a real Wednesday. At opening, Whale doesn't bake for the whole day, just enough for the morning." |
+| 0:45 | Select Croissant → Why panel | "Why 30 croissants? A leftover costs €1.02 to bake and throw away. A missed sale costs 78 cents. So Whale bakes to the point where that trade-off balances, inside this forecast range." |
 | 1:05 | Press Play → stops at 11:00 | "At 11 it checks. The traditional baguette sells all day, so its second batch goes in now. Croissants are running a bit hot: 3 more. Plain baguettes are on track: nothing extra." |
-| 1:20 | Let it run to Closed → End of day | "At closing: the baker's habit binned 148 items, 37 kilos. Proof binned 57, 14 kilos, and turned away fewer customers." |
-| 1:35 | Impact page: table, then frontier chart | "One day could be luck, so here are 180. Proof is the only policy that cuts waste and missed sales together. At every level of service it wastes less." |
-| 1:55 | Sensitivity grid, then calibration chart | "Two numbers aren't in the data: bake cost and the baker's buffer. We varied both, and Proof wins in every cell. Its forecast ranges are calibrated, because we correct for sell-outs first." |
+| 1:20 | Let it run to Closed → End of day | "At closing: the baker's habit binned 148 items, 37 kilos. Whale binned 57, 14 kilos, and turned away fewer customers." |
+| 1:35 | Impact page: table, then frontier chart | "One day could be luck, so here are 180. Whale is the only policy that cuts waste and missed sales together. At every level of service it wastes less." |
+| 1:55 | Sensitivity grid, then calibration chart | "Two numbers aren't in the data: bake cost and the baker's buffer. We varied both, and Whale wins in every cell. Its forecast ranges are calibrated, because we correct for sell-outs first." |
 | 2:10 | Your bakery: Try a sample bakery | "Any bakery can upload four weeks of till sales and get tomorrow's sheet." |
 | 2:20 | Method page, "How we'd measure it" | "Next: a four-week pilot with a real shop, weighing the bin. About 126 kilos of food a week, from one bakery." |
 

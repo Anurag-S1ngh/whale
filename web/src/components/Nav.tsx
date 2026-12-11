@@ -27,8 +27,8 @@ export function Nav() {
     <header className="sticky top-0 z-30 bg-white/90 backdrop-blur">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:px-8" aria-label="Main">
         <div className="flex items-center gap-8">
-          <Link href="/" className="heading text-[24px]" aria-label="Proof, home">
-            Proof
+          <Link href="/" className="heading text-[24px]" aria-label="Whale, home">
+            Whale
           </Link>
           <ul className="hidden items-center gap-1 lg:flex">
             {LINKS.map((l) => (

@@ -1,11 +1,11 @@
-# Proof: bake to demand, not to habit
+# Whale: bake to demand, not to habit
 
 Arbiter Hacks V1 · **Theme Track: Rethinking Waste**
 
 Small bakeries bin unsold bread every evening because they bake from habit: last few weeks plus a safety
-margin, all at opening. Proof tells the baker how much of each item to bake, and when to bake more:
+margin, all at opening. Whale tells the baker how much of each item to bake, and when to bake more:
 
-1. **Correct for sell-outs.** Sales records stop when the shelf is empty, so raw sales understate demand. Proof
+1. **Correct for sell-outs.** Sales records stop when the shelf is empty, so raw sales understate demand. Whale
    detects sell-outs from the time of each product's last sale and estimates the missing demand.
 2. **Forecast a range.** One LightGBM model per quantile predicts the full spread of tomorrow's demand for every
    product.
@@ -21,10 +21,10 @@ Replayed on 180 days of real sales the model never saw (Apr–Sep 2022, 27 produ
 | | Waste | Demand met | Missed sales | Profit |
 |---|---|---|---|---|
 | Baker's habit (same weekday, last 4 weeks, +15%) | 6.7 t | 85.0% | 16,357 | €71.7k |
-| **Proof** | **3.4 t (−49%)** | **90.5%** | **10,353 (−37%)** | **€85.0k** |
+| **Whale** | **3.4 t (−49%)** | **90.5%** | **10,353 (−37%)** | **€85.0k** |
 
 That's **~126 kg (635 items) of food and ~164 kg CO₂e saved per week** for one shop, plus about €510 a week.
-Proof wins on waste, demand met and profit for every combination of bake cost (25–45% of price) and habit buffer
+Whale wins on waste, demand met and profit for every combination of bake cost (25–45% of price) and habit buffer
 (0–25%) we tried. Full evidence, including the honest trade-offs, is on the app's **Impact** and **Method** pages.
 
 ## Run it

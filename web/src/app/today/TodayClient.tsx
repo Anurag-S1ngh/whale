@@ -150,7 +150,7 @@ export function TodayClient() {
         }
       >
         <p>
-          This is the plan Proof would have given the baker, replayed against what customers actually wanted that
+          This is the plan Whale would have given the baker, replayed against what customers actually wanted that
           day. Press play to watch it re-plan at{" "}
           {plan?.checks.slice(1).map(hourLabel).join(" and ") ?? "11:00 and 14:00"}.
         </p>
@@ -205,7 +205,7 @@ export function TodayClient() {
             <p className="pop mt-4 inline-block rounded-[18px] rounded-bl-md bg-white px-4 py-2.5 text-ink shadow-soft">
               {clock === 7
                 ? "Opening bake: enough for the morning, not the whole day."
-                : `${hourLabel(clock)} check: Proof compares sales so far with the forecast and bakes more only where the day is running hot.`}
+                : `${hourLabel(clock)} check: Whale compares sales so far with the forecast and bakes more only where the day is running hot.`}
             </p>
           )}
         </div>
@@ -314,7 +314,7 @@ export function TodayClient() {
                 step={0.1}
                 onChange={setPenalty}
                 display={`${Math.round(penalty * 100)}%`}
-                hint="0% means pure profit. Raise it to count disposal and the planet, and Proof bakes leaner."
+                hint="0% means pure profit. Raise it to count disposal and the planet, and Whale bakes leaner."
               />
             </section>
           </div>
@@ -415,7 +415,7 @@ function Compare({
     <div className="ui p-5">
       <p className="font-medium text-ink">{label}</p>
       <p className="num mt-1 text-[13px] text-body">Habit {habit}</p>
-      <p className="mt-4 text-[13px] text-body">Proof</p>
+      <p className="mt-4 text-[13px] text-body">Whale</p>
       <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
         <span
           className={`inline-flex rounded-full px-3 py-1 ${neutral ? "bg-cream" : better ? "bg-green-soft" : "bg-red-soft"}`}

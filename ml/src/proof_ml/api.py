@@ -1,4 +1,4 @@
-"""HTTP API for the Proof web app.
+"""HTTP API for the Whale web app.
 
 Run: uv run uvicorn proof_ml.api:app --reload --port 8790
 """
@@ -32,7 +32,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="Proof API", version="1.0", lifespan=lifespan)
+app = FastAPI(title="Whale API", version="1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.environ.get("PROOF_CORS_ORIGINS", "http://localhost:3000").split(","),

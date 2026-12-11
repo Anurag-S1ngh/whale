@@ -8,7 +8,7 @@ import { Tilt } from "@/components/motion/Tilt";
 import { PageHero } from "@/components/PageHero";
 import { CalibrationChart, FrontierChart, WeeklyChart } from "./Charts";
 
-export const metadata: Metadata = { title: "Impact · Proof" };
+export const metadata: Metadata = { title: "Impact · Whale" };
 
 const bt = data as unknown as Backtest;
 
@@ -17,11 +17,11 @@ const POLICIES: { key: PolicyKey; name: string; what: string }[] = [
   { key: "plain", name: "Plain forecast", what: "Same model's single best guess, all baked at opening" },
   {
     key: "proof_no_censoring",
-    name: "Proof without sell-out fix",
+    name: "Whale without sell-out fix",
     what: "Cost-based amount, model trained on raw sales",
   },
-  { key: "proof", name: "Proof, one bake", what: "Cost-based amount, all baked at opening" },
-  { key: "proof_replan", name: "Proof", what: "Cost-based amount, baked in waves (07:00, 11:00, 14:00)" },
+  { key: "proof", name: "Whale, one bake", what: "Cost-based amount, all baked at opening" },
+  { key: "proof_replan", name: "Whale", what: "Cost-based amount, baked in waves (07:00, 11:00, 14:00)" },
 ];
 
 export default function ImpactPage() {
@@ -107,13 +107,13 @@ export default function ImpactPage() {
           </div>
           <p className="mx-auto mt-6 max-w-[640px] text-center text-body">
             Baking less always cuts waste, so waste alone proves nothing. The plain forecast wastes little because it
-            runs out on {pct(bt.policies.plain.stockout_rate)} of product-days. Proof is the only policy that cuts waste{" "}
+            runs out on {pct(bt.policies.plain.stockout_rate)} of product-days. Whale is the only policy that cuts waste{" "}
             <em>and</em> turns fewer customers away than the habit: {int(bt.policies.proof_replan.lost_sales_units)}{" "}
             missed sales instead of {int(habit.lost_sales_units)} (
             {pct(1 - bt.policies.proof_replan.lost_sales_units / habit.lost_sales_units)} fewer).
           </p>
           <p className="mx-auto mt-3 max-w-[640px] text-center text-body">
-            One honest trade-off: Proof runs out on slightly more product-days (
+            One honest trade-off: Whale runs out on slightly more product-days (
             {pct(bt.policies.proof_replan.stockout_rate)} vs {pct(habit.stockout_rate)}). It bakes lean, so it often
             sells the last croissant late in the day. The habit runs out less often, but when it misses, it misses big:
             it was set from last month, not from today.
@@ -122,7 +122,7 @@ export default function ImpactPage() {
 
         <Section id="frontier" title="Less waste at every level of service">
           <p className="mx-auto mb-8 max-w-[560px] text-center text-body">
-            Each curve turns one knob: the habit&apos;s buffer, or how cautious Proof is. Lower and further right is
+            Each curve turns one knob: the habit&apos;s buffer, or how cautious Whale is. Lower and further right is
             better. At the habit&apos;s level of service, the one-bake version already needs about{" "}
             {kg(bt.frontier.proof.length ? interpWaste(bt, habit.fill_rate) : 0)} of waste instead of{" "}
             {kg(habit.waste_kg)}. Baking in waves moves the whole curve: even its leanest setting meets more demand than
@@ -138,7 +138,7 @@ export default function ImpactPage() {
         <Section id="weekly" title="Week by week">
           <p className="mx-auto mb-8 max-w-[560px] text-center text-body">
             Watch late August. The town&apos;s summer rush ends, but a baker going by the last four weeks keeps baking
-            for crowds that have left. Proof reads the change within days, and its waste stays flat all season.
+            for crowds that have left. Whale reads the change within days, and its waste stays flat all season.
           </p>
           <div className="card p-3 md:p-4">
             <div className="ui p-3 md:p-5">
@@ -150,7 +150,7 @@ export default function ImpactPage() {
         <Section id="sensitivity" title="What if our assumptions are wrong?">
           <p className="mx-auto mb-8 max-w-[560px] text-center text-body">
             Two numbers aren&apos;t in the data: what an item costs to bake, and how big a buffer the baker really uses.
-            We varied both. {allWin ? "Proof wins on waste, demand met and profit in every cell." : "Results below."}
+            We varied both. {allWin ? "Whale wins on waste, demand met and profit in every cell." : "Results below."}
           </p>
           <div className="ui overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
@@ -190,7 +190,7 @@ export default function ImpactPage() {
 
         <Section id="calibration" title="Can the forecast's ranges be trusted?">
           <p className="mx-auto mb-8 max-w-[560px] text-center text-body">
-            If the forecast says demand will be below X on 80% of days, it should be. Proof&apos;s ranges sit close to
+            If the forecast says demand will be below X on 80% of days, it should be. Whale&apos;s ranges sit close to
             the diagonal. A model trained on raw sales sits below it: it learned that demand stops when the shelf is
             empty, and systematically under-bakes. We detected sell-outs on {pct(bt.censoring.stockout_days_share)} of
             product-days in this period.
@@ -210,9 +210,9 @@ export default function ImpactPage() {
                   <th className="px-4 py-3 text-left font-medium">Product</th>
                   <th className="px-3 py-3 text-right font-medium">Price</th>
                   <th className="px-3 py-3 text-right font-medium">Binned, habit</th>
-                  <th className="px-3 py-3 text-right font-medium">Binned, Proof</th>
+                  <th className="px-3 py-3 text-right font-medium">Binned, Whale</th>
                   <th className="px-3 py-3 text-right font-medium">Missed, habit</th>
-                  <th className="px-3 py-3 text-right font-medium">Missed, Proof</th>
+                  <th className="px-3 py-3 text-right font-medium">Missed, Whale</th>
                 </tr>
               </thead>
               <tbody className="num">

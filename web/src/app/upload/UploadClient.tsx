@@ -47,7 +47,7 @@ export function UploadClient() {
     <>
       <PageHero eyebrow="Your bakery" title="Tomorrow's bake sheet from your own sales" cast={[3, 2]}>
         <p>
-          Export your till&apos;s sales as a CSV with at least 4 weeks of history. Proof uses a portable version of its
+          Export your till&apos;s sales as a CSV with at least 4 weeks of history. Whale uses a portable version of its
           model. It learns only from each product&apos;s own recent pattern, not the French bakery&apos;s seasons or
           menu, so it works for shops and products it has never seen.
         </p>
@@ -163,7 +163,7 @@ export function UploadClient() {
                     <th className="px-3 py-3 text-right font-medium">Likely range</th>
                     <th className="px-3 py-3 text-right font-medium">Expected</th>
                     <th className="px-3 py-3 text-right font-medium">Habit would bake</th>
-                    <th className="px-3 py-3 text-right font-medium">Proof: bake</th>
+                    <th className="px-3 py-3 text-right font-medium">Whale: bake</th>
                   </tr>
                 </thead>
                 <tbody className="num">
@@ -201,7 +201,7 @@ export function UploadClient() {
               </table>
             </div>
             <p className="mx-auto mt-6 max-w-[640px] text-center text-body">
-              Proof&apos;s amount can sit below the expected sales. With your numbers, a leftover costs more than a
+              Whale&apos;s amount can sit below the expected sales. With your numbers, a leftover costs more than a
               missed sale, so it bakes lean and tops up at the 11:00 and 14:00 checks if the day runs hot (see{" "}
               <a href="/today" className="link">
                 Today

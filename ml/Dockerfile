@@ -1,4 +1,4 @@
-# Proof API. Build from the repo root:
+# Whale API. Build from the repo root:
 #   docker build -f ml/Dockerfile -t proof-api .
 #   docker run -p 8790:8790 -e PROOF_CORS_ORIGINS=https://your-web-app proof-api
 # The dataset is downloaded and the models are trained at build time (~2-3 min).

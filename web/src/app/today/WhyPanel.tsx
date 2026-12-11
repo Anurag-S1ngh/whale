@@ -34,7 +34,7 @@ export function WhyPanel({ item, plan, clock, closed }: { item: DayItem; plan: D
       <p className="mt-3 text-body">
         A leftover costs <strong className="num font-medium text-ink">{eur(over, 2)}</strong> ({eur(item.cost, 2)} to bake
         {penalty > 0 && <> + {eur(penalty, 2)} waste penalty</>}). A missed sale costs{" "}
-        <strong className="num font-medium text-ink">{eur(under, 2)}</strong> in lost margin. So Proof bakes up to the point where demand is
+        <strong className="num font-medium text-ink">{eur(under, 2)}</strong> in lost margin. So Whale bakes up to the point where demand is
         that high or lower on <strong className="num font-medium text-ink">{pct(item.critical_ratio)}</strong> of days like this one, and
         spreads the baking across the day.
       </p>
@@ -56,7 +56,7 @@ export function WhyPanel({ item, plan, clock, closed }: { item: DayItem; plan: D
         </div>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
           <Key cls="bg-ink" label="likely" value={int(f.median)} />
-          <Key cls="bg-blue" label="Proof, whole day" value={int(item.full_day_bake)} />
+          <Key cls="bg-blue" label="Whale, whole day" value={int(item.full_day_bake)} />
           <Key cls="bg-faint" label="habit" value={int(item.habit.bake)} />
           {closed ? (
             <Key cls="bg-green" label="actual demand" value={int(item.actual_demand)} />
@@ -65,7 +65,7 @@ export function WhyPanel({ item, plan, clock, closed }: { item: DayItem; plan: D
           )}
         </ul>
         <p className="mt-3 text-[13px] text-body">
-          Shaded: 80% likely range ({int(f.low)} to {int(f.high)}). At opening Proof bakes only part of its whole-day
+          Shaded: 80% likely range ({int(f.low)} to {int(f.high)}). At opening Whale bakes only part of its whole-day
           level.
           {item.sold_out_in_data && " This product sold out in the real shop that day, so its demand was estimated."}
         </p>
@@ -92,13 +92,13 @@ export function WhyPanel({ item, plan, clock, closed }: { item: DayItem; plan: D
                 dot={false}
                 isAnimationActive={false}
               />
-              <Line dataKey="proof" name="On shelf, Proof" stroke="var(--blue-ink)" strokeWidth={3} dot={false} isAnimationActive={false} />
+              <Line dataKey="proof" name="On shelf, Whale" stroke="var(--blue-ink)" strokeWidth={3} dot={false} isAnimationActive={false} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
         <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-body">
           <Legend swatch="bg-yellow" label="Customers wanting it, per hour" />
-          <Legend swatch="bg-blue-ink" label="On shelf with Proof" />
+          <Legend swatch="bg-blue-ink" label="On shelf with Whale" />
           <Legend swatch="bg-faint" label="On shelf with habit (dashed)" />
         </ul>
       </div>

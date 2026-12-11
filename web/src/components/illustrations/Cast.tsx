@@ -173,7 +173,7 @@ export function Clock({ size = 70, m }: { size?: number; m?: Motion }) {
     <div className="anim-sway" style={{ ...vars(m), width: size }}>
       <svg viewBox="0 0 60 60" width="100%" aria-hidden="true" focusable="false" className="block">
         <circle cx={30} cy={30} r={27} fill="#fff" stroke={INK} strokeWidth={3} />
-        {/* 11:00 — Proof's first check */}
+        {/* 11:00 — Whale's first check */}
         <path d="M30 30 L 30 12" stroke={INK} strokeWidth={3} strokeLinecap="round" />
         <path d="M30 30 L 24 20" stroke="var(--red)" strokeWidth={4} strokeLinecap="round" />
         <circle cx={30} cy={30} r={3} fill={INK} />
