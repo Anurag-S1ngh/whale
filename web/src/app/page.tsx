@@ -20,10 +20,10 @@ export default function Home() {
     <>
       {/* Hero: narrow centred column, dense clusters of characters bleeding off both edges. */}
       <section className="relative overflow-hidden">
-        <MouseParallax className="grid w-full items-center lg:min-h-[620px] lg:grid-cols-[1fr_minmax(0,540px)_1fr]">
-          <LeftCluster className="-ml-[12%] hidden h-[560px] w-[112%] lg:block" />
+        <MouseParallax className="grid w-full items-center lg:min-h-[720px] lg:grid-cols-[1fr_minmax(0,540px)_1fr]">
+          <LeftCluster className="-ml-[12%] hidden h-[620px] w-[112%] lg:block [--cluster-scale:0.8] xl:[--cluster-scale:1.15] min-[87.5rem]:[--cluster-scale:1.35]" />
           <div className="px-5 pt-6 pb-14 text-center lg:px-2 lg:py-20">
-            <MobileCluster className="mx-auto mb-6 h-[150px] w-full max-w-[360px] lg:hidden" />
+            <MobileCluster className="mx-auto mb-8 h-[180px] w-full max-w-[360px] [--cluster-scale:1.2] lg:hidden" />
             <h1 className="heading pop text-[clamp(2.6rem,6.4vw,4.25rem)]">
               Bake to demand,
               <br />
@@ -44,7 +44,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <RightCluster className="hidden h-[560px] w-[112%] lg:block" />
+          <RightCluster className="hidden h-[620px] w-[112%] lg:block [--cluster-scale:0.8] xl:[--cluster-scale:1.15] min-[87.5rem]:[--cluster-scale:1.35]" />
         </MouseParallax>
       </section>
 

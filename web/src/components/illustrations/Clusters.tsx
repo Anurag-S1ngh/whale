@@ -22,6 +22,7 @@ import {
 type Item = { x: number; y: number; node: React.ReactNode; z?: number; d?: number };
 
 /** Absolutely positioned, overlapping pieces that pop in one after another. */
+/** Piece size is driven by the CSS variable --cluster-scale, set responsively by the caller. */
 function Cluster({ items, className }: { items: Item[]; className?: string }) {
   return (
     <div aria-hidden="true" className={`pointer-events-none relative select-none ${className ?? ""}`}>
@@ -32,7 +33,8 @@ function Cluster({ items, className }: { items: Item[]; className?: string }) {
           style={{ left: `${it.x}%`, top: `${it.y}%`, zIndex: it.z ?? 1, animationDelay: `${120 + i * 70}ms` }}
         >
           <div className="parallax-layer" style={{ "--depth": it.d ?? 0 } as React.CSSProperties}>
-            {it.node}
+            {/* Each piece grows from its own centre, so the arrangement is kept. */}
+            <div style={{ transform: "scale(var(--cluster-scale, 1))" }}>{it.node}</div>
           </div>
         </div>
       ))}
@@ -46,7 +48,7 @@ export function LeftCluster({ className }: { className?: string }) {
       className={className}
       items={[
         { x: 12, y: 14, z: 0, d: 6, node: <Dot size={230} /> },
-        { x: 60, y: 58, z: 0, d: 8, node: <Dot size={120} color="var(--blue-soft)" /> },
+        { x: 56, y: 58, z: 0, d: 4, node: <Dot size={120} color="var(--blue-soft)" /> },
         { x: 84, y: 2, z: 0, d: 10, node: <Dot size={64} color="var(--yellow-soft)" /> },
         { x: -6, y: 4, d: 34, node: <Clock size={74} m={{ dur: 5.2, delay: 0.4 }} /> },
         { x: 30, y: 1, d: 40, node: <Coin size={46} spin={{ dur: 8, delay: 1.2 }} /> },
@@ -54,12 +56,12 @@ export function LeftCluster({ className }: { className?: string }) {
           x: 50,
           y: 5,
           z: 2,
-          d: 22,
+          d: 12,
           node: <Baguette size={124} bob={{ dur: 3.4 }} sway={{ dur: 4.4, delay: 0.3 }} blink={{ blink: 5.1 }} />,
         },
         { x: 40, y: 26, d: 46, node: <Sparkle size={26} m={{ dur: 2.4, delay: 0.6 }} /> },
-        { x: 82, y: 22, d: 36, node: <Star size={40} m={{ dur: 2.6, delay: 0.5 }} /> },
-        { x: 78, y: 38, z: 2, d: 30, node: <Receipt size={56} m={{ dur: 5.4, delay: 0.2 }} /> },
+        { x: 82, y: 22, d: 14, node: <Star size={40} m={{ dur: 2.6, delay: 0.5 }} /> },
+        { x: 78, y: 38, z: 2, d: 12, node: <Receipt size={56} m={{ dur: 5.4, delay: 0.2 }} /> },
         {
           x: 40,
           y: 38,
