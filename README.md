@@ -8,7 +8,7 @@ months of a real bakery's sales, it **halves waste while turning fewer customers
 
 ![Whale home page](docs/images/home.jpg)
 
-**Live demo:** _add link after deploying_ · **Video:** _add link after recording_
+**Live demo:** [whale.deployxa.online](https://whale.deployxa.online) · **API:** [whale-api.deployxa.online](https://whale-api.deployxa.online/docs) · **Video:** _add link after recording_
 
 ## Results
 
@@ -92,6 +92,9 @@ pnpm sync-data                                 # copy backtest.json into the app
 pnpm dev                                       # http://localhost:3000
 ```
 
+Both apps are deployed on [Deployxa](https://deployxa.com): `cd ml && deployxa deploy` for the API (Dockerfile)
+and `cd web && deployxa deploy` for the website (Next.js preset).
+
 Tests and checks (also run in CI on every push):
 
 ```bash
@@ -101,8 +104,8 @@ cd web && pnpm lint && pnpm typecheck && pnpm build
 
 ## Deploy
 
-- **Web:** any Next.js host. Set `NEXT_PUBLIC_API_URL` to the API's public URL **before** building (it's baked in).
-  See `web/.env.example`.
+- **Web:** any Next.js host. Production builds call `https://whale-api.deployxa.online` by default; set
+  `NEXT_PUBLIC_API_URL` at build time to point elsewhere (see `web/.env.example`).
 - **API:** `docker build -t whale-api ml` (the `ml/` folder is self-contained). The image downloads the data and
   trains the models at build time (~2–3 min), then serves on `$PORT` (default 8790) using about 200 MB of memory.
   Set `WHALE_CORS_ORIGINS` to the web app's origin. CI builds and smoke-tests this image on every push.

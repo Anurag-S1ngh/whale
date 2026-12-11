@@ -1,6 +1,12 @@
 import type { DayInfo, DayPlan, UploadPlan } from "./types";
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8790").replace(/\/$/, "");
+/** The deployed API. Used by production builds unless NEXT_PUBLIC_API_URL overrides it (the host
+ * we deploy to doesn't pass env vars into the build, so this can't come from the environment). */
+const PRODUCTION_API = "https://whale-api.deployxa.online";
+
+export const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL ?? (process.env.NODE_ENV === "production" ? PRODUCTION_API : "http://localhost:8790")
+).replace(/\/$/, "");
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) {
