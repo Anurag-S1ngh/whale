@@ -19,8 +19,16 @@ def critical_ratio(price: np.ndarray | float, cost: np.ndarray | float,
     return underage / (underage + overage)
 
 
-def bake_quantity(q_preds: np.ndarray, quantiles: np.ndarray, cr: np.ndarray | float) -> np.ndarray:
-    """Interpolate each row's quantile curve at its critical ratio, round to whole units."""
-    cr = np.clip(np.broadcast_to(np.asarray(cr, dtype=float), (q_preds.shape[0],)), quantiles[0], quantiles[-1])
-    out = np.array([np.interp(c, quantiles, row) for c, row in zip(cr, q_preds)])
-    return np.round(out)
+def quantile_at(q_preds: np.ndarray, levels: np.ndarray, level: np.ndarray | float) -> np.ndarray:
+    """Linear interpolation of each row's quantile curve at its own level (vectorized)."""
+    n = q_preds.shape[0]
+    lv = np.clip(np.broadcast_to(np.asarray(level, dtype=float), (n,)), levels[0], levels[-1])
+    i = np.clip(np.searchsorted(levels, lv, side="right") - 1, 0, len(levels) - 2)
+    t = (lv - levels[i]) / (levels[i + 1] - levels[i])
+    rows = np.arange(n)
+    return q_preds[rows, i] * (1 - t) + q_preds[rows, i + 1] * t
+
+
+def bake_quantity(q_preds: np.ndarray, levels: np.ndarray, cr: np.ndarray | float) -> np.ndarray:
+    """Profit-maximizing whole-unit bake quantity per row."""
+    return np.round(quantile_at(q_preds, levels, cr))

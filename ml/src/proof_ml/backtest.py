@@ -1,118 +1,191 @@
-"""Replay past days and compare three ways of deciding how much to bake.
+"""Replay the test period and write ml/artifacts/backtest.json for the web app.
 
-    habit : mean of the same weekday over the last 4 weeks, +15%, rounded up
-    plain : point forecast (LightGBM, mean objective), rounded
-    proof : demand-range forecast + newsvendor decision at each product's critical ratio
-
-Run: uv run python -m proof_ml.backtest
-Writes ml/artifacts/backtest.json for the web app.
+Run: uv run python -m proof_ml.backtest [--rebuild]
 """
 
 from __future__ import annotations
 
 import json
-from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
 
-from proof_ml.censoring import estimate_demand
-from proof_ml.data import daily_sales, hourly_sales, load_transactions, product_prices
-from proof_ml.features import build_frame
-from proof_ml.forecast import DemandForecaster
 from proof_ml.newsvendor import bake_quantity, critical_ratio
-from proof_ml.products import DEFAULT_COST_RATIO, weight_kg
+from proof_ml.pipeline import ARTIFACTS, Replay, load
+from proof_ml.policies import (
+    SimResult,
+    habit_bake,
+    metrics,
+    simulate_replan,
+    simulate_static,
+)
+from proof_ml.products import DEFAULT_COST_RATIO, DEFAULT_WASTE_PENALTY
 
-TEST_START = pd.Timestamp("2022-04-01")
-HABIT_BUFFER = 1.15
-ARTIFACTS = Path(__file__).resolve().parents[2] / "artifacts"
+HABIT_BUFFER = 0.15
+CO2_KG_PER_KG_BREAD = 1.3  # cradle-to-shelf footprint of bread, order of magnitude; see docs/methodology.md
 
 
-def select_products(demand: pd.DataFrame, before: pd.Timestamp) -> list[str]:
-    """Products that sell steadily (>= 3/day, <= 30% zero days), judged on training data only."""
-    train = demand[demand["date"] < before]
-    stats = train.groupby("article")["qty"].agg(mean="mean", zero_share=lambda s: (s == 0).mean())
-    return sorted(stats[(stats["mean"] >= 3) & (stats["zero_share"] <= 0.3)].index)
-
-
-def simulate(bake: np.ndarray, demand: np.ndarray, price: np.ndarray, cost: np.ndarray,
-             kg: np.ndarray) -> dict[str, float]:
-    sold = np.minimum(bake, demand)
-    waste = np.maximum(bake - demand, 0)
-    lost = np.maximum(demand - bake, 0)
+def run_policies(rp: Replay, cost_ratio: float = DEFAULT_COST_RATIO,
+                 waste_penalty_ratio: float = DEFAULT_WASTE_PENALTY,
+                 habit_buffer: float = HABIT_BUFFER) -> dict[str, SimResult]:
+    r = rp.rows
+    price = r["price"].to_numpy()
+    cost = price * cost_ratio
+    cr = critical_ratio(price, cost, waste_penalty=price * waste_penalty_ratio)
     return {
-        "baked_units": float(bake.sum()),
-        "sold_units": float(sold.sum()),
-        "waste_units": float(waste.sum()),
-        "waste_kg": float((waste * kg).sum()),
-        "waste_cost_eur": float((waste * cost).sum()),
-        "lost_sales_units": float(lost.sum()),
-        "lost_margin_eur": float((lost * (price - cost)).sum()),
-        "stockout_rate": float((lost >= 1).mean()),
-        "fill_rate": float(sold.sum() / demand.sum()),
-        "profit_eur": float((sold * price - bake * cost).sum()),
+        "habit": simulate_static(habit_bake(r["habit_base"].to_numpy(), habit_buffer), rp.hourly),
+        "plain": simulate_static(np.round(rp.point), rp.hourly),
+        "proof_no_censoring": simulate_static(bake_quantity(rp.q_naive, rp.levels, cr), rp.hourly),
+        "proof": simulate_static(bake_quantity(rp.q_preds, rp.levels, cr), rp.hourly),
+        "proof_replan": simulate_replan(rp.q_preds, rp.levels, cr, rp.hourly, rp.share,
+                                        r["close_hour"].to_numpy()),
     }
 
 
-def run(cost_ratio: float = DEFAULT_COST_RATIO, waste_penalty_ratio: float = 0.0) -> dict:
-    tx = load_transactions()
-    demand = estimate_demand(daily_sales(tx), hourly_sales(tx))
-    products = select_products(demand, TEST_START)
-    demand = demand[demand["article"].isin(products)]
+def _metrics_all(rp: Replay, sims: dict[str, SimResult], cost_ratio: float) -> dict[str, dict[str, float]]:
+    price = rp.rows["price"].to_numpy()
+    return {k: metrics(s, price, price * cost_ratio, rp.rows["kg"].to_numpy()) for k, s in sims.items()}
 
-    frame = build_frame(demand)
-    train, test = frame[frame["date"] < TEST_START], frame[frame["date"] >= TEST_START].copy()
-    model = DemandForecaster().fit(train)
 
-    prices = product_prices(tx).set_index("article")["price"]
-    test["price"] = test["article"].astype(str).map(prices).to_numpy()
-    test["cost"] = test["price"] * cost_ratio
-    test["kg"] = test["article"].astype(str).map(weight_kg).to_numpy()
-    d, p, c, kg = (test[k].to_numpy(dtype=float) for k in ("value", "price", "cost", "kg"))
+def frontier(rp: Replay) -> dict[str, list[dict[str, float]]]:
+    """Waste vs. fill rate as each policy's single knob is turned. Lower-right is better."""
+    r = rp.rows
+    price, kg = r["price"].to_numpy(), r["kg"].to_numpy()
+    cost = price * DEFAULT_COST_RATIO
+    close = r["close_hour"].to_numpy()
 
-    habit_base = test["dow4"].fillna(test["roll7"]).to_numpy()
-    q_preds = model.predict_quantiles(test)
-    cr = critical_ratio(p, c, waste_penalty=p * waste_penalty_ratio)
-    policies = {
-        "habit": np.ceil(habit_base * HABIT_BUFFER),
-        "plain": np.round(model.predict_point(test)),
-        "proof": bake_quantity(q_preds, model.quantiles, cr),
-    }
-    results = {name: simulate(b, d, p, c, kg) for name, b in policies.items()}
+    def point(s: SimResult, knob: float) -> dict[str, float]:
+        m = metrics(s, price, cost, kg)
+        return {"knob": round(knob, 3), "fill_rate": m["fill_rate"], "waste_kg": m["waste_kg"],
+                "stockout_rate": m["stockout_rate"], "profit_eur": m["profit_eur"]}
 
-    weeks = test["date"].nunique() / 6  # ~6 open days per week
-    stock = demand[demand["date"] >= TEST_START]
-    summary = {
-        "test_period": [str(test["date"].min().date()), str(test["date"].max().date())],
-        "open_days": int(test["date"].nunique()),
-        "products": products,
-        "assumptions": {"cost_ratio": cost_ratio, "habit_buffer": HABIT_BUFFER,
-                        "waste_penalty_ratio": waste_penalty_ratio,
-                        "critical_ratio_mean": float(np.mean(cr))},
+    habit = [point(simulate_static(habit_bake(r["habit_base"].to_numpy(), b), rp.hourly), b)
+             for b in np.round(np.arange(-0.2, 0.51, 0.05), 2)]
+    levels = np.round(np.arange(0.3, 0.951, 0.05), 2)
+    proof = [point(simulate_static(bake_quantity(rp.q_preds, rp.levels, lv), rp.hourly), lv) for lv in levels]
+    replan = [point(simulate_replan(rp.q_preds, rp.levels, np.full(len(r), lv), rp.hourly, rp.share, close), lv)
+              for lv in levels]
+    return {"habit": habit, "proof": proof, "proof_replan": replan}
+
+
+def sensitivity(rp: Replay) -> list[dict[str, float]]:
+    """Does Proof (with re-planning) still beat habit if our assumptions are off?"""
+    out = []
+    for cost_ratio in (0.25, 0.35, 0.45):
+        for buffer in (0.0, 0.10, 0.15, 0.25):
+            sims = run_policies(rp, cost_ratio=cost_ratio, habit_buffer=buffer)
+            m = _metrics_all(rp, {"habit": sims["habit"], "proof_replan": sims["proof_replan"]}, cost_ratio)
+            out.append({
+                "cost_ratio": cost_ratio, "habit_buffer": buffer,
+                "habit_waste_kg": m["habit"]["waste_kg"], "proof_waste_kg": m["proof_replan"]["waste_kg"],
+                "habit_fill_rate": m["habit"]["fill_rate"], "proof_fill_rate": m["proof_replan"]["fill_rate"],
+                "habit_profit_eur": m["habit"]["profit_eur"], "proof_profit_eur": m["proof_replan"]["profit_eur"],
+            })
+    return out
+
+
+def weekly(rp: Replay, sims: dict[str, SimResult]) -> list[dict]:
+    kg = rp.rows["kg"].to_numpy()
+    df = pd.DataFrame({"week": rp.rows["date"].dt.to_period("W-SUN").dt.start_time})
+    for k in ("habit", "plain", "proof", "proof_replan"):
+        df[k] = sims[k].waste * kg
+    g = df.groupby("week").sum().reset_index()
+    g["week"] = g["week"].dt.strftime("%Y-%m-%d")
+    return g.round(2).to_dict(orient="records")
+
+
+def per_product(rp: Replay, sims: dict[str, SimResult]) -> list[dict]:
+    r = rp.rows
+    df = pd.DataFrame({"article": r["article"], "demand": sims["habit"].demand, "price": r["price"]})
+    for k in ("habit", "proof_replan"):
+        df[f"{k}_waste"] = sims[k].waste
+        df[f"{k}_lost"] = sims[k].lost
+    g = df.groupby("article").agg(price=("price", "last"), demand=("demand", "sum"),
+                                  habit_waste=("habit_waste", "sum"), proof_waste=("proof_replan_waste", "sum"),
+                                  habit_lost=("habit_lost", "sum"), proof_lost=("proof_replan_lost", "sum"))
+    g = g.sort_values("demand", ascending=False).reset_index()
+    return g.round(2).to_dict(orient="records")
+
+
+def calibration(rp: Replay) -> dict[str, list[float]]:
+    """Share of product-days where true demand fell at or below each forecast quantile.
+    A calibrated forecast sits on the diagonal (the 0.9 quantile covers 90% of days)."""
+    d = rp.rows["value"].to_numpy()[:, None]
+    return {"levels": rp.levels.tolist(),
+            "corrected": (d <= rp.q_preds).mean(axis=0).round(4).tolist(),
+            "naive": (d <= rp.q_naive).mean(axis=0).round(4).tolist()}
+
+
+def matched_service(front: dict[str, list[dict[str, float]]], fill: float) -> dict[str, float | None]:
+    """Waste each policy needs to reach the habit's fill rate (linear interpolation on its curve)."""
+    out: dict[str, float | None] = {}
+    for k, pts in front.items():
+        f = np.array([p["fill_rate"] for p in pts])
+        w = np.array([p["waste_kg"] for p in pts])
+        out[k] = float(np.interp(fill, f, w)) if f.min() <= fill <= f.max() else None
+    return out
+
+
+def summarize(rp: Replay) -> dict:
+    sims = run_policies(rp)
+    m = _metrics_all(rp, sims, DEFAULT_COST_RATIO)
+    weeks = rp.rows["date"].nunique() / 7 * (7 / 6.2)  # open ~6.2 days a week
+    h, p = m["habit"], m["proof_replan"]
+    stock = rp.rows
+    front = frontier(rp)
+    matched = matched_service(front, h["fill_rate"])
+    return {
+        "test_period": [str(stock["date"].min().date()), str(stock["date"].max().date())],
+        "open_days": int(stock["date"].nunique()),
+        "weeks": round(weeks, 1),
+        "products": rp.products,
+        "assumptions": {"cost_ratio": DEFAULT_COST_RATIO, "habit_buffer": HABIT_BUFFER,
+                        "waste_penalty_ratio": DEFAULT_WASTE_PENALTY,
+                        "co2_kg_per_kg": CO2_KG_PER_KG_BREAD, "checks": [7, 11, 14]},
         "censoring": {"stockout_days_share": float(stock["stockout"].mean()),
-                      "demand_uplift_units": float((stock["demand"] - stock["qty"]).sum())},
-        "policies": results,
-        "proof_vs_habit_per_week": {
-            "waste_kg_avoided": (results["habit"]["waste_kg"] - results["proof"]["waste_kg"]) / weeks,
-            "waste_units_avoided": (results["habit"]["waste_units"] - results["proof"]["waste_units"]) / weeks,
-            "profit_gain_eur": (results["proof"]["profit_eur"] - results["habit"]["profit_eur"]) / weeks,
+                      "demand_added_units": float((stock["value"] - stock["qty"]).sum())},
+        "policies": m,
+        "headline": {
+            "waste_cut_pct": 1 - p["waste_kg"] / h["waste_kg"],
+            "waste_kg_per_week": (h["waste_kg"] - p["waste_kg"]) / weeks,
+            "waste_units_per_week": (h["waste_units"] - p["waste_units"]) / weeks,
+            "co2_kg_per_week": (h["waste_kg"] - p["waste_kg"]) / weeks * CO2_KG_PER_KG_BREAD,
+            "profit_gain_eur_per_week": (p["profit_eur"] - h["profit_eur"]) / weeks,
+            "fill_rate_habit": h["fill_rate"], "fill_rate_proof": p["fill_rate"],
         },
+        "matched_service": {"fill_rate": h["fill_rate"], "waste_kg": matched,
+                            "waste_cut_pct": 1 - matched["proof"] / h["waste_kg"] if matched["proof"] else None},
+        "calibration": calibration(rp),
+        "frontier": front,
+        "sensitivity": sensitivity(rp),
+        "weekly_waste_kg": weekly(rp, sims),
+        "per_product": per_product(rp, sims),
     }
-    return summary
 
 
 def main() -> None:
-    summary = run()
+    rp = load(rebuild="--rebuild" in sys.argv)
+    s = summarize(rp)
     ARTIFACTS.mkdir(exist_ok=True)
-    (ARTIFACTS / "backtest.json").write_text(json.dumps(summary, indent=2))
+    (ARTIFACTS / "backtest.json").write_text(json.dumps(s, indent=2))
 
-    print(f"test {summary['test_period'][0]} .. {summary['test_period'][1]}, "
-          f"{summary['open_days']} open days, {len(summary['products'])} products")
-    print(f"sold-out product-days detected: {summary['censoring']['stockout_days_share']:.1%}, "
-          f"demand added back: {summary['censoring']['demand_uplift_units']:.0f} units")
-    table = pd.DataFrame(summary["policies"]).T
-    print(table.round(3).to_string())
-    print("\nProof vs habit, per week:", {k: round(v, 1) for k, v in summary["proof_vs_habit_per_week"].items()})
+    print(f"test {s['test_period'][0]} .. {s['test_period'][1]}, {s['open_days']} open days, "
+          f"{len(s['products'])} products")
+    print(f"sold-out product-days: {s['censoring']['stockout_days_share']:.1%}, "
+          f"demand added back: {s['censoring']['demand_added_units']:.0f} units")
+    print(pd.DataFrame(s["policies"]).T.round(3).to_string())
+    print("matched service:", s["matched_service"])
+    cal = s["calibration"]
+    print("calibration (level: corrected / naive):",
+          [(lv, c, n) for lv, c, n in zip(cal["levels"], cal["corrected"], cal["naive"])][::3])
+    print("\nheadline:", {k: round(v, 3) for k, v in s["headline"].items()})
+    print("\nsensitivity (cost_ratio, buffer -> waste habit/proof, fill habit/proof, profit habit/proof):")
+    for row in s["sensitivity"]:
+        print(f"  {row['cost_ratio']:.2f} {row['habit_buffer']:.2f} -> "
+              f"{row['habit_waste_kg']:7.0f}/{row['proof_waste_kg']:6.0f} kg  "
+              f"{row['habit_fill_rate']:.3f}/{row['proof_fill_rate']:.3f}  "
+              f"{row['habit_profit_eur']:8.0f}/{row['proof_profit_eur']:8.0f} €")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
-data/raw/
-ml/artifacts/*.pkl
 __pycache__/
-.venv/
+.DS_Store
+.env*
+.next/
 .pytest_cache/
 .ruff_cache/
+.venv/
+data/raw/
+ml/artifacts/*.pkl
 node_modules/
-.next/
-.env*
-.DS_Store

@@ -9,6 +9,12 @@ ASSUMPTIONS (stated in the write-up, editable in the app):
 from __future__ import annotations
 
 DEFAULT_COST_RATIO = 0.35
+# Waste penalty as a share of price: disposal, plus the bakery's own wish to waste less.
+# 0 = pure profit. 0.5 sits on the flat top of the profit curve while cutting waste hard.
+DEFAULT_WASTE_PENALTY = 0.5
+
+# Sold at the counter but not baked; excluded from planning.
+NOT_BAKED = {"CAFE OU EAU", "BOISSON 33CL", "THE", "CAFE", "EAU"}
 DEFAULT_WEIGHT_KG = 0.15
 
 WEIGHT_KG: dict[str, float] = {
