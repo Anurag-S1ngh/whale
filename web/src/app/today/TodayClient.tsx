@@ -19,11 +19,11 @@ const STEP_MS = 900;
 export function shelfAt(item: DayItem, hours: number[], hour: number) {
   const i = Math.min(hours.indexOf(hour) === -1 ? hours.length : hours.indexOf(hour), hours.length);
   const sum = (a: number[], n: number) => a.slice(0, n).reduce((s, x) => s + x, 0);
-  const prevStock = i > 0 ? item.proof.stock[i - 1] : 0;
-  const bakeNow = i < hours.length ? item.proof.bakes[i] : 0;
+  const prevStock = i > 0 ? item.whale.stock[i - 1] : 0;
+  const bakeNow = i < hours.length ? item.whale.bakes[i] : 0;
   return {
-    baked: sum(item.proof.bakes, Math.min(i + 1, hours.length)),
-    sold: sum(item.proof.sold, i),
+    baked: sum(item.whale.bakes, Math.min(i + 1, hours.length)),
+    sold: sum(item.whale.sold, i),
     shelf: prevStock + bakeNow,
     bakeNow,
     demandSoFar: sum(item.hourly_demand, i),
@@ -256,7 +256,7 @@ export function TodayClient() {
                         {plan!.checks.map((c) => {
                           const idx = plan!.hours.indexOf(c);
                           const shown = clock >= c;
-                          const v = it.proof.bakes[idx];
+                          const v = it.whale.bakes[idx];
                           return (
                             <td key={c} className="num px-2 py-2.5 text-right">
                               {!shown ? (
@@ -275,7 +275,7 @@ export function TodayClient() {
                         })}
                         <td className="num px-2 py-2.5 text-right text-ink">{int(s.sold)}</td>
                         <td className="num px-2 py-2.5 text-right text-ink">
-                          {isClosed ? int(it.proof.waste) : int(s.shelf)}
+                          {isClosed ? int(it.whale.waste) : int(s.shelf)}
                         </td>
                         <td className="px-5 py-2.5">
                           <Status s={s} closed={isClosed} it={it} justChecked={plan!.checks.includes(clock)} />
@@ -335,17 +335,17 @@ export function TodayClient() {
                 <Compare
                   label="Binned"
                   habit={`${int(plan.totals.habit.waste_units)} items · ${Math.round(plan.totals.habit.waste_kg)} kg`}
-                  proof={plan.totals.proof.waste_units}
-                  proofSuffix={`items · ${Math.round(plan.totals.proof.waste_kg)} kg`}
-                  better={plan.totals.proof.waste_kg <= plan.totals.habit.waste_kg}
+                  whale={plan.totals.whale.waste_units}
+                  whaleSuffix={`items · ${Math.round(plan.totals.whale.waste_kg)} kg`}
+                  better={plan.totals.whale.waste_kg <= plan.totals.habit.waste_kg}
                 />
                 <Compare
                   label="Customers turned away"
                   habit={int(plan.totals.habit.lost_units)}
-                  proof={plan.totals.proof.lost_units}
-                  better={plan.totals.proof.lost_units <= plan.totals.habit.lost_units}
+                  whale={plan.totals.whale.lost_units}
+                  better={plan.totals.whale.lost_units <= plan.totals.habit.lost_units}
                 />
-                <Compare label="Baked" habit={int(plan.totals.habit.baked)} proof={plan.totals.proof.baked} better neutral />
+                <Compare label="Baked" habit={int(plan.totals.habit.baked)} whale={plan.totals.whale.baked} better neutral />
               </div>
             ) : (
               <p className="mt-2 text-body">
@@ -372,9 +372,9 @@ function Status({
   justChecked: boolean;
 }) {
   if (closed) {
-    if (it.proof.lost >= 1) return <Badge tone="danger">Ran out · {int(it.proof.lost)} missed</Badge>;
-    return it.proof.waste >= 1 ? (
-      <Badge tone="muted">{int(it.proof.waste)} left over</Badge>
+    if (it.whale.lost >= 1) return <Badge tone="danger">Ran out · {int(it.whale.lost)} missed</Badge>;
+    return it.whale.waste >= 1 ? (
+      <Badge tone="muted">{int(it.whale.waste)} left over</Badge>
     ) : (
       <Badge tone="good">Sold through</Badge>
     );
@@ -399,15 +399,15 @@ function Badge({ tone, children }: { tone: "good" | "action" | "danger" | "muted
 function Compare({
   label,
   habit,
-  proof,
-  proofSuffix = "",
+  whale,
+  whaleSuffix = "",
   better,
   neutral,
 }: {
   label: string;
   habit: string;
-  proof: number;
-  proofSuffix?: string;
+  whale: number;
+  whaleSuffix?: string;
   better: boolean;
   neutral?: boolean;
 }) {
@@ -420,9 +420,9 @@ function Compare({
         <span
           className={`inline-flex rounded-full px-3 py-1 ${neutral ? "bg-cream" : better ? "bg-green-soft" : "bg-red-soft"}`}
         >
-          <RollingNumber text={int(proof)} className="figure text-[36px] text-ink" />
+          <RollingNumber text={int(whale)} className="figure text-[36px] text-ink" />
         </span>
-        {proofSuffix && <span className="text-[13px] text-body">{proofSuffix}</span>}
+        {whaleSuffix && <span className="text-[13px] text-body">{whaleSuffix}</span>}
       </p>
     </div>
   );

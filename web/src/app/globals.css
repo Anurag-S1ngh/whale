@@ -243,6 +243,24 @@ input[type="range"] {
   will-change: transform;
 }
 
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    font-size: 12px;
+  }
+  /* Paper: no shadows, no animation, nothing cropped by scroll containers. */
+  .ui {
+    box-shadow: none;
+    border: 1px solid var(--line);
+    overflow: visible;
+  }
+  .pop {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,18 +1,14 @@
 # Whale: bake to demand, not to habit
 
-Arbiter Hacks V1 · **Theme Track: Rethinking Waste**
+**Arbiter Hacks V1 · Theme Track: Rethinking Waste**
 
-Small bakeries bin unsold bread every evening because they bake from habit: last few weeks plus a safety
-margin, all at opening. Whale tells the baker how much of each item to bake, and when to bake more:
+Small bakeries throw away unsold bread every evening because they bake from habit: last few weeks plus a safety
+margin, all at opening. Whale tells the baker how much of each item to bake, and when to bake more. Replayed on six
+months of a real bakery's sales, it **halves waste while turning fewer customers away**.
 
-1. **Correct for sell-outs.** Sales records stop when the shelf is empty, so raw sales understate demand. Whale
-   detects sell-outs from the time of each product's last sale and estimates the missing demand.
-2. **Forecast a range.** One LightGBM model per quantile predicts the full spread of tomorrow's demand for every
-   product.
-3. **Pick the amount that pays.** The newsvendor rule weighs a leftover (bake cost + waste penalty) against a
-   missed sale (lost margin) and picks the matching point in the range.
-4. **Bake in waves.** It bakes for the morning at opening, then re-checks at 11:00 and 14:00 against how the day is
-   actually going.
+![Whale home page](docs/images/home.jpg)
+
+**Live demo:** _add link after deploying_ · **Video:** _add link after recording_
 
 ## Results
 
@@ -20,77 +16,112 @@ Replayed on 180 days of real sales the model never saw (Apr–Sep 2022, 27 produ
 
 | | Waste | Demand met | Missed sales | Profit |
 |---|---|---|---|---|
-| Baker's habit (same weekday, last 4 weeks, +15%) | 6.7 t | 85.0% | 16,357 | €71.7k |
-| **Whale** | **3.4 t (−49%)** | **90.5%** | **10,353 (−37%)** | **€85.0k** |
+| Baker's habit (same weekday, last 4 weeks, +15%) | 6.8 t | 84.9% | 16,638 | €72.1k |
+| **Whale** | **3.4 t (−50%)** | **90.4%** | **10,550 (−37%)** | **€85.8k** |
 
-That's **~126 kg (635 items) of food and ~164 kg CO₂e saved per week** for one shop, plus about €510 a week.
-Whale wins on waste, demand met and profit for every combination of bake cost (25–45% of price) and habit buffer
-(0–25%) we tried. Full evidence, including the honest trade-offs, is on the app's **Impact** and **Method** pages.
+That's **~130 kg (650 items) of food and ~170 kg CO₂e saved per week** for one shop, plus about €524 a week.
 
-## Run it
+**Checks that we aren't fooling ourselves**
 
-Requires Python 3.12 with [uv](https://docs.astral.sh/uv/), Node 20+ and pnpm.
+- **No leakage.** The model, and the sell-out correction it learns from, only use days before 1 Apr 2022.
+- **Scored on recorded sales only**, with no sell-out correction at all: waste still falls 7.4 t → 4.3 t (−42%),
+  demand met rises 87.6% → 91.5%, and profit is higher.
+- **Assumptions varied.** Whale wins on waste, demand met and profit for every bake cost (25–45% of price), habit
+  buffer (0–25%) and waste penalty (0–100% of price) we tried.
+- **Day by day.** Whale wastes less than the habit on 68% of days. The gains are averages, not every-day wins.
 
-```bash
-./scripts/get_data.sh                       # download the dataset (not committed)
+![Every policy on the same days](docs/images/impact.jpg)
 
-cd ml
-uv sync
-uv run python -m proof_ml.backtest --rebuild   # train + replay (~2 min) -> ml/artifacts/backtest.json
-uv run uvicorn proof_ml.api:app --port 8790    # API
+## How it works
 
-cd ../web
-pnpm install
-pnpm sync-data                              # copy backtest.json into the app
-pnpm dev                                    # http://localhost:3000
-```
+1. **Correct for sell-outs.** Sales records stop when the shelf is empty, so raw sales understate demand. Whale
+   flags a sell-out when, at the product's normal pace, at least 3 more sales were expected after its last one
+   (a 5% chance of silence by luck), then estimates the missing demand.
+2. **Forecast a range.** LightGBM quantile models (5th–95th percentile) on scale-free features, so one model serves
+   every product. Calibrated on the test period: the median covers 51.6% of days (raw-sales model: 45.0%).
+3. **Pick the amount that pays.** The newsvendor rule weighs a leftover (bake cost + waste penalty) against a
+   missed sale (lost margin): bake to the demand quantile at `CR = (price − cost) / (price + penalty)`.
+4. **Bake in waves.** Bake for the morning at opening, then re-check at 11:00 and 14:00 against how the day is
+   actually going, and top up only where it's running hot.
 
-Set `NEXT_PUBLIC_API_URL` if the API isn't on `http://localhost:8790`. Set `PROOF_CORS_ORIGINS` on the API for
-the web app's origin. `ml/Dockerfile` builds the API with data and models baked in (untested; see Known gaps).
-
-Tests and checks:
-
-```bash
-cd ml && uv run pytest -q && uv run ruff check src tests
-cd web && pnpm lint && pnpm typecheck && pnpm build
-```
+![Replaying a real day at the 11:00 check](docs/images/today.jpg)
 
 ## The app
 
 | Page | What it shows |
 |---|---|
-| **Today** | Replays a real day hour by hour: the opening bake, the 11:00 and 14:00 top-ups, what sold, what's on the shelf, and the end-of-day bin vs. the habit. Select a product to see *why*: its demand range, the cost trade-off, and an hourly chart. Sliders change the economics live. |
-| **Impact** | Every policy on the same 180 days, waste vs. service curves, week-by-week waste, sensitivity grid, forecast calibration, per-product results. |
-| **Your bakery** | Upload a sales CSV (date, article, quantity, optional time and price; 4+ weeks) and get tomorrow's bake sheet. Uses a portable model with no calendar or product features, so it transfers to other shops. |
-| **Method** | Assumptions, the pilot we'd run to measure impact in a real shop, and limits. |
+| **Today** | A real day replayed hour by hour: opening bake, 11:00 and 14:00 top-ups, shelf stock, the end-of-day bin vs. the habit, and *why* for each product. Sliders change the economics live. |
+| **Impact** | Every policy on the same 180 days, waste-vs-service curves, week-by-week waste, sensitivity grids, the recorded-sales check, forecast calibration, per-product results. |
+| **Your bakery** | Upload a till export (date, article, quantity, optional time and price; 4+ weeks) and get a printable bake sheet for tomorrow. Uses a portable model with no calendar or product features, so it transfers to other shops. |
+| **Method** | Assumptions, the 4-week pilot we'd run to measure impact in a real shop, and limits. |
 
-## Layout
+![Waste vs. demand met at every setting](docs/images/impact-frontier.jpg)
+
+## Architecture
 
 ```
-ml/src/proof_ml/
-  data.py        load + clean transactions, daily and hourly totals
-  censoring.py   sell-out detection (Poisson test on the silent hours) and demand estimate
-  features.py    scale-free features (full and portable sets)
-  forecast.py    LightGBM quantile models + point model
-  newsvendor.py  critical ratio, quantile interpolation, bake quantity
-  policies.py    hour-by-hour simulation: static bakes and wave re-planning
-  pipeline.py    builds and caches everything (train before 2022-04-01, test after)
-  backtest.py    replay, frontier, sensitivity, calibration -> artifacts/backtest.json
-  upload.py      plan from any bakery's CSV
-  api.py         FastAPI
-web/             Next.js 16 app (Today, Impact, Your bakery, Method)
-docs/            idea one-pager and Devpost submission draft
+ till CSV / Kaggle data
+          │
+          ▼
+ ml/ (Python 3.12, uv)                         web/ (Next.js 16, React 19, Tailwind 4)
+ ├─ data.py        clean transactions          ├─ /          landing + results
+ ├─ censoring.py   sell-out detection          ├─ /today     replay a day ── GET /api/day/{date}
+ ├─ features.py    scale-free features         ├─ /impact    evidence (static, from backtest.json)
+ ├─ forecast.py    LightGBM quantiles          ├─ /upload    your bakery ── POST /api/upload
+ ├─ newsvendor.py  bake quantity               └─ /method    assumptions and limits
+ ├─ policies.py    hour-by-hour simulation
+ ├─ backtest.py    replay + checks ──► backtest.json ──► web/src/data/
+ └─ api.py         FastAPI
 ```
+
+## Run it locally
+
+Requires Python 3.12 with [uv](https://docs.astral.sh/uv/), Node 20+ and pnpm.
+
+```bash
+./scripts/get_data.sh                          # download the dataset (not committed)
+
+cd ml
+uv sync
+uv run python -m whale_ml.backtest --rebuild   # train + replay (~2 min) -> ml/artifacts/backtest.json
+uv run uvicorn whale_ml.api:app --port 8790    # API
+
+cd ../web
+pnpm install
+pnpm sync-data                                 # copy backtest.json into the app
+pnpm dev                                       # http://localhost:3000
+```
+
+Tests and checks (also run in CI on every push):
+
+```bash
+cd ml && uv run ruff check src tests && uv run pytest -q
+cd web && pnpm lint && pnpm typecheck && pnpm build
+```
+
+## Deploy
+
+- **Web:** any Next.js host. Set `NEXT_PUBLIC_API_URL` to the API's public URL **before** building (it's baked in).
+  See `web/.env.example`.
+- **API:** `docker build -f ml/Dockerfile -t whale-api .` from the repo root. The image downloads the data and
+  trains the models at build time (~2–3 min), then serves on port 8790. Set `WHALE_CORS_ORIGINS` to the web app's
+  origin.
 
 ## Data
 
 [French bakery daily sales](https://www.kaggle.com/datasets/matthieugimbert/french-bakery-daily-sales) by
-Matthieu Gimbert: 234,005 line items, 2 Jan 2021 to 30 Sep 2022. Data © original authors. It's downloaded at
-setup, not redistributed here. `web/public/sample-sales.csv` is **synthetic** (`scripts/make_sample_csv.py`).
+Matthieu Gimbert: 234,005 line items, 2 Jan 2021 to 30 Sep 2022. Data © original authors; it's downloaded at setup,
+not redistributed here. `web/public/sample-sales.csv` is **synthetic** (`scripts/make_sample_csv.py`).
 
-## Known gaps
+## Limits
 
-- The dataset has no waste records, so waste is simulated against estimated demand. The habit is modelled, not
-  this baker's real behaviour.
-- Unit weights and the bake-cost ratio are assumptions (editable). CO₂e uses 1.3 kg per kg of bread.
-- `ml/Dockerfile` hasn't been build-tested.
+- The dataset has no waste records, so waste is simulated against estimated demand, and the habit is a model of a
+  baker, not this baker's records. A real pilot (see the Method page) is the next step.
+- One bakery in one town. The upload model has only been checked on synthetic data.
+- Unit weights and the bake-cost ratio are assumptions (editable in the app). CO₂e uses 1.3 kg per kg of bread.
+- Re-planning assumes a small top-up batch can be baked within the hour, which suits pastries and par-baked bread
+  better than long-fermented loaves.
+
+## License
+
+[MIT](LICENSE)

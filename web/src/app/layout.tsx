@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Nav />
         <main className="flex-1">{children}</main>
-        <footer className="mt-24 bg-cream-2 px-5 py-10 md:px-8">
+        <footer className="mt-24 bg-cream-2 px-5 py-10 md:px-8 print:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 text-[13px] md:flex-row md:items-center md:justify-between">
             <span className="heading text-xl">Whale</span>
             <span>Data: French bakery daily sales (Kaggle, M. Gimbert), Jan 2021 to Sep 2022</span>

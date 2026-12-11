@@ -29,7 +29,7 @@ export function WhyPanel({
   const data = plan.hours.map((h, i) => ({
     hour: `${h}`,
     demand: h < clock ? item.hourly_demand[i] : null,
-    proof: h < clock ? item.proof.stock[i] : null,
+    whale: h < clock ? item.whale.stock[i] : null,
     habit: h < clock ? item.habit.stock[i] : null,
   }));
 
@@ -126,7 +126,7 @@ export function WhyPanel({
                 isAnimationActive={false}
               />
               <Line
-                dataKey="proof"
+                dataKey="whale"
                 name="On shelf, Whale"
                 stroke="var(--blue-ink)"
                 strokeWidth={3}

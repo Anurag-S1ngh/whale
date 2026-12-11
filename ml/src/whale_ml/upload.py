@@ -12,12 +12,12 @@ import io
 import numpy as np
 import pandas as pd
 
-from proof_ml.censoring import estimate_demand
-from proof_ml.data import daily_sales
-from proof_ml.features import build_frame
-from proof_ml.forecast import DemandForecaster
-from proof_ml.newsvendor import bake_quantity, critical_ratio, quantile_at
-from proof_ml.products import weight_kg
+from whale_ml.censoring import estimate_demand
+from whale_ml.data import daily_sales
+from whale_ml.features import build_frame
+from whale_ml.forecast import DemandForecaster
+from whale_ml.newsvendor import bake_quantity, critical_ratio, quantile_at
+from whale_ml.products import weight_kg
 
 ALIASES = {
     "article": ("article", "product", "item", "name"),

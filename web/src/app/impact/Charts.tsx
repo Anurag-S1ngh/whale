@@ -19,11 +19,11 @@ const tooltipStyle = { background: "#fff", border: "none", borderRadius: 14, fon
 export function FrontierChart({ bt }: { bt: Backtest }) {
   const series = [
     { key: "habit", name: "Baker's habit (buffer −20% to +50%)", color: "var(--faint)", dash: "4 3" },
-    { key: "proof", name: "Whale, one bake at opening", color: "#e0a93a", dash: undefined },
-    { key: "proof_replan", name: "Whale, bakes in waves", color: "var(--blue-ink)", dash: undefined },
+    { key: "whale", name: "Whale, one bake at opening", color: "#e0a93a", dash: undefined },
+    { key: "whale_replan", name: "Whale, bakes in waves", color: "var(--blue-ink)", dash: undefined },
   ] as const;
   const h = bt.policies.habit;
-  const p = bt.policies.proof_replan;
+  const p = bt.policies.whale_replan;
   return (
     <div className="h-80">
       <ResponsiveContainer width="100%" height="100%">
@@ -57,7 +57,7 @@ export function FrontierChart({ bt }: { bt: Backtest }) {
               dataKey="waste_kg"
               name={s.name}
               stroke={s.color}
-              strokeWidth={s.key === "proof_replan" ? 3 : 2}
+              strokeWidth={s.key === "whale_replan" ? 3 : 2}
               strokeDasharray={s.dash}
               dot={{ r: 2 }}
               isAnimationActive={false}
@@ -82,7 +82,7 @@ export function WeeklyChart({ bt }: { bt: Backtest }) {
           <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${Math.round(Number(v))} kg`} />
           <Legend wrapperStyle={{ fontSize: 12 }} />
           <Line dataKey="habit" name="Baker's habit" stroke="var(--faint)" strokeDasharray="4 3" dot={false} isAnimationActive={false} />
-          <Line dataKey="proof_replan" name="Whale" stroke="var(--blue-ink)" strokeWidth={3} dot={false} isAnimationActive={false} />
+          <Line dataKey="whale_replan" name="Whale" stroke="var(--blue-ink)" strokeWidth={3} dot={false} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>

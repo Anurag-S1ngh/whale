@@ -38,9 +38,10 @@ export default function MethodPage() {
           compare the time of its last sale with the share of a normal day&apos;s sales that happen by then. If, at the
           normal pace, at least 3 more sales were expected (a 5% chance of silence by luck), we call it a sell-out and
           scale demand up by the missing share, capped at double. Sunday and holiday short days get their own sales
-          curve. Result: sell-outs on {pct(bt.censoring.stockout_days_share)} of product-days in the test period.
-          Croissants and pains au chocolat sell out on about one day in four (more often in summer), usually before
-          noon.
+          curve, and every curve is learned from training days only, so the test period never leaks into training.
+          Result: sell-outs on {pct(bt.censoring.stockout_days_share)} of product-days in the test period. Croissants
+          and pains au chocolat sell out on about one day in four, usually before noon. In summer 2022 croissants sold
+          out on nearly half of all days.
         </P>
 
         <H>2. Forecast a range</H>
@@ -128,8 +129,9 @@ export default function MethodPage() {
             conservative.
           </li>
           <li>
-            Whale doesn&apos;t win every day: it wastes less than the habit on about two days in three. The gains are
-            averages over {bt.open_days} days.
+            Whale doesn&apos;t win every day: it wastes less than the habit on {pct(bt.days_won.less_waste)} of days and
+            misses no more sales on {pct(bt.days_won.fewer_missed)}. The gains are averages over {bt.open_days} days.
+            The Impact page also scores every policy on recorded sales only, as a stricter check.
           </li>
           <li>
             Re-planning assumes the baker can put out a small extra batch within the hour at 11:00 and 14:00, which is

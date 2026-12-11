@@ -14,28 +14,28 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from proof_ml.censoring import (
+from whale_ml.censoring import (
     HOURS,
     day_info,
     estimate_demand,
     share_lookup,
     typical_cum_share,
 )
-from proof_ml.data import (
+from whale_ml.data import (
     RAW_CSV,
     daily_sales,
     hourly_sales,
     load_transactions,
     product_prices,
 )
-from proof_ml.features import PORTABLE_FEATURES, build_frame
-from proof_ml.forecast import DemandForecaster
-from proof_ml.products import NOT_BAKED, weight_kg
+from whale_ml.features import PORTABLE_FEATURES, build_frame
+from whale_ml.forecast import DemandForecaster
+from whale_ml.products import NOT_BAKED, weight_kg
 
 TEST_START = pd.Timestamp("2022-04-01")
 ARTIFACTS = Path(__file__).resolve().parents[2] / "artifacts"
 CACHE = ARTIFACTS / "replay.pkl"
-CACHE_VERSION = 5
+CACHE_VERSION = 6
 
 
 @dataclass
@@ -84,7 +84,10 @@ def _hourly_matrix(rows: pd.DataFrame, hourly: pd.DataFrame, curve: pd.DataFrame
 def build() -> Replay:
     tx = load_transactions()
     daily, hourly = daily_sales(tx), hourly_sales(tx)
-    demand = estimate_demand(daily, hourly)
+    # The "normal day" sales curve is learned from training days only, so nothing from the test
+    # period leaks into the sell-out correction the model is trained on.
+    train_curve = typical_cum_share(hourly[hourly["date"] < TEST_START])
+    demand = estimate_demand(daily, hourly, curve=train_curve)
     products = select_products(demand, TEST_START)
     demand = demand[demand["article"].isin(products)].reset_index(drop=True)
 
@@ -111,9 +114,7 @@ def build() -> Replay:
     rows["kg"] = rows["article"].map(weight_kg).to_numpy()
     rows["habit_base"] = rows["dow4"].fillna(rows["roll7"]).to_numpy()
 
-    train_curve = typical_cum_share(hourly[hourly["date"] < TEST_START])
-    full_curve = typical_cum_share(hourly)
-    hourly_demand, hourly_sold = _hourly_matrix(rows, hourly, full_curve)
+    hourly_demand, hourly_sold = _hourly_matrix(rows, hourly, train_curve)
     share = share_lookup(train_curve, rows["article"].to_numpy(), rows["short"].to_numpy())
 
     keep = ["date", "article", "value", "qty", "stockout", "short", "close_hour", "price", "kg",

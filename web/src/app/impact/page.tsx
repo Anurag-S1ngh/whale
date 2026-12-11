@@ -15,12 +15,12 @@ const POLICIES: { key: PolicyKey; name: string; what: string }[] = [
   { key: "habit", name: "Baker's habit", what: "Same weekday over the last 4 weeks, +15%, all baked at opening" },
   { key: "plain", name: "Plain forecast", what: "Same model's single best guess, all baked at opening" },
   {
-    key: "proof_no_censoring",
+    key: "whale_no_censoring",
     name: "Whale without sell-out fix",
     what: "Cost-based amount, model trained on raw sales",
   },
-  { key: "proof", name: "Whale, one bake", what: "Cost-based amount, all baked at opening" },
-  { key: "proof_replan", name: "Whale", what: "Cost-based amount, baked in waves (07:00, 11:00, 14:00)" },
+  { key: "whale", name: "Whale, one bake", what: "Cost-based amount, all baked at opening" },
+  { key: "whale_replan", name: "Whale", what: "Cost-based amount, baked in waves (07:00, 11:00, 14:00)" },
 ];
 
 export default function ImpactPage() {
@@ -31,9 +31,9 @@ export default function ImpactPage() {
   const buffers = [...new Set(sens.map((s) => s.habit_buffer))];
   const allWin = sens.every(
     (s) =>
-      s.proof_waste_kg < s.habit_waste_kg &&
-      s.proof_fill_rate > s.habit_fill_rate &&
-      s.proof_profit_eur > s.habit_profit_eur,
+      s.whale_waste_kg < s.habit_waste_kg &&
+      s.whale_fill_rate > s.habit_fill_rate &&
+      s.whale_profit_eur > s.habit_profit_eur,
   );
 
   return (
@@ -68,7 +68,7 @@ export default function ImpactPage() {
             delay={240}
             label="Extra profit per week"
             value={eur(h.profit_gain_eur_per_week)}
-            sub={`demand met ${pct(h.fill_rate_habit)} → ${pct(h.fill_rate_proof)}`}
+            sub={`demand met ${pct(h.fill_rate_habit)} → ${pct(h.fill_rate_whale)}`}
           />
         </ul>
 
@@ -87,7 +87,7 @@ export default function ImpactPage() {
               <tbody>
                 {POLICIES.map(({ key, name, what }) => {
                   const m = bt.policies[key];
-                  const best = key === "proof_replan";
+                  const best = key === "whale_replan";
                   return (
                     <tr key={key} className={`border-t border-line ${best ? "bg-green-soft/70" : ""}`}>
                       <td className="px-4 py-3">
@@ -107,13 +107,13 @@ export default function ImpactPage() {
           <p className="mx-auto mt-6 max-w-[640px] text-center text-body">
             Baking less always cuts waste, so waste alone proves nothing. The plain forecast wastes little because it
             runs out on {pct(bt.policies.plain.stockout_rate)} of product-days. Whale is the only policy that cuts waste{" "}
-            <em>and</em> turns fewer customers away than the habit: {int(bt.policies.proof_replan.lost_sales_units)}{" "}
+            <em>and</em> turns fewer customers away than the habit: {int(bt.policies.whale_replan.lost_sales_units)}{" "}
             missed sales instead of {int(habit.lost_sales_units)} (
-            {pct(1 - bt.policies.proof_replan.lost_sales_units / habit.lost_sales_units)} fewer).
+            {pct(1 - bt.policies.whale_replan.lost_sales_units / habit.lost_sales_units)} fewer).
           </p>
           <p className="mx-auto mt-3 max-w-[640px] text-center text-body">
             One honest trade-off: Whale runs out on slightly more product-days (
-            {pct(bt.policies.proof_replan.stockout_rate)} vs {pct(habit.stockout_rate)}). It bakes lean, so it often
+            {pct(bt.policies.whale_replan.stockout_rate)} vs {pct(habit.stockout_rate)}). It bakes lean, so it often
             sells the last croissant late in the day. The habit runs out less often, but when it misses, it misses big:
             it was set from last month, not from today.
           </p>
@@ -123,7 +123,7 @@ export default function ImpactPage() {
           <p className="mx-auto mb-8 max-w-[560px] text-center text-body">
             Each curve turns one knob: the habit&apos;s buffer, or how cautious Whale is. Lower and further right is
             better. At the habit&apos;s level of service, the one-bake version already needs about{" "}
-            {kg(bt.frontier.proof.length ? interpWaste(bt, habit.fill_rate) : 0)} of waste instead of{" "}
+            {kg(bt.frontier.whale.length ? interpWaste(bt, habit.fill_rate) : 0)} of waste instead of{" "}
             {kg(habit.waste_kg)}. Baking in waves moves the whole curve: even its leanest setting meets more demand than
             the habit does.
           </p>
@@ -169,13 +169,13 @@ export default function ImpactPage() {
                     <td className="num px-4 py-3">{Math.round(c * 100)}% of price</td>
                     {buffers.map((b) => {
                       const s = sens.find((x) => x.cost_ratio === c && x.habit_buffer === b)!;
-                      const cut = 1 - s.proof_waste_kg / s.habit_waste_kg;
+                      const cut = 1 - s.whale_waste_kg / s.habit_waste_kg;
                       return (
                         <td key={b} className="num px-3 py-3 text-right">
                           <div className="font-medium text-green-ink">−{pct(cut)} waste</div>
                           <div className="text-[13px] text-body">
-                            +{((s.proof_fill_rate - s.habit_fill_rate) * 100).toFixed(1)} pts met ·{" "}
-                            {eur((s.proof_profit_eur - s.habit_profit_eur) / bt.weeks)}/wk
+                            +{((s.whale_fill_rate - s.habit_fill_rate) * 100).toFixed(1)} pts met ·{" "}
+                            {eur((s.whale_profit_eur - s.habit_profit_eur) / bt.weeks)}/wk
                           </div>
                         </td>
                       );
@@ -185,6 +185,60 @@ export default function ImpactPage() {
               </tbody>
             </table>
           </div>
+
+          <p className="mx-auto mt-10 mb-6 max-w-[560px] text-center text-body">
+            The waste penalty is our choice, not data. Here it is varied from 0 (pure profit) to 100% of the price.
+          </p>
+          <div className="ui overflow-x-auto">
+            <table className="w-full min-w-[560px] text-sm">
+              <thead className="text-[13px] whitespace-nowrap text-body">
+                <tr>
+                  <th className="px-4 py-3 text-left font-medium">Waste penalty</th>
+                  <th className="px-3 py-3 text-right font-medium">Waste, Whale vs habit</th>
+                  <th className="px-3 py-3 text-right font-medium">Demand met</th>
+                  <th className="px-3 py-3 text-right font-medium">Profit per week</th>
+                </tr>
+              </thead>
+              <tbody className="num">
+                {bt.penalty_sensitivity.map((p) => (
+                  <tr key={p.waste_penalty_ratio} className="border-t border-line">
+                    <td className="px-4 py-3">
+                      {Math.round(p.waste_penalty_ratio * 100)}% of price
+                      {p.waste_penalty_ratio === bt.assumptions.waste_penalty_ratio && (
+                        <span className="ml-2 rounded-full bg-cream px-2 py-0.5 text-[12px] text-body">default</span>
+                      )}
+                    </td>
+                    <td className="px-3 py-3 text-right">
+                      <span
+                        className={
+                          p.whale_waste_kg < p.habit_waste_kg
+                            ? "font-medium text-green-ink"
+                            : "font-medium text-red-ink"
+                        }
+                      >
+                        {signedPct(p.whale_waste_kg / p.habit_waste_kg - 1)}
+                      </span>{" "}
+                      <span className="text-body">({kg(p.whale_waste_kg)})</span>
+                    </td>
+                    <td className="px-3 py-3 text-right">
+                      {pct(p.whale_fill_rate, 1)} <span className="text-body">vs {pct(p.habit_fill_rate, 1)}</span>
+                    </td>
+                    <td className="px-3 py-3 text-right">
+                      {signedEur((p.whale_profit_eur - p.habit_profit_eur) / bt.weeks)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+
+        <Section id="raw-sales" title="Scored on recorded sales only">
+          <p className="mx-auto mb-8 max-w-[560px] text-center text-body">
+            Whale learns from demand with sell-outs filled back in, so scoring it on that same demand could flatter it.
+            This stricter check replays every day against only what the till recorded.
+          </p>
+          <RawSalesCheck r={bt.raw_sales_check} weeks={bt.weeks} />
         </Section>
 
         <Section id="calibration" title="Can the forecast's ranges be trusted?">
@@ -221,15 +275,15 @@ export default function ImpactPage() {
                     <td className="px-3 py-2 text-right">{eur(p.price, 2)}</td>
                     <td className="px-3 py-2 text-right">{int(p.habit_waste)}</td>
                     <td
-                      className={`px-3 py-2 text-right ${p.proof_waste <= p.habit_waste ? "text-green-ink" : "text-red-ink"}`}
+                      className={`px-3 py-2 text-right ${p.whale_waste <= p.habit_waste ? "text-green-ink" : "text-red-ink"}`}
                     >
-                      {int(p.proof_waste)}
+                      {int(p.whale_waste)}
                     </td>
                     <td className="px-3 py-2 text-right">{int(p.habit_lost)}</td>
                     <td
-                      className={`px-3 py-2 text-right ${p.proof_lost <= p.habit_lost ? "text-green-ink" : "text-red-ink"}`}
+                      className={`px-3 py-2 text-right ${p.whale_lost <= p.habit_lost ? "text-green-ink" : "text-red-ink"}`}
                     >
-                      {int(p.proof_lost)}
+                      {int(p.whale_lost)}
                     </td>
                   </tr>
                 ))}
@@ -250,7 +304,7 @@ export default function ImpactPage() {
 }
 
 function interpWaste(bt: Backtest, fill: number) {
-  const pts = bt.frontier.proof;
+  const pts = bt.frontier.whale;
   for (let i = 1; i < pts.length; i++) {
     const a = pts[i - 1];
     const b = pts[i];
@@ -296,5 +350,59 @@ function Section({ id, title, children }: { id: string; title: string; children:
       </h2>
       {children}
     </section>
+  );
+}
+
+function signedPct(x: number) {
+  return `${x > 0 ? "+" : "−"}${Math.abs(Math.round(x * 100))}%`;
+}
+
+function signedEur(x: number) {
+  return `${x >= 0 ? "+" : "−"}${eur(Math.abs(x))}`;
+}
+
+function RawSalesCheck({ r, weeks }: { r: Backtest["raw_sales_check"]; weeks: number }) {
+  const rows = [
+    {
+      label: "Waste",
+      habit: kg(r.habit_waste_kg),
+      whale: kg(r.whale_waste_kg),
+      good: r.whale_waste_kg < r.habit_waste_kg,
+    },
+    {
+      label: "Demand met",
+      habit: pct(r.habit_fill_rate, 1),
+      whale: pct(r.whale_fill_rate, 1),
+      good: r.whale_fill_rate >= r.habit_fill_rate,
+    },
+    {
+      label: "Missed sales",
+      habit: int(r.habit_lost_units),
+      whale: int(r.whale_lost_units),
+      good: r.whale_lost_units <= r.habit_lost_units,
+    },
+    {
+      label: "Profit per week",
+      habit: eur(r.habit_profit_eur / weeks),
+      whale: eur(r.whale_profit_eur / weeks),
+      good: r.whale_profit_eur >= r.habit_profit_eur,
+    },
+  ];
+  return (
+    <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {rows.map((row) => (
+        <li key={row.label} className="card p-5 text-center">
+          <p className="text-body">{row.label}</p>
+          <p className="mt-3">
+            <span
+              className={`figure inline-flex rounded-full px-3 py-1.5 text-2xl text-ink ${row.good ? "bg-green-soft" : "bg-red-soft"}`}
+            >
+              {row.whale}
+            </span>
+          </p>
+          <p className="mt-2 text-[13px] text-body">Whale · habit {row.habit}</p>
+        </li>
+      ))}
+    </ul>
   );
 }

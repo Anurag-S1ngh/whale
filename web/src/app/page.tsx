@@ -13,8 +13,8 @@ const bt = data as unknown as Backtest;
 export default function Home() {
   const h = bt.headline;
   const habit = bt.policies.habit;
-  const proof = bt.policies.proof_replan;
-  const savedKg = habit.waste_kg - proof.waste_kg;
+  const whale = bt.policies.whale_replan;
+  const savedKg = habit.waste_kg - whale.waste_kg;
 
   return (
     <>
@@ -60,7 +60,7 @@ export default function Home() {
           <Stat label="Extra profit / week" value={eur(h.profit_gain_eur_per_week)} tone="bg-blue-soft" delay={160} />
           <Stat
             label="Demand met"
-            value={pct(h.fill_rate_proof, 1)}
+            value={pct(h.fill_rate_whale, 1)}
             sub={`vs ${pct(h.fill_rate_habit, 1)}`}
             tone="bg-red-soft"
             delay={240}
@@ -81,9 +81,9 @@ export default function Home() {
             }}
             total={{
               kg: kg(savedKg),
-              items: int(habit.waste_units - proof.waste_units),
+              items: int(habit.waste_units - whale.waste_units),
               co2: kg(savedKg * bt.assumptions.co2_kg_per_kg),
-              eur: eur(proof.profit_eur - habit.profit_eur),
+              eur: eur(whale.profit_eur - habit.profit_eur),
             }}
           />
         </div>
@@ -139,12 +139,12 @@ export default function Home() {
                 </tr>
                 <tr className="border-t border-line bg-green-soft/60">
                   <td className="px-5 py-4 font-medium text-ink">Whale</td>
-                  <td className="figure px-5 py-4 text-right text-lg text-ink">{int(proof.baked_units)}</td>
+                  <td className="figure px-5 py-4 text-right text-lg text-ink">{int(whale.baked_units)}</td>
                   <td className="figure px-5 py-4 text-right text-lg text-green-ink">
-                    {int(proof.waste_units)} <span className="font-sans text-sm text-body">({kg(proof.waste_kg)})</span>
+                    {int(whale.waste_units)} <span className="font-sans text-sm text-body">({kg(whale.waste_kg)})</span>
                   </td>
-                  <td className="figure px-5 py-4 text-right text-lg text-ink">{int(proof.lost_sales_units)}</td>
-                  <td className="figure px-5 py-4 text-right text-lg text-ink">{eur(proof.profit_eur)}</td>
+                  <td className="figure px-5 py-4 text-right text-lg text-ink">{int(whale.lost_sales_units)}</td>
+                  <td className="figure px-5 py-4 text-right text-lg text-ink">{eur(whale.profit_eur)}</td>
                 </tr>
               </tbody>
             </table>
@@ -206,13 +206,13 @@ function RangeFragment() {
       <div className="relative mt-5 h-8">
         <div className="absolute top-2.5 right-2 left-2 h-3 rounded-full bg-cream" />
         <div className="absolute top-2.5 right-[22%] left-[18%] h-3 rounded-full bg-yellow" />
-        <div className="absolute top-0 left-[47%] h-8 w-1.5 rounded-full bg-ink" />
+        <div className="absolute top-0 left-[46%] h-8 w-1.5 rounded-full bg-ink" />
         <div className="absolute top-0 left-[44%] h-8 w-1.5 rounded-full bg-blue" />
       </div>
       <div className="mt-3 flex justify-between text-[13px] text-body">
         <span>17</span>
-        <span className="font-medium text-ink">likely 31</span>
-        <span>47</span>
+        <span className="font-medium text-ink">likely 30</span>
+        <span>46</span>
       </div>
     </div>
   );
@@ -244,8 +244,8 @@ function WavesFragment() {
       <p className="text-[13px] text-body">Croissant · Wed 22 June 2022</p>
       <ul className="mt-3 grid grid-cols-3 gap-2 text-center">
         {[
-          ["07:00", "30", "bg-yellow-soft"],
-          ["11:00", "+3", "bg-blue-soft"],
+          ["07:00", "29", "bg-yellow-soft"],
+          ["11:00", "+4", "bg-blue-soft"],
           ["14:00", "+3", "bg-green-soft"],
         ].map(([t, v, c]) => (
           <li key={t} className={`rounded-2xl px-1 py-3 ${c}`}>

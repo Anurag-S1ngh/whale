@@ -1,8 +1,8 @@
-"""Day-1 gate: does the dataset support the Whale plan? Run: uv run python -m proof_ml.profile_data"""
+"""Day-1 gate: does the dataset support the Whale plan? Run: uv run python -m whale_ml.profile_data"""
 
 from __future__ import annotations
 
-from proof_ml.data import daily_sales, load_transactions
+from whale_ml.data import daily_sales, load_transactions
 
 
 def main() -> None:

@@ -46,88 +46,88 @@
     ]
   },
   "censoring": {
-    "stockout_days_share": 0.19074074074074074,
-    "demand_added_units": 5748.741404167758
+    "stockout_days_share": 0.21790123456790123,
+    "demand_added_units": 6636.658858947334
   },
   "policies": {
     "habit": {
-      "baked_units": 125632.0,
-      "sold_units": 92933.15065627787,
-      "waste_units": 32698.84934372213,
-      "waste_kg": 6739.4501660975175,
-      "waste_cost_eur": 17606.583036573687,
-      "lost_sales_units": 16356.59074788989,
-      "lost_margin_eur": 16015.891733054154,
-      "stockout_rate": 0.3041152263374486,
-      "fill_rate": 0.8503373643515079,
-      "profit_eur": 71657.1220383609
+      "baked_units": 126608.0,
+      "sold_units": 93539.86518646774,
+      "waste_units": 33068.13481353228,
+      "waste_kg": 6824.878733496323,
+      "waste_cost_eur": 17920.55598897134,
+      "lost_sales_units": 16637.793672479605,
+      "lost_margin_eur": 16457.236714974082,
+      "stockout_rate": 0.30720164609053496,
+      "fill_rate": 0.8489912215889449,
+      "profit_eur": 72103.6064600819
     },
     "plain": {
-      "baked_units": 110681.0,
-      "sold_units": 95502.99875369668,
-      "waste_units": 15178.00124630333,
-      "waste_kg": 3050.81253879733,
-      "waste_cost_eur": 8582.928849118063,
-      "lost_sales_units": 13786.742650471087,
-      "lost_margin_eur": 14529.036813493709,
-      "stockout_rate": 0.37551440329218105,
-      "fill_rate": 0.8738514477814904,
-      "profit_eur": 82167.63114537697
+      "baked_units": 111384.0,
+      "sold_units": 96052.9267076019,
+      "waste_units": 15331.073292398109,
+      "waste_kg": 3073.3179184704186,
+      "waste_cost_eur": 8735.34542967952,
+      "lost_sales_units": 14124.732151345444,
+      "lost_margin_eur": 15140.006033432133,
+      "stockout_rate": 0.37880658436213993,
+      "fill_rate": 0.8718003967625748,
+      "profit_eur": 82606.04770091566
     },
-    "proof_no_censoring": {
+    "whale_no_censoring": {
       "baked_units": 97496.0,
-      "sold_units": 89200.62017864223,
-      "waste_units": 8295.37982135778,
-      "waste_kg": 1697.4476328186486,
-      "waste_cost_eur": 4747.186870915404,
-      "lost_sales_units": 20089.121225525538,
-      "lost_margin_eur": 21225.45849683163,
-      "stockout_rate": 0.5386831275720164,
-      "fill_rate": 0.8161847492050207,
-      "profit_eur": 79306.9514402417
+      "sold_units": 89317.14366007985,
+      "waste_units": 8178.856339920165,
+      "waste_kg": 1677.7189487097942,
+      "waste_cost_eur": 4685.991011254615,
+      "lost_sales_units": 20860.5151988675,
+      "lost_margin_eur": 22313.61139921445,
+      "stockout_rate": 0.5467078189300412,
+      "fill_rate": 0.8106647444236065,
+      "profit_eur": 79481.79675355824
     },
-    "proof": {
-      "baked_units": 100621.0,
-      "sold_units": 90986.27544042995,
-      "waste_units": 9634.724559570059,
-      "waste_kg": 1928.3826870888026,
-      "waste_cost_eur": 5497.375737052647,
-      "lost_sales_units": 18303.465963737814,
-      "lost_margin_eur": 19388.16639108651,
-      "stockout_rate": 0.48518518518518516,
-      "fill_rate": 0.8325234763247431,
-      "profit_eur": 80394.05467984958
+    "whale": {
+      "baked_units": 101014.0,
+      "sold_units": 91341.35826174529,
+      "waste_units": 9672.641738254712,
+      "waste_kg": 1929.8876646841995,
+      "waste_cost_eur": 5564.549690522503,
+      "lost_sales_units": 18836.300597202047,
+      "lost_margin_eur": 20248.89787499767,
+      "stockout_rate": 0.48662551440329216,
+      "fill_rate": 0.8290370226388925,
+      "profit_eur": 80667.95159850713
     },
-    "proof_replan": {
-      "baked_units": 115039.0,
-      "sold_units": 98936.98901825132,
-      "waste_units": 16102.010981748681,
-      "waste_kg": 3439.2750471877807,
-      "waste_cost_eur": 8623.890425401443,
-      "lost_sales_units": 10352.75238591644,
-      "lost_margin_eur": 11678.1908123057,
-      "stockout_rate": 0.34814814814814815,
-      "fill_rate": 0.905272423075551,
-      "profit_eur": 84977.5155702816
+    "whale_replan": {
+      "baked_units": 115645.0,
+      "sold_units": 99627.87118848375,
+      "waste_units": 16017.128811516262,
+      "waste_kg": 3416.118489486903,
+      "waste_cost_eur": 8549.647753218143,
+      "lost_sales_units": 10549.787670463596,
+      "lost_margin_eur": 12124.386420003859,
+      "stockout_rate": 0.3526748971193416,
+      "fill_rate": 0.9042474873788185,
+      "profit_eur": 85807.3649908053
     }
   },
   "headline": {
-    "waste_cut_pct": 0.4896801723545803,
-    "waste_kg_per_week": 126.23620673425222,
-    "waste_units_per_week": 634.8517406219352,
-    "co2_kg_per_week": 164.1070687545279,
-    "profit_gain_eur_per_week": 509.52324985488997,
-    "fill_rate_habit": 0.8503373643515079,
-    "fill_rate_proof": 0.905272423075551
+    "waste_cut_pct": 0.49946092481897375,
+    "waste_kg_per_week": 130.38973610964993,
+    "waste_units_per_week": 652.2242733011591,
+    "co2_kg_per_week": 169.5066569425449,
+    "profit_gain_eur_per_week": 524.1874847817699,
+    "fill_rate_habit": 0.8489912215889449,
+    "fill_rate_whale": 0.9042474873788185
   },
   "matched_service": {
-    "fill_rate": 0.8503373643515079,
+    "fill_rate": 0.8489912215889449,
     "waste_kg": {
-      "habit": 6739.4501660975175,
-      "proof": 2286.7569846572273,
-      "proof_replan": null
+      "habit": 6824.878733496323,
+      "whale": 2356.605006261396,
+      "whale_replan": null
     },
-    "waste_cut_pct": 0.6606908682015857
+    "waste_cut_pct": 0.6547037539736433
   },
   "calibration": {
     "levels": [
@@ -152,354 +152,415 @@
       0.95
     ],
     "corrected": [
-      0.0809,
-      0.134,
-      0.1883,
-      0.2362,
-      0.286,
-      0.335,
-      0.3842,
-      0.4278,
-      0.471,
-      0.5191,
-      0.5611,
-      0.5988,
-      0.6432,
-      0.685,
-      0.7265,
-      0.7685,
-      0.8099,
-      0.8574,
-      0.9076
+      0.0817,
+      0.1366,
+      0.187,
+      0.2387,
+      0.2879,
+      0.3356,
+      0.3893,
+      0.4296,
+      0.4716,
+      0.5156,
+      0.5615,
+      0.5986,
+      0.6397,
+      0.6811,
+      0.729,
+      0.7689,
+      0.8097,
+      0.8541,
+      0.9051
     ],
     "naive": [
-      0.0747,
-      0.123,
-      0.1691,
-      0.2101,
-      0.25,
-      0.2957,
-      0.3325,
-      0.3753,
-      0.4171,
-      0.4578,
-      0.499,
-      0.537,
-      0.5749,
-      0.6138,
-      0.6519,
-      0.6899,
-      0.7317,
-      0.7747,
-      0.8272
+      0.0739,
+      0.1204,
+      0.1654,
+      0.2058,
+      0.2449,
+      0.2901,
+      0.3282,
+      0.3708,
+      0.4113,
+      0.4496,
+      0.4912,
+      0.5274,
+      0.5642,
+      0.6019,
+      0.6383,
+      0.6759,
+      0.7175,
+      0.7615,
+      0.8146
     ]
+  },
+  "penalty_sensitivity": [
+    {
+      "waste_penalty_ratio": 0.0,
+      "habit_waste_kg": 6824.878733496323,
+      "whale_waste_kg": 4610.918589851057,
+      "habit_fill_rate": 0.8489912215889449,
+      "whale_fill_rate": 0.9339115329137693,
+      "habit_profit_eur": 72103.6064600819,
+      "whale_profit_eur": 85821.20623468119,
+      "habit_lost_units": 16637.793672479605,
+      "whale_lost_units": 7281.472581137487
+    },
+    {
+      "waste_penalty_ratio": 0.25,
+      "habit_waste_kg": 6824.878733496323,
+      "whale_waste_kg": 3883.0217237358847,
+      "habit_fill_rate": 0.8489912215889449,
+      "whale_fill_rate": 0.9183741488863595,
+      "habit_profit_eur": 72103.6064600819,
+      "whale_profit_eur": 86180.70598890334,
+      "habit_lost_units": 16637.793672479605,
+      "whale_lost_units": 8993.345178069902
+    },
+    {
+      "waste_penalty_ratio": 0.5,
+      "habit_waste_kg": 6824.878733496323,
+      "whale_waste_kg": 3416.118489486903,
+      "habit_fill_rate": 0.8489912215889449,
+      "whale_fill_rate": 0.9042474873788185,
+      "habit_profit_eur": 72103.6064600819,
+      "whale_profit_eur": 85807.3649908053,
+      "habit_lost_units": 16637.793672479605,
+      "whale_lost_units": 10549.787670463596
+    },
+    {
+      "waste_penalty_ratio": 1.0,
+      "habit_waste_kg": 6824.878733496323,
+      "whale_waste_kg": 2853.06220138809,
+      "habit_fill_rate": 0.8489912215889449,
+      "whale_fill_rate": 0.8811338270822008,
+      "habit_profit_eur": 72103.6064600819,
+      "whale_profit_eur": 84625.26571704449,
+      "habit_lost_units": 16637.793672479605,
+      "whale_lost_units": 13096.39664960593
+    }
+  ],
+  "raw_sales_check": {
+    "habit_waste_kg": 7392.45,
+    "whale_waste_kg": 4297.505,
+    "habit_fill_rate": 0.8760201272925701,
+    "whale_fill_rate": 0.9150095131397225,
+    "habit_profit_eur": 67605.195,
+    "whale_profit_eur": 78581.56,
+    "habit_lost_units": 12837.0,
+    "whale_lost_units": 8800.0
+  },
+  "days_won": {
+    "less_waste": 0.6777777777777778,
+    "fewer_missed": 0.5111111111111111,
+    "both": 0.2222222222222222
   },
   "frontier": {
     "habit": [
       {
         "knob": -0.2,
-        "fill_rate": 0.6979808610658848,
-        "waste_kg": 2311.1790957790536,
-        "stockout_rate": 0.5279835390946502,
-        "profit_eur": 66877.20616912104
+        "fill_rate": 0.6969167823998561,
+        "waste_kg": 2354.918203102839,
+        "stockout_rate": 0.5228395061728395,
+        "profit_eur": 67320.02518118685
       },
       {
         "knob": -0.15,
-        "fill_rate": 0.7267234733503227,
-        "waste_kg": 2823.6105929744813,
-        "stockout_rate": 0.4858024691358025,
-        "profit_eur": 68618.46453697808
+        "fill_rate": 0.7256095950430302,
+        "waste_kg": 2875.3732331284837,
+        "stockout_rate": 0.48374485596707817,
+        "profit_eur": 69033.71699532816
       },
       {
         "knob": -0.1,
-        "fill_rate": 0.7519447220382462,
-        "waste_kg": 3359.1579944049886,
-        "stockout_rate": 0.45041152263374484,
-        "profit_eur": 69887.0023512523
+        "fill_rate": 0.7507406521872066,
+        "waste_kg": 3410.531603203309,
+        "stockout_rate": 0.4473251028806584,
+        "profit_eur": 70309.44339310243
       },
       {
         "knob": -0.05,
-        "fill_rate": 0.7753359712356063,
-        "waste_kg": 3954.777499442608,
-        "stockout_rate": 0.4137860082304527,
-        "profit_eur": 70806.90842673587
+        "fill_rate": 0.7739158720925223,
+        "waste_kg": 4012.9531834303352,
+        "stockout_rate": 0.41460905349794236,
+        "profit_eur": 71213.957215364
       },
       {
         "knob": -0.0,
-        "fill_rate": 0.7949033260923646,
-        "waste_kg": 4534.9961695079555,
-        "stockout_rate": 0.3911522633744856,
-        "profit_eur": 71356.57402657802
+        "fill_rate": 0.7935871812715012,
+        "waste_kg": 4615.667429598948,
+        "stockout_rate": 0.3936213991769547,
+        "profit_eur": 71733.45046734757
       },
       {
         "knob": 0.05,
-        "fill_rate": 0.8160348044653322,
-        "waste_kg": 5253.129251084569,
-        "stockout_rate": 0.35617283950617284,
-        "profit_eur": 71781.66321983654
+        "fill_rate": 0.8146548789271513,
+        "waste_kg": 5329.276043072052,
+        "stockout_rate": 0.35802469135802467,
+        "profit_eur": 72194.62539887964
       },
       {
         "knob": 0.1,
-        "fill_rate": 0.8339045303480833,
-        "waste_kg": 5982.406870081937,
-        "stockout_rate": 0.3292181069958848,
-        "profit_eur": 71809.15408945816
+        "fill_rate": 0.8325234872182614,
+        "waste_kg": 6063.827905311573,
+        "stockout_rate": 0.33209876543209876,
+        "profit_eur": 72241.35640576147
       },
       {
         "knob": 0.15,
-        "fill_rate": 0.8503373643515079,
-        "waste_kg": 6739.4501660975175,
-        "stockout_rate": 0.3041152263374486,
-        "profit_eur": 71657.1220383609
+        "fill_rate": 0.8489912215889449,
+        "waste_kg": 6824.878733496323,
+        "stockout_rate": 0.30720164609053496,
+        "profit_eur": 72103.6064600819
       },
       {
         "knob": 0.2,
-        "fill_rate": 0.8641529691054894,
-        "waste_kg": 7503.693263110266,
-        "stockout_rate": 0.2872427983539095,
-        "profit_eur": 71160.28793649498
+        "fill_rate": 0.862951757389266,
+        "waste_kg": 7593.541512306343,
+        "stockout_rate": 0.2897119341563786,
+        "profit_eur": 71624.76610058016
       },
       {
         "knob": 0.25,
-        "fill_rate": 0.87779026304727,
-        "waste_kg": 8340.53966698881,
-        "stockout_rate": 0.2617283950617284,
-        "profit_eur": 70552.18792310498
+        "fill_rate": 0.8764551904700795,
+        "waste_kg": 8438.828174388476,
+        "stockout_rate": 0.26481481481481484,
+        "profit_eur": 70983.34677714252
       },
       {
         "knob": 0.3,
-        "fill_rate": 0.8890754160419302,
-        "waste_kg": 9227.654057290125,
-        "stockout_rate": 0.24423868312757202,
-        "profit_eur": 69538.60705332909
+        "fill_rate": 0.8879299251837095,
+        "waste_kg": 9335.782330789065,
+        "stockout_rate": 0.2448559670781893,
+        "profit_eur": 69962.87447379965
       },
       {
         "knob": 0.35,
-        "fill_rate": 0.9001627673432001,
-        "waste_kg": 10154.799656379275,
-        "stockout_rate": 0.21872427983539094,
-        "profit_eur": 68440.96647137472
+        "fill_rate": 0.8990640019915263,
+        "waste_kg": 10256.053234837294,
+        "stockout_rate": 0.22098765432098766,
+        "profit_eur": 68909.66292337999
       },
       {
         "knob": 0.4,
-        "fill_rate": 0.9082070424327673,
-        "waste_kg": 11051.522974318908,
-        "stockout_rate": 0.2080246913580247,
-        "profit_eur": 67097.52610815284
+        "fill_rate": 0.9069650573243601,
+        "waste_kg": 11162.910677026692,
+        "stockout_rate": 0.20823045267489712,
+        "profit_eur": 67519.3483621171
       },
       {
         "knob": 0.45,
-        "fill_rate": 0.9158957281094638,
-        "waste_kg": 12001.622442013726,
-        "stockout_rate": 0.19526748971193417,
-        "profit_eur": 65570.894092211
+        "fill_rate": 0.9150119099213512,
+        "waste_kg": 12119.681394788764,
+        "stockout_rate": 0.19465020576131686,
+        "profit_eur": 66047.97536214978
       },
       {
         "knob": 0.5,
-        "fill_rate": 0.922757262885675,
-        "waste_kg": 12948.882602611331,
-        "stockout_rate": 0.18189300411522633,
-        "profit_eur": 63971.999017538
+        "fill_rate": 0.9217524080067049,
+        "waste_kg": 13078.87119206606,
+        "stockout_rate": 0.18209876543209877,
+        "profit_eur": 64392.82510083384
       }
     ],
-    "proof": [
+    "whale": [
       {
         "knob": 0.3,
-        "fill_rate": 0.7754764838016397,
-        "waste_kg": 1192.7628298470818,
-        "stockout_rate": 0.6022633744855967,
-        "profit_eur": 75991.56846896099
+        "fill_rate": 0.7736595490116982,
+        "waste_kg": 1183.5952624714116,
+        "stockout_rate": 0.6047325102880658,
+        "profit_eur": 76501.7369482097
       },
       {
         "knob": 0.35,
-        "fill_rate": 0.7997300857164277,
-        "waste_kg": 1426.2037394950803,
-        "stockout_rate": 0.557201646090535,
-        "profit_eur": 78051.7401981095
+        "fill_rate": 0.7958165399978349,
+        "waste_kg": 1448.0519416246998,
+        "stockout_rate": 0.5590534979423868,
+        "profit_eur": 78238.03493729205
       },
       {
         "knob": 0.4,
-        "fill_rate": 0.8183474417179709,
-        "waste_kg": 1694.1478921164044,
-        "stockout_rate": 0.5201646090534979,
-        "profit_eur": 79408.32377963848
+        "fill_rate": 0.8159283813108881,
+        "waste_kg": 1719.375962647757,
+        "stockout_rate": 0.5179012345679013,
+        "profit_eur": 79783.80125164872
       },
       {
         "knob": 0.45,
-        "fill_rate": 0.8387985218055976,
-        "waste_kg": 2048.735358196458,
-        "stockout_rate": 0.4699588477366255,
-        "profit_eur": 80751.04178551878
+        "fill_rate": 0.834831832122288,
+        "waste_kg": 2044.3860108745748,
+        "stockout_rate": 0.4744855967078189,
+        "profit_eur": 81045.12416256158
       },
       {
         "knob": 0.5,
-        "fill_rate": 0.856666863483893,
-        "waste_kg": 2417.3210054572423,
-        "stockout_rate": 0.4246913580246914,
-        "profit_eur": 81778.32327278463
+        "fill_rate": 0.851698158163934,
+        "waste_kg": 2416.2938099353923,
+        "stockout_rate": 0.43251028806584363,
+        "profit_eur": 81987.55856810273
       },
       {
         "knob": 0.55,
-        "fill_rate": 0.871984553077807,
-        "waste_kg": 2823.9046158760852,
-        "stockout_rate": 0.3816872427983539,
-        "profit_eur": 82374.49461653279
+        "fill_rate": 0.868058496134819,
+        "waste_kg": 2852.655533780317,
+        "stockout_rate": 0.3897119341563786,
+        "profit_eur": 82690.12676570354
       },
       {
         "knob": 0.6,
-        "fill_rate": 0.8859105988344492,
-        "waste_kg": 3284.7143365768325,
-        "stockout_rate": 0.34629629629629627,
-        "profit_eur": 82717.91549874973
+        "fill_rate": 0.8840599276385946,
+        "waste_kg": 3307.5486125251737,
+        "stockout_rate": 0.3497942386831276,
+        "profit_eur": 83255.31275044705
       },
       {
         "knob": 0.65,
-        "fill_rate": 0.8989622503072996,
-        "waste_kg": 3790.520157579702,
-        "stockout_rate": 0.3148148148148148,
-        "profit_eur": 82763.58481871484
+        "fill_rate": 0.8974129847051272,
+        "waste_kg": 3813.627429251541,
+        "stockout_rate": 0.3131687242798354,
+        "profit_eur": 83321.84335205625
       },
       {
         "knob": 0.7,
-        "fill_rate": 0.9109827563653256,
-        "waste_kg": 4359.496277655435,
-        "stockout_rate": 0.2748971193415638,
-        "profit_eur": 82601.43252822844
+        "fill_rate": 0.9106917825007003,
+        "waste_kg": 4403.0248990723485,
+        "stockout_rate": 0.2755144032921811,
+        "profit_eur": 83207.08555898351
       },
       {
         "knob": 0.75,
-        "fill_rate": 0.9235915869689544,
-        "waste_kg": 5066.990763646695,
-        "stockout_rate": 0.2360082304526749,
-        "profit_eur": 82163.94643676779
+        "fill_rate": 0.9225388762053024,
+        "waste_kg": 5149.609963395746,
+        "stockout_rate": 0.23148148148148148,
+        "profit_eur": 82609.82358152058
       },
       {
         "knob": 0.8,
-        "fill_rate": 0.9345294035349724,
-        "waste_kg": 5949.153616623849,
-        "stockout_rate": 0.19855967078189302,
-        "profit_eur": 80976.69007861131
+        "fill_rate": 0.9334687628146829,
+        "waste_kg": 6074.4480027944865,
+        "stockout_rate": 0.19753086419753085,
+        "profit_eur": 81328.54163239815
       },
       {
         "knob": 0.85,
-        "fill_rate": 0.9458484693259617,
-        "waste_kg": 7035.4720067133885,
-        "stockout_rate": 0.15864197530864196,
-        "profit_eur": 79229.31133555612
+        "fill_rate": 0.9445163830345334,
+        "waste_kg": 7086.654720922925,
+        "stockout_rate": 0.16008230452674896,
+        "profit_eur": 79799.7034645013
       },
       {
         "knob": 0.9,
-        "fill_rate": 0.9565702087349667,
-        "waste_kg": 8455.521493886847,
-        "stockout_rate": 0.12201646090534979,
-        "profit_eur": 76449.34037962541
+        "fill_rate": 0.9570184570517722,
+        "waste_kg": 8676.77735402124,
+        "stockout_rate": 0.12037037037037036,
+        "profit_eur": 76843.242763758
       },
       {
         "knob": 0.95,
-        "fill_rate": 0.9720534547871233,
-        "waste_kg": 11667.709655210721,
-        "stockout_rate": 0.07592592592592592,
-        "profit_eur": 69562.65799314517
+        "fill_rate": 0.970795015122497,
+        "waste_kg": 11836.36500061653,
+        "stockout_rate": 0.07613168724279835,
+        "profit_eur": 69705.42242656217
       }
     ],
-    "proof_replan": [
+    "whale_replan": [
       {
         "knob": 0.3,
-        "fill_rate": 0.8757874178674622,
-        "waste_kg": 2722.7798225927954,
-        "stockout_rate": 0.45452674897119344,
-        "profit_eur": 83508.54228849364
+        "fill_rate": 0.8746273765394157,
+        "waste_kg": 2722.5145866421562,
+        "stockout_rate": 0.4551440329218107,
+        "profit_eur": 84209.768979391
       },
       {
         "knob": 0.35,
-        "fill_rate": 0.8888581300586537,
-        "waste_kg": 2992.4868038744007,
-        "stockout_rate": 0.4148148148148148,
-        "profit_eur": 84295.822256795
+        "fill_rate": 0.8867333385817237,
+        "waste_kg": 2990.580416268636,
+        "stockout_rate": 0.4139917695473251,
+        "profit_eur": 84909.7510610674
       },
       {
         "knob": 0.4,
-        "fill_rate": 0.8987926649300435,
-        "waste_kg": 3241.382889902758,
-        "stockout_rate": 0.3779835390946502,
-        "profit_eur": 84772.955382533
+        "fill_rate": 0.8977924301727509,
+        "waste_kg": 3241.7923222234613,
+        "stockout_rate": 0.3775720164609053,
+        "profit_eur": 85515.9498038874
       },
       {
         "knob": 0.45,
-        "fill_rate": 0.907929189309655,
-        "waste_kg": 3537.439602668166,
-        "stockout_rate": 0.338477366255144,
-        "profit_eur": 85037.60489234616
+        "fill_rate": 0.9072929471099079,
+        "waste_kg": 3499.002068939876,
+        "stockout_rate": 0.34012345679012346,
+        "profit_eur": 85958.62210410327
       },
       {
         "knob": 0.5,
-        "fill_rate": 0.9158972025417637,
-        "waste_kg": 3800.21900239775,
-        "stockout_rate": 0.30473251028806586,
-        "profit_eur": 85253.46416764084
+        "fill_rate": 0.9154157613455085,
+        "waste_kg": 3766.6981261808596,
+        "stockout_rate": 0.30576131687242797,
+        "profit_eur": 86192.49956844097
       },
       {
         "knob": 0.55,
-        "fill_rate": 0.9227116356820897,
-        "waste_kg": 4073.6878960006998,
-        "stockout_rate": 0.2767489711934156,
-        "profit_eur": 85213.59503107418
+        "fill_rate": 0.9223509361003244,
+        "waste_kg": 4050.941499831151,
+        "stockout_rate": 0.27469135802469136,
+        "profit_eur": 86159.20278341012
       },
       {
         "knob": 0.6,
-        "fill_rate": 0.9287499217807351,
-        "waste_kg": 4338.408292466197,
-        "stockout_rate": 0.25205761316872427,
-        "profit_eur": 85078.35823896748
+        "fill_rate": 0.9287069392144605,
+        "waste_kg": 4325.23200838034,
+        "stockout_rate": 0.2508230452674897,
+        "profit_eur": 86076.63932794938
       },
       {
         "knob": 0.65,
-        "fill_rate": 0.9333471438680039,
-        "waste_kg": 4592.863639104677,
-        "stockout_rate": 0.23251028806584362,
-        "profit_eur": 84809.31097937247
+        "fill_rate": 0.9339115329137693,
+        "waste_kg": 4610.918589851057,
+        "stockout_rate": 0.22613168724279836,
+        "profit_eur": 85821.20623468119
       },
       {
         "knob": 0.7,
-        "fill_rate": 0.937282115119808,
-        "waste_kg": 4864.445672953376,
-        "stockout_rate": 0.20843621399176954,
-        "profit_eur": 84525.60590493181
+        "fill_rate": 0.9384063370924727,
+        "waste_kg": 4895.751913938631,
+        "stockout_rate": 0.20617283950617285,
+        "profit_eur": 85510.4387010425
       },
       {
         "knob": 0.75,
-        "fill_rate": 0.9409415346150243,
-        "waste_kg": 5182.558120387229,
-        "stockout_rate": 0.19156378600823046,
-        "profit_eur": 84044.3732035058
+        "fill_rate": 0.9418363315293178,
+        "waste_kg": 5227.5555635459805,
+        "stockout_rate": 0.1868312757201646,
+        "profit_eur": 85005.31254301118
       },
       {
         "knob": 0.8,
-        "fill_rate": 0.9436477513514876,
-        "waste_kg": 5500.895164328458,
-        "stockout_rate": 0.1763374485596708,
-        "profit_eur": 83439.84253631509
+        "fill_rate": 0.9448547864721826,
+        "waste_kg": 5540.137368018259,
+        "stockout_rate": 0.17119341563786009,
+        "profit_eur": 84421.5206535931
       },
       {
         "knob": 0.85,
-        "fill_rate": 0.9459941645871558,
-        "waste_kg": 5827.026094250528,
-        "stockout_rate": 0.16234567901234567,
-        "profit_eur": 82736.56754858843
+        "fill_rate": 0.9474263871859048,
+        "waste_kg": 5843.66267370271,
+        "stockout_rate": 0.15679012345679014,
+        "profit_eur": 83866.13696771348
       },
       {
         "knob": 0.9,
-        "fill_rate": 0.9477846605195374,
-        "waste_kg": 6116.825156922491,
-        "stockout_rate": 0.15390946502057612,
-        "profit_eur": 82094.11724287225
+        "fill_rate": 0.9494980701304364,
+        "waste_kg": 6174.618909715235,
+        "stockout_rate": 0.1469135802469136,
+        "profit_eur": 83132.0010129496
       },
       {
         "knob": 0.95,
-        "fill_rate": 0.9496731674030183,
-        "waste_kg": 6575.069264148699,
-        "stockout_rate": 0.14670781893004115,
-        "profit_eur": 80981.04609390469
+        "fill_rate": 0.9512038850740717,
+        "waste_kg": 6631.057749781217,
+        "stockout_rate": 0.1390946502057613,
+        "profit_eur": 81964.54521810394
       }
     ]
   },
@@ -507,558 +568,558 @@
     {
       "cost_ratio": 0.25,
       "habit_buffer": 0.0,
-      "habit_waste_kg": 4534.9961695079555,
-      "proof_waste_kg": 3800.21900239775,
-      "habit_fill_rate": 0.7949033260923646,
-      "proof_fill_rate": 0.9158972025417637,
-      "habit_profit_eur": 87638.20402657801,
-      "proof_profit_eur": 102645.17416764083
+      "habit_waste_kg": 4615.667429598948,
+      "whale_waste_kg": 3766.6981261808596,
+      "habit_fill_rate": 0.7935871812715012,
+      "whale_fill_rate": 0.9154157613455085,
+      "habit_profit_eur": 88210.51046734757,
+      "whale_profit_eur": 103684.72456844097
     },
     {
       "cost_ratio": 0.25,
       "habit_buffer": 0.1,
-      "habit_waste_kg": 5982.406870081937,
-      "proof_waste_kg": 3800.21900239775,
-      "habit_fill_rate": 0.8339045303480833,
-      "proof_fill_rate": 0.9158972025417637,
-      "habit_profit_eur": 89763.21908945814,
-      "proof_profit_eur": 102645.17416764083
+      "habit_waste_kg": 6063.827905311573,
+      "whale_waste_kg": 3766.6981261808596,
+      "habit_fill_rate": 0.8325234872182614,
+      "whale_fill_rate": 0.9154157613455085,
+      "habit_profit_eur": 90397.16640576145,
+      "whale_profit_eur": 103684.72456844097
     },
     {
       "cost_ratio": 0.25,
       "habit_buffer": 0.15,
-      "habit_waste_kg": 6739.4501660975175,
-      "proof_waste_kg": 3800.21900239775,
-      "habit_fill_rate": 0.8503373643515079,
-      "proof_fill_rate": 0.9158972025417637,
-      "habit_profit_eur": 90420.45203836089,
-      "proof_profit_eur": 102645.17416764083
+      "habit_waste_kg": 6824.878733496323,
+      "whale_waste_kg": 3766.6981261808596,
+      "habit_fill_rate": 0.8489912215889449,
+      "whale_fill_rate": 0.9154157613455085,
+      "habit_profit_eur": 91073.63646008188,
+      "whale_profit_eur": 103684.72456844097
     },
     {
       "cost_ratio": 0.25,
       "habit_buffer": 0.25,
-      "habit_waste_kg": 8340.53966698881,
-      "proof_waste_kg": 3800.21900239775,
-      "habit_fill_rate": 0.87779026304727,
-      "proof_fill_rate": 0.9158972025417637,
-      "habit_profit_eur": 90873.70292310495,
-      "proof_profit_eur": 102645.17416764083
+      "habit_waste_kg": 8438.828174388476,
+      "whale_waste_kg": 3766.6981261808596,
+      "habit_fill_rate": 0.8764551904700795,
+      "whale_fill_rate": 0.9154157613455085,
+      "habit_profit_eur": 91536.14677714252,
+      "whale_profit_eur": 103684.72456844097
     },
     {
       "cost_ratio": 0.35,
       "habit_buffer": 0.0,
-      "habit_waste_kg": 4534.9961695079555,
-      "proof_waste_kg": 3439.2750471877807,
-      "habit_fill_rate": 0.7949033260923646,
-      "proof_fill_rate": 0.905272423075551,
-      "habit_profit_eur": 71356.57402657802,
-      "proof_profit_eur": 84977.5155702816
+      "habit_waste_kg": 4615.667429598948,
+      "whale_waste_kg": 3416.118489486903,
+      "habit_fill_rate": 0.7935871812715012,
+      "whale_fill_rate": 0.9042474873788185,
+      "habit_profit_eur": 71733.45046734757,
+      "whale_profit_eur": 85807.3649908053
     },
     {
       "cost_ratio": 0.35,
       "habit_buffer": 0.1,
-      "habit_waste_kg": 5982.406870081937,
-      "proof_waste_kg": 3439.2750471877807,
-      "habit_fill_rate": 0.8339045303480833,
-      "proof_fill_rate": 0.905272423075551,
-      "habit_profit_eur": 71809.15408945816,
-      "proof_profit_eur": 84977.5155702816
+      "habit_waste_kg": 6063.827905311573,
+      "whale_waste_kg": 3416.118489486903,
+      "habit_fill_rate": 0.8325234872182614,
+      "whale_fill_rate": 0.9042474873788185,
+      "habit_profit_eur": 72241.35640576147,
+      "whale_profit_eur": 85807.3649908053
     },
     {
       "cost_ratio": 0.35,
       "habit_buffer": 0.15,
-      "habit_waste_kg": 6739.4501660975175,
-      "proof_waste_kg": 3439.2750471877807,
-      "habit_fill_rate": 0.8503373643515079,
-      "proof_fill_rate": 0.905272423075551,
-      "habit_profit_eur": 71657.1220383609,
-      "proof_profit_eur": 84977.5155702816
+      "habit_waste_kg": 6824.878733496323,
+      "whale_waste_kg": 3416.118489486903,
+      "habit_fill_rate": 0.8489912215889449,
+      "whale_fill_rate": 0.9042474873788185,
+      "habit_profit_eur": 72103.6064600819,
+      "whale_profit_eur": 85807.3649908053
     },
     {
       "cost_ratio": 0.35,
       "habit_buffer": 0.25,
-      "habit_waste_kg": 8340.53966698881,
-      "proof_waste_kg": 3439.2750471877807,
-      "habit_fill_rate": 0.87779026304727,
-      "proof_fill_rate": 0.905272423075551,
-      "habit_profit_eur": 70552.18792310498,
-      "proof_profit_eur": 84977.5155702816
+      "habit_waste_kg": 8438.828174388476,
+      "whale_waste_kg": 3416.118489486903,
+      "habit_fill_rate": 0.8764551904700795,
+      "whale_fill_rate": 0.9042474873788185,
+      "habit_profit_eur": 70983.34677714252,
+      "whale_profit_eur": 85807.3649908053
     },
     {
       "cost_ratio": 0.45,
       "habit_buffer": 0.0,
-      "habit_waste_kg": 4534.9961695079555,
-      "proof_waste_kg": 3076.149182278593,
-      "habit_fill_rate": 0.7949033260923646,
-      "proof_fill_rate": 0.8924996916539535,
-      "habit_profit_eur": 55074.94402657801,
-      "proof_profit_eur": 68176.74909898273
+      "habit_waste_kg": 4615.667429598948,
+      "whale_waste_kg": 3075.624388835357,
+      "habit_fill_rate": 0.7935871812715012,
+      "whale_fill_rate": 0.8908203681700678,
+      "habit_profit_eur": 55256.390467347555,
+      "whale_profit_eur": 68757.48142643113
     },
     {
       "cost_ratio": 0.45,
       "habit_buffer": 0.1,
-      "habit_waste_kg": 5982.406870081937,
-      "proof_waste_kg": 3076.149182278593,
-      "habit_fill_rate": 0.8339045303480833,
-      "proof_fill_rate": 0.8924996916539535,
-      "habit_profit_eur": 53855.08908945814,
-      "proof_profit_eur": 68176.74909898273
+      "habit_waste_kg": 6063.827905311573,
+      "whale_waste_kg": 3075.624388835357,
+      "habit_fill_rate": 0.8325234872182614,
+      "whale_fill_rate": 0.8908203681700678,
+      "habit_profit_eur": 54085.54640576145,
+      "whale_profit_eur": 68757.48142643113
     },
     {
       "cost_ratio": 0.45,
       "habit_buffer": 0.15,
-      "habit_waste_kg": 6739.4501660975175,
-      "proof_waste_kg": 3076.149182278593,
-      "habit_fill_rate": 0.8503373643515079,
-      "proof_fill_rate": 0.8924996916539535,
-      "habit_profit_eur": 52893.79203836089,
-      "proof_profit_eur": 68176.74909898273
+      "habit_waste_kg": 6824.878733496323,
+      "whale_waste_kg": 3075.624388835357,
+      "habit_fill_rate": 0.8489912215889449,
+      "whale_fill_rate": 0.8908203681700678,
+      "habit_profit_eur": 53133.57646008188,
+      "whale_profit_eur": 68757.48142643113
     },
     {
       "cost_ratio": 0.45,
       "habit_buffer": 0.25,
-      "habit_waste_kg": 8340.53966698881,
-      "proof_waste_kg": 3076.149182278593,
-      "habit_fill_rate": 0.87779026304727,
-      "proof_fill_rate": 0.8924996916539535,
-      "habit_profit_eur": 50230.67292310496,
-      "proof_profit_eur": 68176.74909898273
+      "habit_waste_kg": 8438.828174388476,
+      "whale_waste_kg": 3075.624388835357,
+      "habit_fill_rate": 0.8764551904700795,
+      "whale_fill_rate": 0.8908203681700678,
+      "habit_profit_eur": 50430.5467771425,
+      "whale_profit_eur": 68757.48142643113
     }
   ],
   "weekly_waste_kg": [
     {
       "week": "2022-03-28",
-      "habit": 87.45,
-      "plain": 41.63,
-      "proof": 27.0,
-      "proof_replan": 36.66
+      "habit": 87.75,
+      "plain": 38.91,
+      "whale": 26.42,
+      "whale_replan": 39.0
     },
     {
       "week": "2022-04-04",
-      "habit": 122.81,
-      "plain": 73.88,
-      "proof": 42.29,
-      "proof_replan": 64.18
+      "habit": 126.56,
+      "plain": 75.58,
+      "whale": 42.21,
+      "whale_replan": 65.14
     },
     {
       "week": "2022-04-11",
-      "habit": 48.08,
-      "plain": 49.88,
-      "proof": 32.9,
-      "proof_replan": 52.91
+      "habit": 49.45,
+      "plain": 51.52,
+      "whale": 34.47,
+      "whale_replan": 54.02
     },
     {
       "week": "2022-04-18",
-      "habit": 85.0,
-      "plain": 111.87,
-      "proof": 78.38,
-      "proof_replan": 72.28
+      "habit": 86.78,
+      "plain": 130.17,
+      "whale": 79.4,
+      "whale_replan": 69.17
     },
     {
       "week": "2022-04-25",
-      "habit": 112.33,
-      "plain": 80.64,
-      "proof": 50.63,
-      "proof_replan": 85.65
+      "habit": 113.43,
+      "plain": 76.92,
+      "whale": 49.48,
+      "whale_replan": 82.03
     },
     {
       "week": "2022-05-02",
-      "habit": 138.12,
-      "plain": 122.12,
-      "proof": 71.3,
-      "proof_replan": 87.84
+      "habit": 140.12,
+      "plain": 115.78,
+      "whale": 72.04,
+      "whale_replan": 87.23
     },
     {
       "week": "2022-05-09",
-      "habit": 299.55,
-      "plain": 142.1,
-      "proof": 81.31,
-      "proof_replan": 118.75
+      "habit": 303.56,
+      "plain": 142.34,
+      "whale": 75.97,
+      "whale_replan": 118.25
     },
     {
       "week": "2022-05-16",
-      "habit": 261.5,
-      "plain": 116.91,
-      "proof": 69.49,
-      "proof_replan": 96.31
+      "habit": 263.53,
+      "plain": 122.89,
+      "whale": 68.11,
+      "whale_replan": 96.0
     },
     {
       "week": "2022-05-23",
-      "habit": 76.1,
-      "plain": 47.8,
-      "proof": 28.31,
-      "proof_replan": 109.22
+      "habit": 78.07,
+      "plain": 49.69,
+      "whale": 29.44,
+      "whale_replan": 108.88
     },
     {
       "week": "2022-05-30",
-      "habit": 189.76,
-      "plain": 201.78,
-      "proof": 115.58,
-      "proof_replan": 117.18
+      "habit": 191.48,
+      "plain": 186.76,
+      "whale": 107.03,
+      "whale_replan": 114.89
     },
     {
       "week": "2022-06-06",
-      "habit": 299.53,
-      "plain": 181.45,
-      "proof": 123.03,
-      "proof_replan": 118.09
+      "habit": 304.66,
+      "plain": 176.01,
+      "whale": 127.06,
+      "whale_replan": 122.44
     },
     {
       "week": "2022-06-13",
-      "habit": 278.82,
-      "plain": 79.5,
-      "proof": 48.27,
-      "proof_replan": 110.27
+      "habit": 283.63,
+      "plain": 78.07,
+      "whale": 47.04,
+      "whale_replan": 113.11
     },
     {
       "week": "2022-06-20",
-      "habit": 352.75,
-      "plain": 115.96,
-      "proof": 82.84,
-      "proof_replan": 101.76
+      "habit": 358.17,
+      "plain": 121.89,
+      "whale": 85.82,
+      "whale_replan": 102.87
     },
     {
       "week": "2022-06-27",
-      "habit": 151.97,
-      "plain": 75.74,
-      "proof": 45.59,
-      "proof_replan": 91.39
+      "habit": 155.81,
+      "plain": 77.49,
+      "whale": 47.72,
+      "whale_replan": 98.87
     },
     {
       "week": "2022-07-04",
-      "habit": 72.73,
-      "plain": 50.35,
-      "proof": 30.53,
-      "proof_replan": 109.77
+      "habit": 73.61,
+      "plain": 58.71,
+      "whale": 29.96,
+      "whale_replan": 108.39
     },
     {
       "week": "2022-07-11",
-      "habit": 25.13,
-      "plain": 49.84,
-      "proof": 23.13,
-      "proof_replan": 208.45
+      "habit": 25.29,
+      "plain": 47.17,
+      "whale": 24.44,
+      "whale_replan": 184.34
     },
     {
       "week": "2022-07-18",
-      "habit": 84.53,
-      "plain": 144.88,
-      "proof": 100.0,
-      "proof_replan": 223.86
+      "habit": 88.99,
+      "plain": 140.4,
+      "whale": 106.61,
+      "whale_replan": 226.43
     },
     {
       "week": "2022-07-25",
-      "habit": 123.13,
-      "plain": 105.56,
-      "proof": 70.69,
-      "proof_replan": 159.32
+      "habit": 125.3,
+      "plain": 102.11,
+      "whale": 64.07,
+      "whale_replan": 153.87
     },
     {
       "week": "2022-08-01",
-      "habit": 130.03,
-      "plain": 90.51,
-      "proof": 58.8,
-      "proof_replan": 224.68
+      "habit": 133.1,
+      "plain": 100.59,
+      "whale": 61.54,
+      "whale_replan": 200.99
     },
     {
       "week": "2022-08-08",
-      "habit": 118.09,
-      "plain": 102.59,
-      "proof": 67.87,
-      "proof_replan": 257.0
+      "habit": 120.1,
+      "plain": 118.28,
+      "whale": 69.05,
+      "whale_replan": 260.26
     },
     {
       "week": "2022-08-15",
-      "habit": 232.54,
-      "plain": 201.16,
-      "proof": 118.09,
-      "proof_replan": 239.87
+      "habit": 236.7,
+      "plain": 190.94,
+      "whale": 122.89,
+      "whale_replan": 249.43
     },
     {
       "week": "2022-08-22",
-      "habit": 748.61,
-      "plain": 312.29,
-      "proof": 208.74,
-      "proof_replan": 238.12
+      "habit": 756.37,
+      "plain": 302.72,
+      "whale": 207.37,
+      "whale_replan": 248.02
     },
     {
       "week": "2022-08-29",
-      "habit": 841.27,
-      "plain": 216.17,
-      "proof": 129.9,
-      "proof_replan": 133.79
+      "habit": 847.27,
+      "plain": 212.52,
+      "whale": 132.04,
+      "whale_replan": 133.03
     },
     {
       "week": "2022-09-05",
-      "habit": 900.25,
-      "plain": 181.28,
-      "proof": 122.36,
-      "proof_replan": 156.78
+      "habit": 904.66,
+      "plain": 190.28,
+      "whale": 118.93,
+      "whale_replan": 154.79
     },
     {
       "week": "2022-09-12",
-      "habit": 604.2,
-      "plain": 85.13,
-      "proof": 57.58,
-      "proof_replan": 113.47
+      "habit": 611.97,
+      "plain": 95.13,
+      "whale": 56.95,
+      "whale_replan": 109.49
     },
     {
       "week": "2022-09-19",
-      "habit": 267.67,
-      "plain": 48.0,
-      "proof": 28.36,
-      "proof_replan": 70.48
+      "habit": 271.77,
+      "plain": 47.86,
+      "whale": 29.96,
+      "whale_replan": 72.61
     },
     {
       "week": "2022-09-26",
-      "habit": 87.51,
-      "plain": 21.78,
-      "proof": 15.43,
-      "proof_replan": 41.19
+      "habit": 86.76,
+      "plain": 22.6,
+      "whale": 13.88,
+      "whale_replan": 42.58
     }
   ],
   "per_product": [
     {
       "article": "TRADITIONAL BAGUETTE",
       "price": 1.3,
-      "demand": 42729.19,
-      "habit_waste": 10870.16,
-      "proof_waste": 5646.87,
-      "habit_lost": 5670.36,
-      "proof_lost": 2489.07
+      "demand": 42738.89,
+      "habit_waste": 10872.58,
+      "whale_waste": 5694.4,
+      "habit_lost": 5671.47,
+      "whale_lost": 2504.3
     },
     {
       "article": "CROISSANT",
       "price": 1.2,
-      "demand": 11528.02,
-      "habit_waste": 3542.7,
-      "proof_waste": 1474.58,
-      "habit_lost": 1926.72,
-      "proof_lost": 1393.6
+      "demand": 11671.46,
+      "habit_waste": 3591.02,
+      "whale_waste": 1438.3,
+      "habit_lost": 1959.48,
+      "whale_lost": 1411.76
     },
     {
       "article": "PAIN AU CHOCOLAT",
       "price": 1.3,
-      "demand": 9748.75,
-      "habit_waste": 2995.33,
-      "proof_waste": 1211.34,
-      "habit_lost": 1588.08,
-      "proof_lost": 1158.1
+      "demand": 9829.66,
+      "habit_waste": 3012.46,
+      "whale_waste": 1230.0,
+      "habit_lost": 1601.12,
+      "whale_lost": 1182.66
     },
     {
       "article": "BANETTE",
       "price": 1.15,
-      "demand": 8118.6,
-      "habit_waste": 2185.95,
-      "proof_waste": 1099.66,
-      "habit_lost": 1045.55,
-      "proof_lost": 519.26
+      "demand": 8158.13,
+      "habit_waste": 2198.53,
+      "whale_waste": 1097.76,
+      "habit_lost": 1052.66,
+      "whale_lost": 507.89
     },
     {
       "article": "BAGUETTE",
       "price": 1.0,
-      "demand": 7362.49,
-      "habit_waste": 1861.57,
-      "proof_waste": 1049.36,
-      "habit_lost": 760.06,
-      "proof_lost": 354.85
+      "demand": 7378.84,
+      "habit_waste": 1871.8,
+      "whale_waste": 1041.95,
+      "habit_lost": 766.64,
+      "whale_lost": 336.78
     },
     {
       "article": "CEREAL BAGUETTE",
       "price": 1.35,
-      "demand": 2601.75,
-      "habit_waste": 924.96,
-      "proof_waste": 477.46,
-      "habit_lost": 492.71,
-      "proof_lost": 266.22
+      "demand": 2647.91,
+      "habit_waste": 955.18,
+      "whale_waste": 475.87,
+      "habit_lost": 512.09,
+      "whale_lost": 274.78
     },
     {
       "article": "SPECIAL BREAD",
       "price": 2.6,
-      "demand": 2093.66,
-      "habit_waste": 598.76,
-      "proof_waste": 389.43,
-      "habit_lost": 281.42,
-      "proof_lost": 147.09
+      "demand": 2151.41,
+      "habit_waste": 619.8,
+      "whale_waste": 362.35,
+      "habit_lost": 300.22,
+      "whale_lost": 163.76
     },
     {
       "article": "FORMULE SANDWICH",
       "price": 7.0,
-      "demand": 1834.93,
-      "habit_waste": 644.0,
-      "proof_waste": 273.0,
-      "habit_lost": 223.93,
-      "proof_lost": 441.93
+      "demand": 1927.47,
+      "habit_waste": 705.73,
+      "whale_waste": 265.42,
+      "habit_lost": 267.2,
+      "whale_lost": 496.89
     },
     {
       "article": "BOULE 400G",
       "price": 1.7,
-      "demand": 1810.57,
-      "habit_waste": 673.61,
-      "proof_waste": 324.98,
-      "habit_lost": 323.17,
-      "proof_lost": 238.54
+      "demand": 1852.92,
+      "habit_waste": 696.1,
+      "whale_waste": 303.05,
+      "habit_lost": 350.02,
+      "whale_lost": 251.97
     },
     {
       "article": "TARTELETTE",
       "price": 2.2,
-      "demand": 1797.34,
-      "habit_waste": 738.46,
-      "proof_waste": 399.82,
-      "habit_lost": 360.8,
-      "proof_lost": 346.16
+      "demand": 1813.65,
+      "habit_waste": 743.19,
+      "whale_waste": 393.13,
+      "habit_lost": 363.84,
+      "whale_lost": 353.78
     },
     {
       "article": "CAMPAGNE",
       "price": 2.0,
-      "demand": 1562.47,
-      "habit_waste": 530.71,
-      "proof_waste": 253.64,
-      "habit_lost": 253.18,
-      "proof_lost": 140.11
-    },
-    {
-      "article": "COOKIE",
-      "price": 1.15,
-      "demand": 1483.7,
-      "habit_waste": 643.61,
-      "proof_waste": 289.45,
-      "habit_lost": 348.31,
-      "proof_lost": 254.15
+      "demand": 1583.27,
+      "habit_waste": 544.57,
+      "whale_waste": 250.06,
+      "habit_lost": 265.84,
+      "whale_lost": 155.33
     },
     {
       "article": "FICELLE",
       "price": 0.7,
-      "demand": 1452.39,
-      "habit_waste": 508.93,
-      "proof_waste": 257.19,
-      "habit_lost": 264.32,
-      "proof_lost": 201.57
+      "demand": 1489.08,
+      "habit_waste": 517.54,
+      "whale_waste": 245.35,
+      "habit_lost": 264.62,
+      "whale_lost": 187.42
+    },
+    {
+      "article": "COOKIE",
+      "price": 1.15,
+      "demand": 1485.9,
+      "habit_waste": 640.34,
+      "whale_waste": 295.52,
+      "habit_lost": 345.24,
+      "whale_lost": 252.42
     },
     {
       "article": "COMPLET",
       "price": 1.9,
-      "demand": 1376.99,
-      "habit_waste": 449.31,
-      "proof_waste": 239.42,
-      "habit_lost": 161.3,
-      "proof_lost": 85.41
+      "demand": 1424.75,
+      "habit_waste": 459.81,
+      "whale_waste": 236.67,
+      "habit_lost": 176.56,
+      "whale_lost": 99.41
     },
     {
       "article": "BOULE 200G",
       "price": 1.2,
-      "demand": 1372.95,
-      "habit_waste": 438.53,
-      "proof_waste": 231.36,
-      "habit_lost": 217.48,
-      "proof_lost": 121.31
+      "demand": 1412.69,
+      "habit_waste": 459.89,
+      "whale_waste": 218.69,
+      "habit_lost": 231.58,
+      "whale_lost": 122.38
     },
     {
       "article": "ECLAIR",
       "price": 2.2,
-      "demand": 1295.72,
-      "habit_waste": 576.19,
-      "proof_waste": 292.15,
-      "habit_lost": 325.91,
-      "proof_lost": 282.87
+      "demand": 1321.38,
+      "habit_waste": 579.05,
+      "whale_waste": 288.5,
+      "habit_lost": 329.43,
+      "whale_lost": 283.89
     },
     {
       "article": "PAIN BANETTE",
       "price": 1.6,
-      "demand": 1236.23,
-      "habit_waste": 416.38,
-      "proof_waste": 233.85,
-      "habit_lost": 201.61,
-      "proof_lost": 91.08
+      "demand": 1270.49,
+      "habit_waste": 429.41,
+      "whale_waste": 232.65,
+      "habit_lost": 217.9,
+      "whale_lost": 101.15
     },
     {
       "article": "MOISSON",
       "price": 2.2,
-      "demand": 1215.27,
-      "habit_waste": 382.0,
-      "proof_waste": 196.95,
-      "habit_lost": 166.27,
-      "proof_lost": 122.23
-    },
-    {
-      "article": "KOUIGN AMANN",
-      "price": 2.3,
-      "demand": 1168.37,
-      "habit_waste": 560.39,
-      "proof_waste": 201.63,
-      "habit_lost": 350.75,
-      "proof_lost": 330.99
+      "demand": 1227.17,
+      "habit_waste": 391.0,
+      "whale_waste": 194.46,
+      "habit_lost": 173.17,
+      "whale_lost": 127.63
     },
     {
       "article": "BANETTINE",
       "price": 0.7,
-      "demand": 1152.07,
-      "habit_waste": 347.05,
-      "proof_waste": 196.86,
-      "habit_lost": 90.12,
-      "proof_lost": 81.93
+      "demand": 1184.53,
+      "habit_waste": 362.93,
+      "whale_waste": 192.22,
+      "habit_lost": 102.46,
+      "whale_lost": 81.75
+    },
+    {
+      "article": "KOUIGN AMANN",
+      "price": 2.3,
+      "demand": 1174.1,
+      "habit_waste": 563.74,
+      "whale_waste": 203.66,
+      "habit_lost": 354.84,
+      "whale_lost": 338.76
     },
     {
       "article": "PAIN AUX RAISINS",
       "price": 1.6,
-      "demand": 1074.24,
-      "habit_waste": 391.28,
-      "proof_waste": 186.3,
-      "habit_lost": 171.51,
-      "proof_lost": 188.54
+      "demand": 1090.25,
+      "habit_waste": 401.77,
+      "whale_waste": 186.45,
+      "habit_lost": 177.02,
+      "whale_lost": 193.71
     },
     {
       "article": "SANDWICH COMPLET",
       "price": 5.0,
-      "demand": 1071.0,
-      "habit_waste": 440.0,
-      "proof_waste": 227.07,
-      "habit_lost": 214.0,
-      "proof_lost": 231.07
+      "demand": 1074.2,
+      "habit_waste": 441.0,
+      "whale_waste": 224.0,
+      "habit_lost": 214.2,
+      "whale_lost": 238.2
     },
     {
       "article": "CROISSANT AMANDES",
       "price": 1.6,
-      "demand": 989.71,
-      "habit_waste": 382.26,
-      "proof_waste": 196.0,
-      "habit_lost": 165.97,
-      "proof_lost": 133.71
+      "demand": 1016.68,
+      "habit_waste": 396.1,
+      "whale_waste": 191.0,
+      "habit_lost": 175.78,
+      "whale_lost": 142.68
     },
     {
       "article": "QUIM BREAD",
       "price": 1.2,
-      "demand": 865.13,
-      "habit_waste": 448.72,
-      "proof_waste": 196.88,
-      "habit_lost": 236.85,
-      "proof_lost": 207.01
+      "demand": 871.96,
+      "habit_waste": 453.59,
+      "whale_waste": 206.38,
+      "habit_lost": 242.55,
+      "whale_lost": 206.34
     },
     {
       "article": "PAIN",
       "price": 1.3,
-      "demand": 830.3,
-      "habit_waste": 407.0,
-      "proof_waste": 186.16,
-      "habit_lost": 164.3,
-      "proof_lost": 189.46
+      "demand": 829.57,
+      "habit_waste": 406.0,
+      "whale_waste": 187.0,
+      "habit_lost": 163.57,
+      "whale_lost": 189.57
     },
     {
       "article": "CHAUSSON AUX POMMES",
       "price": 1.6,
-      "demand": 805.65,
-      "habit_waste": 392.0,
-      "proof_waste": 193.55,
-      "habit_lost": 187.65,
-      "proof_lost": 163.2
+      "demand": 818.67,
+      "habit_waste": 401.0,
+      "whale_waste": 191.28,
+      "habit_lost": 196.67,
+      "whale_lost": 171.95
     },
     {
       "article": "PAIN CHOCO AMANDES",
       "price": 1.7,
-      "demand": 712.24,
-      "habit_waste": 349.0,
-      "proof_waste": 177.04,
-      "habit_lost": 164.24,
-      "proof_lost": 173.29
+      "demand": 732.64,
+      "habit_waste": 354.0,
+      "whale_waste": 171.01,
+      "habit_lost": 161.64,
+      "whale_lost": 172.65
     }
   ]
 }

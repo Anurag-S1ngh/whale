@@ -1,6 +1,6 @@
 """HTTP API for the Whale web app.
 
-Run: uv run uvicorn proof_ml.api:app --reload --port 8790
+Run: uv run uvicorn whale_ml.api:app --reload --port 8790
 """
 
 from __future__ import annotations
@@ -16,13 +16,13 @@ import numpy as np
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from proof_ml.backtest import HABIT_BUFFER
-from proof_ml.censoring import HOURS
-from proof_ml.newsvendor import bake_quantity, critical_ratio, quantile_at
-from proof_ml.pipeline import ARTIFACTS, Replay, load
-from proof_ml.policies import CHECKS, habit_bake, simulate_replan, simulate_static
-from proof_ml.products import DEFAULT_COST_RATIO, DEFAULT_WASTE_PENALTY
-from proof_ml.upload import UploadError, plan_from_upload
+from whale_ml.backtest import HABIT_BUFFER
+from whale_ml.censoring import HOURS
+from whale_ml.newsvendor import bake_quantity, critical_ratio, quantile_at
+from whale_ml.pipeline import ARTIFACTS, Replay, load
+from whale_ml.policies import CHECKS, habit_bake, simulate_replan, simulate_static
+from whale_ml.products import DEFAULT_COST_RATIO, DEFAULT_WASTE_PENALTY
+from whale_ml.upload import UploadError, plan_from_upload
 
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 
@@ -35,7 +35,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="Whale API", version="1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.environ.get("PROOF_CORS_ORIGINS", "http://localhost:3000").split(","),
+    allow_origins=os.environ.get("WHALE_CORS_ORIGINS", "http://localhost:3000").split(","),
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
@@ -50,7 +50,7 @@ def replay() -> Replay:
 def impact() -> dict:
     path = ARTIFACTS / "backtest.json"
     if not path.exists():
-        raise HTTPException(503, "Run `python -m proof_ml.backtest` first.")
+        raise HTTPException(503, "Run `python -m whale_ml.backtest` first.")
     return json.loads(path.read_text())
 
 
@@ -96,7 +96,7 @@ def day(date: str, cost_ratio: float = Query(DEFAULT_COST_RATIO), waste_penalty:
 
     habit = simulate_static(habit_bake(r["habit_base"].to_numpy(), HABIT_BUFFER), hourly)
     full = bake_quantity(q, rp.levels, cr)
-    proof = simulate_replan(q, rp.levels, cr, hourly, share, close)
+    whale = simulate_replan(q, rp.levels, cr, hourly, share, close)
 
     items = []
     for i in range(len(r)):
@@ -115,9 +115,9 @@ def day(date: str, cost_ratio: float = Query(DEFAULT_COST_RATIO), waste_penalty:
             "sold_out_in_data": bool(r["stockout"].iat[i]),
             "typical_share": np.round(share[i], 4).tolist(),
             "hourly_demand": np.round(hourly[i], 2).tolist(),
-            "proof": {"bakes": proof.bakes[i].tolist(), "sold": np.round(proof.sold[i], 2).tolist(),
-                      "stock": np.round(proof.stock_end[i], 2).tolist(),
-                      "waste": float(proof.waste[i]), "lost": float(proof.lost[i])},
+            "whale": {"bakes": whale.bakes[i].tolist(), "sold": np.round(whale.sold[i], 2).tolist(),
+                      "stock": np.round(whale.stock_end[i], 2).tolist(),
+                      "waste": float(whale.waste[i]), "lost": float(whale.lost[i])},
             "habit": {"bake": float(habit.baked[i]), "stock": np.round(habit.stock_end[i], 2).tolist(),
                       "waste": float(habit.waste[i]), "lost": float(habit.lost[i])},
         })
@@ -131,8 +131,8 @@ def day(date: str, cost_ratio: float = Query(DEFAULT_COST_RATIO), waste_penalty:
         "close_hour": int(close.max()), "hours": HOURS.tolist(), "checks": list(CHECKS),
         "params": {"cost_ratio": cost_ratio, "waste_penalty": waste_penalty},
         "totals": {
-            "proof": {"waste_kg": tot(proof, "waste"), "lost_units": float(proof.lost.sum()),
-                      "waste_units": float(proof.waste.sum()), "baked": float(proof.baked.sum())},
+            "whale": {"waste_kg": tot(whale, "waste"), "lost_units": float(whale.lost.sum()),
+                      "waste_units": float(whale.waste.sum()), "baked": float(whale.baked.sum())},
             "habit": {"waste_kg": tot(habit, "waste"), "lost_units": float(habit.lost.sum()),
                       "waste_units": float(habit.waste.sum()), "baked": float(habit.baked.sum())},
         },

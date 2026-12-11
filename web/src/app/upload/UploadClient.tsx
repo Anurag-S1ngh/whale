@@ -45,16 +45,18 @@ export function UploadClient() {
 
   return (
     <>
-      <PageHero eyebrow="Your bakery" title="Tomorrow's bake sheet from your own sales" cast={[3, 2]}>
-        <p>
-          Export your till&apos;s sales as a CSV with at least 4 weeks of history. Whale uses a portable version of its
-          model. It learns only from each product&apos;s own recent pattern, not the French bakery&apos;s seasons or
-          menu, so it works for shops and products it has never seen.
-        </p>
-      </PageHero>
+      <div className="print:hidden">
+        <PageHero eyebrow="Your bakery" title="Tomorrow's bake sheet from your own sales" cast={[3, 2]}>
+          <p>
+            Export your till&apos;s sales as a CSV with at least 4 weeks of history. Whale uses a portable version of
+            its model. It learns only from each product&apos;s own recent pattern, not the French bakery&apos;s seasons
+            or menu, so it works for shops and products it has never seen.
+          </p>
+        </PageHero>
+      </div>
 
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="grid gap-4 md:grid-cols-[1.25fr_1fr]">
+        <div className="grid gap-4 print:hidden md:grid-cols-[1.25fr_1fr]">
           <div className="pop card p-3 md:p-4">
             <div
               onDragOver={(e) => {
@@ -137,13 +139,13 @@ export function UploadClient() {
         </div>
 
         {error && (
-          <p role="alert" className="pop mt-6 rounded-[20px] bg-red-soft p-5 font-medium text-red-ink">
+          <p role="alert" className="pop mt-6 rounded-[20px] bg-red-soft p-5 font-medium text-red-ink print:hidden">
             {error.message}
           </p>
         )}
 
         {plan && (
-          <section className="pop mt-20" aria-labelledby="result">
+          <section className="pop mt-20 print:mt-0 print:animate-none" aria-labelledby="result">
             <div className="text-center">
               <h2 id="result" className="heading text-[clamp(2rem,4.2vw,2.75rem)]">
                 Bake sheet for {plan.date}
@@ -153,6 +155,10 @@ export function UploadClient() {
                 {plan.sold_out_share !== null && ` · sell-outs detected on ${pct(plan.sold_out_share)} of product-days`}
                 {!plan.has_time && " · no times in file, so sell-outs can't be detected"}
               </p>
+              <button type="button" onClick={() => window.print()} className="pill pill-primary mt-5 print:hidden">
+                <PrintIcon />
+                Print bake sheet
+              </button>
             </div>
             <div className="ui mt-8 overflow-x-auto">
               <table className="w-full min-w-[620px] text-sm">
@@ -164,6 +170,7 @@ export function UploadClient() {
                     <th className="px-3 py-3 text-right font-medium">Expected</th>
                     <th className="px-3 py-3 text-right font-medium">Habit would bake</th>
                     <th className="px-3 py-3 text-right font-medium">Whale: bake</th>
+                    <th className="hidden px-3 py-3 text-right font-medium print:table-cell">Baked</th>
                   </tr>
                 </thead>
                 <tbody className="num">
@@ -185,6 +192,9 @@ export function UploadClient() {
                           {int(i.bake)}
                         </span>
                       </td>
+                      <td className="hidden px-3 py-2 print:table-cell">
+                        <span className="ml-auto block h-6 w-16 rounded-md border border-faint" />
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -196,11 +206,12 @@ export function UploadClient() {
                     <td className="px-3 py-3 text-right">{int(plan.items.reduce((s, i) => s + i.median, 0))}</td>
                     <td className="px-3 py-3 text-right">{int(totalHabit)}</td>
                     <td className="px-3 py-3 text-right font-medium">{int(totalBake)}</td>
+                    <td className="hidden print:table-cell" />
                   </tr>
                 </tfoot>
               </table>
             </div>
-            <p className="mx-auto mt-6 max-w-[640px] text-center text-body">
+            <p className="mx-auto mt-6 max-w-[640px] text-center text-body print:hidden">
               Whale&apos;s amount can sit below the expected sales. With your numbers, a leftover costs more than a
               missed sale, so it bakes lean and tops up at the 11:00 and 14:00 checks if the day runs hot (see{" "}
               <a href="/today" className="link">
@@ -245,5 +256,16 @@ function Range(props: {
         className="mt-1 h-11 w-full"
       />
     </div>
+  );
+}
+
+function PrintIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+      <path
+        d="M4 2.5h8v3H4zM3 6.5h10a1.5 1.5 0 0 1 1.5 1.5v3.5H12V14H4v-2.5H1.5V8A1.5 1.5 0 0 1 3 6.5Zm2.5 4V12.5h5V10.5z"
+        fill="currentColor"
+      />
+    </svg>
   );
 }

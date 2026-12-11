@@ -9,7 +9,7 @@ export function ApiDown({ message }: { message: string }) {
       <p className="mt-4 text-body">{message}</p>
       <p className="mt-4 text-body">Start it from the repo root:</p>
       <pre className="ui mx-auto mt-3 max-w-xl overflow-x-auto p-4 text-left text-sm">
-        cd ml && uv run uvicorn proof_ml.api:app --port 8790
+        cd ml && uv run uvicorn whale_ml.api:app --port 8790
       </pre>
       <p className="mt-6 text-body">
         The{" "}

@@ -2,8 +2,8 @@
 
 habit   : same weekday over the last 4 weeks, + buffer, rounded up. All baked at opening.
 plain   : point forecast, rounded. All baked at opening.
-proof   : demand range + newsvendor at each product's critical ratio. All baked at opening.
-replan  : proof, but baked in waves. At opening and at each check (11:00, 14:00):
+whale   : demand range + newsvendor at each product's critical ratio. All baked at opening.
+replan  : whale, but baked in waves. At opening and at each check (11:00, 14:00):
             1. re-estimate the rest of the day from how sales are tracking vs. the normal curve
             2. bake up to the profit-maximizing level for the rest of the day, but no more than
                what the window until the next check needs at 90% confidence
@@ -16,8 +16,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from proof_ml.censoring import HOURS
-from proof_ml.newsvendor import bake_quantity, quantile_at
+from whale_ml.censoring import HOURS
+from whale_ml.newsvendor import bake_quantity, quantile_at
 
 CHECKS = (7, 11, 14)
 WINDOW_LEVEL = 0.9

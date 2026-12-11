@@ -1,7 +1,7 @@
 [project]
-name = "proof-ml"
+name = "whale-ml"
 version = "0.1.0"
-description = "Proof: demand-range forecasting and newsvendor bake planning"
+description = "Whale: demand-range forecasting and newsvendor bake planning"
 authors = [
     { name = "Anurag Singh", email = "anuragsingh2313@gmail.com" }
 ]

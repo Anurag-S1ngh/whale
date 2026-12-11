@@ -1,4 +1,4 @@
-export type PolicyKey = "habit" | "plain" | "proof_no_censoring" | "proof" | "proof_replan";
+export type PolicyKey = "habit" | "plain" | "whale_no_censoring" | "whale" | "whale_replan";
 
 export interface PolicyMetrics {
   baked_units: number;
@@ -19,6 +19,17 @@ export interface FrontierPoint {
   waste_kg: number;
   stockout_rate: number;
   profit_eur: number;
+}
+
+export interface VsHabit {
+  habit_waste_kg: number;
+  whale_waste_kg: number;
+  habit_fill_rate: number;
+  whale_fill_rate: number;
+  habit_profit_eur: number;
+  whale_profit_eur: number;
+  habit_lost_units: number;
+  whale_lost_units: number;
 }
 
 export interface Backtest {
@@ -42,29 +53,35 @@ export interface Backtest {
     co2_kg_per_week: number;
     profit_gain_eur_per_week: number;
     fill_rate_habit: number;
-    fill_rate_proof: number;
+    fill_rate_whale: number;
   };
   calibration: { levels: number[]; corrected: number[]; naive: number[] };
-  frontier: Record<"habit" | "proof" | "proof_replan", FrontierPoint[]>;
+  /** Whale vs habit when the waste penalty (our choice, not data) is changed. */
+  penalty_sensitivity: ({ waste_penalty_ratio: number } & VsHabit)[];
+  /** Lower bound: every policy replayed against recorded sales only, no sell-out correction. */
+  raw_sales_check: VsHabit;
+  /** Share of days Whale beats the habit. */
+  days_won: { less_waste: number; fewer_missed: number; both: number };
+  frontier: Record<"habit" | "whale" | "whale_replan", FrontierPoint[]>;
   sensitivity: {
     cost_ratio: number;
     habit_buffer: number;
     habit_waste_kg: number;
-    proof_waste_kg: number;
+    whale_waste_kg: number;
     habit_fill_rate: number;
-    proof_fill_rate: number;
+    whale_fill_rate: number;
     habit_profit_eur: number;
-    proof_profit_eur: number;
+    whale_profit_eur: number;
   }[];
-  weekly_waste_kg: { week: string; habit: number; plain: number; proof: number; proof_replan: number }[];
+  weekly_waste_kg: { week: string; habit: number; plain: number; whale: number; whale_replan: number }[];
   per_product: {
     article: string;
     price: number;
     demand: number;
     habit_waste: number;
-    proof_waste: number;
+    whale_waste: number;
     habit_lost: number;
-    proof_lost: number;
+    whale_lost: number;
   }[];
 }
 
@@ -89,7 +106,7 @@ export interface DayItem {
   sold_out_in_data: boolean;
   typical_share: number[];
   hourly_demand: number[];
-  proof: { bakes: number[]; sold: number[]; stock: number[]; waste: number; lost: number };
+  whale: { bakes: number[]; sold: number[]; stock: number[]; waste: number; lost: number };
   habit: { bake: number; stock: number[]; waste: number; lost: number };
 }
 
@@ -101,7 +118,7 @@ export interface DayPlan {
   hours: number[];
   checks: number[];
   params: { cost_ratio: number; waste_penalty: number };
-  totals: Record<"proof" | "habit", { waste_kg: number; lost_units: number; waste_units: number; baked: number }>;
+  totals: Record<"whale" | "habit", { waste_kg: number; lost_units: number; waste_units: number; baked: number }>;
   items: DayItem[];
 }
 

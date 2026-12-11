@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from proof_ml.features import PORTABLE_FEATURES, build_frame
-from proof_ml.forecast import DemandForecaster
-from proof_ml.upload import UploadError, parse_csv, plan_from_upload
+from whale_ml.features import PORTABLE_FEATURES, build_frame
+from whale_ml.forecast import DemandForecaster
+from whale_ml.upload import UploadError, parse_csv, plan_from_upload
 
 
 def _csv(rows: list[tuple], header: str) -> bytes:

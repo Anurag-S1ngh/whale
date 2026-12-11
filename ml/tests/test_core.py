@@ -1,9 +1,9 @@
 import numpy as np
 import pandas as pd
 
-from proof_ml.censoring import HOURS, estimate_demand
-from proof_ml.newsvendor import bake_quantity, critical_ratio, quantile_at
-from proof_ml.policies import metrics, simulate_replan, simulate_static
+from whale_ml.censoring import HOURS, estimate_demand
+from whale_ml.newsvendor import bake_quantity, critical_ratio, quantile_at
+from whale_ml.policies import metrics, simulate_replan, simulate_static
 
 
 def test_critical_ratio_matches_margin():

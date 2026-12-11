@@ -6,7 +6,7 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from proof_ml.features import FEATURES
+from whale_ml.features import FEATURES
 
 QUANTILES = np.round(np.arange(0.05, 0.951, 0.05), 2)
 PARAMS = {"n_estimators": 400, "learning_rate": 0.03, "num_leaves": 31, "min_child_samples": 30,
