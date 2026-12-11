@@ -3,8 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ApiUnreachable, getDay, getDays } from "@/lib/api";
 import type { DayInfo, DayItem, DayPlan } from "@/lib/types";
-import { hourLabel, int, kg, productName } from "@/lib/format";
+import { hourLabel, int, productName } from "@/lib/format";
 import { ApiDown } from "@/components/ApiDown";
+import { CountUp } from "@/components/CountUp";
+import { PageHero } from "@/components/PageHero";
 import { WhyPanel } from "./WhyPanel";
 
 const DEMO_DATE = "2022-06-22";
@@ -106,250 +108,252 @@ export function TodayClient() {
   if (error instanceof ApiUnreachable) return <ApiDown message={error.message} />;
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-10">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <p className="num text-xs uppercase tracking-[0.18em] text-crust">Replay of a real day</p>
-          <h1 className="mt-2 font-serif text-4xl tracking-tight">
-            {plan ? `${plan.weekday}, ${formatDate(plan.date)}` : "Loading…"}
-          </h1>
-          <p className="mt-2 text-ink-2 max-w-xl">
-            This is the plan Proof would have given the baker, replayed against what customers actually wanted that
-            day. Press play to watch it re-plan at {plan?.checks.slice(1).map(hourLabel).join(" and ") ?? "11:00 and 14:00"}.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button onClick={() => go(-1)} disabled={dayIndex <= 0} className="btn" aria-label="Previous day">
-            ←
-          </button>
-          <label className="sr-only" htmlFor="day">
-            Day
-          </label>
-          <select
-            id="day"
-            value={date}
-            onChange={(e) => {
-              setDate(e.target.value);
-              setHour(7);
-              setPlaying(false);
-            }}
-            className="num rounded-md border border-line bg-card px-3 py-2 text-sm"
-          >
-            {days.map((d) => (
-              <option key={d.date} value={d.date}>
-                {d.date} · {d.weekday.slice(0, 3)}
-              </option>
-            ))}
-          </select>
-          <button
-            onClick={() => go(1)}
-            disabled={dayIndex === -1 || dayIndex >= days.length - 1}
-            className="btn"
-            aria-label="Next day"
-          >
-            →
-          </button>
-        </div>
-      </div>
-
-      {/* Clock */}
-      <div className="mt-8 rounded-xl border border-line bg-card p-5">
-        <div className="flex flex-wrap items-center gap-5">
-          <button
-            onClick={() => {
-              if (clock >= closed) setHour(7);
-              setPlaying((p) => !p);
-            }}
-            className="rounded-md bg-ink px-4 py-2 text-paper hover:bg-crust transition-colors min-w-24"
-          >
-            {playing ? "Pause" : clock >= closed ? "Replay" : "Play day"}
-          </button>
-          <div className="num text-3xl font-semibold w-28" aria-live="polite">
-            {isClosed ? "Closed" : hourLabel(clock)}
-          </div>
-          <div className="flex-1 min-w-64">
-            <label htmlFor="clock" className="sr-only">
-              Time of day
+    <>
+      <PageHero
+        eyebrow="Replay of a real day"
+        title={plan ? `${plan.weekday}, ${formatDate(plan.date)}` : "Loading…"}
+        actions={
+          <div className="flex items-center gap-2">
+            <button onClick={() => go(-1)} disabled={dayIndex <= 0} className="pill pill-secondary w-11 px-0" aria-label="Previous day">
+              <span aria-hidden="true">←</span>
+            </button>
+            <label className="sr-only" htmlFor="day">
+              Day
             </label>
-            <input
-              id="clock"
-              type="range"
-              min={7}
-              max={closed}
-              step={1}
-              value={clock}
+            <select
+              id="day"
+              value={date}
               onChange={(e) => {
+                setDate(e.target.value);
+                setHour(7);
                 setPlaying(false);
-                setHour(Number(e.target.value));
               }}
-              className="w-full"
-            />
-            <div className="num mt-1 flex justify-between text-xs text-ink-2">
-              <span>07:00 open</span>
-              {plan?.checks.slice(1).map((c) => (
-                <span key={c} className={clock >= c ? "text-crust" : ""}>
-                  {hourLabel(c)} check
-                </span>
+              className="num h-11 rounded-full border-2 border-forest bg-white px-4 text-[15px] font-semibold text-forest"
+            >
+              {days.map((d) => (
+                <option key={d.date} value={d.date}>
+                  {d.date} · {d.weekday.slice(0, 3)}
+                </option>
               ))}
-              <span>{plan ? `${hourLabel(closed)} close` : ""}</span>
+            </select>
+            <button
+              onClick={() => go(1)}
+              disabled={dayIndex === -1 || dayIndex >= days.length - 1}
+              className="pill pill-secondary w-11 px-0"
+              aria-label="Next day"
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        }
+      >
+        <p>
+          This is the plan Proof would have given the baker, replayed against what customers actually wanted that
+          day. Press play to watch it re-plan at{" "}
+          {plan?.checks.slice(1).map(hourLabel).join(" and ") ?? "11:00 and 14:00"}.
+        </p>
+      </PageHero>
+
+      <div className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-14">
+        {/* Clock */}
+        <div className="on-dark rounded-[32px] bg-charcoal p-6 text-white md:p-7">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <button
+              onClick={() => {
+                if (clock >= closed) setHour(7);
+                setPlaying((p) => !p);
+              }}
+              className="pill pill-bright min-w-28"
+            >
+              {playing ? "Pause" : clock >= closed ? "Replay" : "Play day"}
+            </button>
+            <div className="figure w-36 text-5xl text-bright" aria-live="polite">
+              {isClosed ? "Closed" : hourLabel(clock)}
+            </div>
+            <div className="min-w-0 flex-1 basis-64">
+              <label htmlFor="clock" className="sr-only">
+                Time of day
+              </label>
+              <input
+                id="clock"
+                type="range"
+                min={7}
+                max={closed}
+                step={1}
+                value={clock}
+                onChange={(e) => {
+                  setPlaying(false);
+                  setHour(Number(e.target.value));
+                }}
+                className="h-11 w-full"
+              />
+              <div className="num flex justify-between gap-2 text-xs font-semibold text-white/80">
+                <span>07:00 open</span>
+                {plan?.checks.slice(1).map((c) => (
+                  <span key={c} className={clock >= c ? "text-bright" : ""}>
+                    {hourLabel(c)} check
+                  </span>
+                ))}
+                <span>{plan ? `${hourLabel(closed)} close` : ""}</span>
+              </div>
             </div>
           </div>
-        </div>
-        {plan?.checks.includes(clock) && !isClosed && (
-          <p className="mt-3 text-sm text-crust">
-            {clock === 7
-              ? "Opening bake: enough for the morning, not the whole day."
-              : `${hourLabel(clock)} check: Proof compares sales so far with the forecast and bakes more only where the day is running hot.`}
-          </p>
-        )}
-      </div>
-
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
-        {/* Bake sheet */}
-        <section aria-labelledby="sheet" className={`rounded-xl border border-line bg-card ${loading ? "opacity-60" : ""}`}>
-          <div className="flex items-center justify-between border-b border-line px-5 py-3">
-            <h2 id="sheet" className="font-serif text-lg">
-              Bake sheet
-            </h2>
-            <span className="text-xs text-ink-2">Select a product to see why</span>
-          </div>
-          <div className="max-h-[560px] overflow-auto">
-            <table className="w-full text-sm">
-              <thead className="sticky top-0 bg-card text-ink-2 text-xs">
-                <tr className="border-b border-line">
-                  <th className="px-4 py-2 text-left font-medium">Product</th>
-                  {plan?.checks.map((c) => (
-                    <th key={c} className="px-2 py-2 text-right font-medium num">
-                      {hourLabel(c)}
-                    </th>
-                  ))}
-                  <th className="px-2 py-2 text-right font-medium">Sold</th>
-                  <th className="px-2 py-2 text-right font-medium">On shelf</th>
-                  <th className="px-4 py-2 text-left font-medium">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {live?.map(({ it, s }) => {
-                  const active = item?.article === it.article;
-                  return (
-                    <tr
-                      key={it.article}
-                      onClick={() => setSelected(it.article)}
-                      className={`cursor-pointer border-b border-line/60 ${active ? "bg-crust-soft/60" : "hover:bg-paper-2/60"}`}
-                    >
-                      <td className="px-4 py-2">
-                        <button
-                          className="text-left"
-                          onClick={() => setSelected(it.article)}
-                          aria-pressed={active}
-                        >
-                          {productName(it.article)}
-                        </button>
-                      </td>
-                      {plan!.checks.map((c) => {
-                        const idx = plan!.hours.indexOf(c);
-                        const shown = clock >= c;
-                        const v = it.proof.bakes[idx];
-                        return (
-                          <td key={c} className="num px-2 py-2 text-right">
-                            {!shown ? (
-                              <span className="text-line">·</span>
-                            ) : v > 0 ? (
-                              <span className={c === clock ? "font-semibold text-crust" : ""}>
-                                {c === 7 ? int(v) : `+${int(v)}`}
-                              </span>
-                            ) : (
-                              <span className="text-ink-2">0</span>
-                            )}
-                          </td>
-                        );
-                      })}
-                      <td className="num px-2 py-2 text-right">{int(s.sold)}</td>
-                      <td className="num px-2 py-2 text-right">{isClosed ? int(it.proof.waste) : int(s.shelf)}</td>
-                      <td className="px-4 py-2">
-                        <Status s={s} closed={isClosed} it={it} justChecked={plan!.checks.includes(clock)} />
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <div className="space-y-6">
-          {item && plan && <WhyPanel item={item} plan={plan} clock={clock} closed={isClosed} />}
-
-          <section className="rounded-xl border border-line bg-card p-5" aria-labelledby="settings">
-            <h2 id="settings" className="font-serif text-lg">
-              Your economics
-            </h2>
-            <Slider
-              id="cost"
-              label="Cost to bake, as a share of price"
-              value={cost}
-              min={0.15}
-              max={0.6}
-              step={0.05}
-              onChange={setCost}
-              display={`${Math.round(cost * 100)}%`}
-            />
-            <Slider
-              id="penalty"
-              label="Extra penalty on waste, as a share of price"
-              value={penalty}
-              min={0}
-              max={1.5}
-              step={0.1}
-              onChange={setPenalty}
-              display={`${Math.round(penalty * 100)}%`}
-              hint="0% means pure profit. Raise it to count disposal and the planet, and Proof bakes leaner."
-            />
-          </section>
-        </div>
-      </div>
-
-      {/* End of day */}
-      {plan && (
-        <section
-          aria-labelledby="eod"
-          className={`mt-6 rounded-xl border p-6 transition-colors ${isClosed ? "border-sage bg-sage-soft/50" : "border-line bg-card"}`}
-        >
-          <h2 id="eod" className="font-serif text-lg">
-            {isClosed ? "End of day" : "At closing"}
-            {!isClosed && <span className="ml-2 text-sm font-sans text-ink-2">play the day to reveal</span>}
-          </h2>
-          {isClosed ? (
-            <div className="mt-4 grid gap-6 sm:grid-cols-3">
-              <Compare
-                label="Binned"
-                habit={`${int(plan.totals.habit.waste_units)} items · ${kg(plan.totals.habit.waste_kg)}`}
-                proof={`${int(plan.totals.proof.waste_units)} items · ${kg(plan.totals.proof.waste_kg)}`}
-                better={plan.totals.proof.waste_kg <= plan.totals.habit.waste_kg}
-              />
-              <Compare
-                label="Customers turned away"
-                habit={int(plan.totals.habit.lost_units)}
-                proof={int(plan.totals.proof.lost_units)}
-                better={plan.totals.proof.lost_units <= plan.totals.habit.lost_units}
-              />
-              <Compare
-                label="Baked"
-                habit={int(plan.totals.habit.baked)}
-                proof={int(plan.totals.proof.baked)}
-                better
-                neutral
-              />
-            </div>
-          ) : (
-            <p className="mt-2 text-sm text-ink-2">
-              Waste and missed sales are only known once the shop shuts. The baker&apos;s habit for this day would
-              have baked {int(plan.totals.habit.baked)} items at opening.
+          {plan?.checks.includes(clock) && !isClosed && (
+            <p className="mt-4 font-semibold text-bright">
+              {clock === 7
+                ? "Opening bake: enough for the morning, not the whole day."
+                : `${hourLabel(clock)} check: Proof compares sales so far with the forecast and bakes more only where the day is running hot.`}
             </p>
           )}
-        </section>
-      )}
-    </div>
+        </div>
+
+        <div className="mt-4 grid items-start gap-4 lg:grid-cols-[1.35fr_1fr]">
+          {/* Bake sheet */}
+          <section aria-labelledby="sheet" className={`sheet overflow-hidden transition-opacity ${loading ? "opacity-60" : ""}`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 px-6 pt-6 pb-4">
+              <h2 id="sheet" className="text-[22px] font-semibold text-ink">
+                Bake sheet
+              </h2>
+              <span className="text-sm text-body">Select a product to see why</span>
+            </div>
+            <div className="max-h-[600px] overflow-auto lg:max-h-[1010px]">
+              <table className="w-full min-w-[560px] text-sm">
+                <thead className="sticky top-0 z-10 bg-surface text-xs text-body">
+                  <tr className="border-b border-line">
+                    <th className="sticky left-0 bg-surface px-6 py-2 text-left font-semibold">Product</th>
+                    {plan?.checks.map((c) => (
+                      <th key={c} className="num px-2 py-2 text-right font-semibold">
+                        {hourLabel(c)}
+                      </th>
+                    ))}
+                    <th className="px-2 py-2 text-right font-semibold">Sold</th>
+                    <th className="px-2 py-2 text-right font-semibold">On shelf</th>
+                    <th className="px-6 py-2 text-left font-semibold">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {live?.map(({ it, s }) => {
+                    const active = item?.article === it.article;
+                    const rowBg = active ? "bg-[#dcf2c8]" : "bg-surface";
+                    return (
+                      <tr
+                        key={it.article}
+                        onClick={() => setSelected(it.article)}
+                        className={`cursor-pointer border-b border-line/70 ${rowBg}`}
+                      >
+                        <td className={`sticky left-0 px-6 py-2.5 ${rowBg}`}>
+                          <button
+                            className="min-h-6 text-left font-semibold text-ink"
+                            onClick={() => setSelected(it.article)}
+                            aria-pressed={active}
+                          >
+                            {productName(it.article)}
+                          </button>
+                        </td>
+                        {plan!.checks.map((c) => {
+                          const idx = plan!.hours.indexOf(c);
+                          const shown = clock >= c;
+                          const v = it.proof.bakes[idx];
+                          return (
+                            <td key={c} className="num px-2 py-2.5 text-right">
+                              {!shown ? (
+                                <span className="text-muted" aria-label="not yet">
+                                  ·
+                                </span>
+                              ) : v > 0 ? (
+                                <span className={c === clock ? "font-bold text-forest" : "text-ink"}>
+                                  {c === 7 ? int(v) : `+${int(v)}`}
+                                </span>
+                              ) : (
+                                <span className="text-body">0</span>
+                              )}
+                            </td>
+                          );
+                        })}
+                        <td className="num px-2 py-2.5 text-right text-ink">{int(s.sold)}</td>
+                        <td className="num px-2 py-2.5 text-right text-ink">
+                          {isClosed ? int(it.proof.waste) : int(s.shelf)}
+                        </td>
+                        <td className="px-6 py-2.5">
+                          <Status s={s} closed={isClosed} it={it} justChecked={plan!.checks.includes(clock)} />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <div className="space-y-4">
+            {item && plan && <WhyPanel item={item} plan={plan} clock={clock} closed={isClosed} />}
+
+            <section className="on-dark rounded-[32px] bg-forest p-7 text-white" aria-labelledby="settings">
+              <h2 id="settings" className="text-[22px] font-semibold text-bright">
+                Your economics
+              </h2>
+              <Slider
+                id="cost"
+                label="Cost to bake, as a share of price"
+                value={cost}
+                min={0.15}
+                max={0.6}
+                step={0.05}
+                onChange={setCost}
+                display={`${Math.round(cost * 100)}%`}
+              />
+              <Slider
+                id="penalty"
+                label="Extra penalty on waste, as a share of price"
+                value={penalty}
+                min={0}
+                max={1.5}
+                step={0.1}
+                onChange={setPenalty}
+                display={`${Math.round(penalty * 100)}%`}
+                hint="0% means pure profit. Raise it to count disposal and the planet, and Proof bakes leaner."
+              />
+            </section>
+          </div>
+        </div>
+
+        {/* End of day */}
+        {plan && (
+          <section
+            aria-labelledby="eod"
+            className={`mt-4 rounded-[32px] p-7 md:p-8 ${isClosed ? "rise on-dark bg-forest text-white" : "sheet"}`}
+          >
+            <h2 id="eod" className={`text-[22px] font-semibold ${isClosed ? "text-bright" : "text-ink"}`}>
+              {isClosed ? "End of day" : "At closing"}
+              {!isClosed && <span className="ml-2 text-sm font-normal text-body">play the day to reveal</span>}
+            </h2>
+            {isClosed ? (
+              <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                <Compare
+                  label="Binned"
+                  habit={`${int(plan.totals.habit.waste_units)} items · ${Math.round(plan.totals.habit.waste_kg)} kg`}
+                  proof={plan.totals.proof.waste_units}
+                  proofSuffix={`items · ${Math.round(plan.totals.proof.waste_kg)} kg`}
+                  better={plan.totals.proof.waste_kg <= plan.totals.habit.waste_kg}
+                />
+                <Compare
+                  label="Customers turned away"
+                  habit={int(plan.totals.habit.lost_units)}
+                  proof={plan.totals.proof.lost_units}
+                  better={plan.totals.proof.lost_units <= plan.totals.habit.lost_units}
+                />
+                <Compare label="Baked" habit={int(plan.totals.habit.baked)} proof={plan.totals.proof.baked} better neutral />
+              </div>
+            ) : (
+              <p className="mt-2 text-body">
+                Waste and missed sales are only known once the shop shuts. The baker&apos;s habit for this day would
+                have baked {int(plan.totals.habit.baked)} items at opening.
+              </p>
+            )}
+          </section>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -365,45 +369,56 @@ function Status({
   justChecked: boolean;
 }) {
   if (closed) {
-    if (it.proof.lost >= 1)
-      return <Badge tone="waste">Ran out · {int(it.proof.lost)} missed</Badge>;
-    return it.proof.waste >= 1 ? <Badge tone="muted">{int(it.proof.waste)} left over</Badge> : <Badge tone="sage">Sold through</Badge>;
+    if (it.proof.lost >= 1) return <Badge tone="danger">Ran out · {int(it.proof.lost)} missed</Badge>;
+    return it.proof.waste >= 1 ? (
+      <Badge tone="muted">{int(it.proof.waste)} left over</Badge>
+    ) : (
+      <Badge tone="good">Sold through</Badge>
+    );
   }
-  if (justChecked && s.bakeNow > 0 && s.baked > s.bakeNow) return <Badge tone="crust">Bake {int(s.bakeNow)} more</Badge>;
-  if (s.shelf < 1 && s.sold > 0) return <Badge tone="waste">Sold out</Badge>;
-  return <Badge tone="sage">Covered</Badge>;
+  if (justChecked && s.bakeNow > 0 && s.baked > s.bakeNow) return <Badge tone="action">Bake {int(s.bakeNow)} more</Badge>;
+  if (s.shelf < 1 && s.sold > 0) return <Badge tone="danger">Sold out</Badge>;
+  return <Badge tone="good">Covered</Badge>;
 }
 
-function Badge({ tone, children }: { tone: "sage" | "crust" | "waste" | "muted"; children: React.ReactNode }) {
+function Badge({ tone, children }: { tone: "good" | "action" | "danger" | "muted"; children: React.ReactNode }) {
   const cls = {
-    sage: "bg-sage-soft text-sage",
-    crust: "bg-crust text-paper",
-    waste: "bg-waste/10 text-waste",
-    muted: "bg-paper-2 text-ink-2",
+    good: "bg-bright/60 text-forest",
+    action: "bg-forest text-bright",
+    danger: "bg-danger-soft text-danger",
+    muted: "bg-white text-body",
   }[tone];
-  return <span className={`inline-block whitespace-nowrap rounded px-2 py-0.5 text-xs ${cls}`}>{children}</span>;
+  return (
+    <span className={`inline-block whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${cls}`}>{children}</span>
+  );
 }
 
 function Compare({
   label,
   habit,
   proof,
+  proofSuffix = "",
   better,
   neutral,
 }: {
   label: string;
   habit: string;
-  proof: string;
+  proof: number;
+  proofSuffix?: string;
   better: boolean;
   neutral?: boolean;
 }) {
   return (
-    <div>
-      <p className="text-sm text-ink-2">{label}</p>
-      <p className="num mt-1 text-sm text-ink-2">
-        Habit <span className="text-ink">{habit}</span>
+    <div className="rounded-3xl bg-white/8 p-5">
+      <p className="font-semibold text-white/85">{label}</p>
+      <p className="num mt-1 text-sm text-white/85">Habit {habit}</p>
+      <p className="mt-4 text-sm font-semibold text-white/85">Proof</p>
+      <p className="mt-1">
+        <span className={`figure text-[44px] ${neutral || better ? "text-bright" : "text-[#ffb3a6]"}`}>
+          <CountUp value={proof} />
+        </span>
+        {proofSuffix && <span className="ml-1 text-sm font-semibold text-white/85">{proofSuffix}</span>}
       </p>
-      <p className={`num text-xl font-semibold ${neutral ? "" : better ? "text-sage" : "text-waste"}`}>Proof {proof}</p>
     </div>
   );
 }
@@ -420,10 +435,10 @@ function Slider(props: {
   hint?: string;
 }) {
   return (
-    <div className="mt-4">
-      <div className="flex justify-between text-sm">
+    <div className="mt-5">
+      <div className="flex justify-between gap-3 text-sm font-semibold">
         <label htmlFor={props.id}>{props.label}</label>
-        <span className="num">{props.display}</span>
+        <span className="figure text-lg text-bright">{props.display}</span>
       </div>
       <input
         id={props.id}
@@ -433,9 +448,9 @@ function Slider(props: {
         step={props.step}
         value={props.value}
         onChange={(e) => props.onChange(Number(e.target.value))}
-        className="mt-2 w-full"
+        className="mt-1 h-11 w-full"
       />
-      {props.hint && <p className="mt-1 text-xs text-ink-2">{props.hint}</p>}
+      {props.hint && <p className="text-sm text-white/80">{props.hint}</p>}
     </div>
   );
 }

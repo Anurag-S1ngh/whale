@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Mono, Inter_Tight } from "next/font/google";
+import { Archivo_Black, Inter } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import "./globals.css";
 
-const display = Fraunces({ variable: "--font-display", subsets: ["latin"], axes: ["opsz"] });
-const body = Inter_Tight({ variable: "--font-body", subsets: ["latin"] });
-const num = IBM_Plex_Mono({ variable: "--font-num", subsets: ["latin"], weight: ["400", "500", "600"] });
+const display = Archivo_Black({ variable: "--font-display", subsets: ["latin"], weight: "400" });
+const body = Inter({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Proof: bake to demand, not to habit",
@@ -15,14 +14,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${num.variable} h-full antialiased`}>
+    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <Nav />
         <main className="flex-1">{children}</main>
-        <footer className="border-t border-line px-6 py-6 text-sm text-ink-2">
-          <div className="mx-auto max-w-6xl flex flex-wrap justify-between gap-2">
-            <span>Proof · Arbiter Hacks V1, Rethinking Waste</span>
-            <span>
+        <footer className="on-dark bg-forest px-5 py-10 text-sm text-bright md:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <span className="display text-2xl">Proof</span>
+            <span className="font-semibold">Arbiter Hacks V1, Rethinking Waste</span>
+            <span className="text-bright/90">
               Data: French bakery daily sales (Kaggle, M. Gimbert), Jan 2021 to Sep 2022
             </span>
           </div>
