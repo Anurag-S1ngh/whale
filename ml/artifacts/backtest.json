@@ -1,0 +1,90 @@
+{
+  "test_period": [
+    "2022-04-01",
+    "2022-09-30"
+  ],
+  "open_days": 180,
+  "products": [
+    "BAGUETTE",
+    "BANETTE",
+    "BANETTINE",
+    "BOULE 200G",
+    "BOULE 400G",
+    "CAFE OU EAU",
+    "CAMPAGNE",
+    "CEREAL BAGUETTE",
+    "CHAUSSON AUX POMMES",
+    "COMPLET",
+    "COOKIE",
+    "CROISSANT",
+    "CROISSANT AMANDES",
+    "ECLAIR",
+    "FICELLE",
+    "FORMULE SANDWICH",
+    "KOUIGN AMANN",
+    "MOISSON",
+    "PAIN",
+    "PAIN AU CHOCOLAT",
+    "PAIN AUX RAISINS",
+    "PAIN BANETTE",
+    "PAIN CHOCO AMANDES",
+    "QUIM BREAD",
+    "SANDWICH COMPLET",
+    "SPECIAL BREAD",
+    "TARTELETTE",
+    "TRADITIONAL BAGUETTE"
+  ],
+  "assumptions": {
+    "cost_ratio": 0.35,
+    "habit_buffer": 1.15,
+    "waste_penalty_ratio": 0.0,
+    "critical_ratio_mean": 0.6500000000000001
+  },
+  "censoring": {
+    "stockout_days_share": 0.3,
+    "demand_uplift_units": 9844.768938402434
+  },
+  "policies": {
+    "habit": {
+      "baked_units": 131054.0,
+      "sold_units": 96235.23163317668,
+      "waste_units": 34818.76836682332,
+      "waste_kg": 7148.3094913879895,
+      "waste_cost_eur": 18696.168083489036,
+      "lost_sales_units": 17734.537305225764,
+      "lost_margin_eur": 17357.360485626352,
+      "stockout_rate": 0.319047619047619,
+      "fill_rate": 0.8443926185828208,
+      "profit_eur": 73545.86940431704
+    },
+    "plain": {
+      "baked_units": 117157.0,
+      "sold_units": 98494.72842248707,
+      "waste_units": 18662.271577512947,
+      "waste_kg": 3704.6433520943447,
+      "waste_cost_eur": 10187.482482846364,
+      "lost_sales_units": 15475.04051591538,
+      "lost_margin_eur": 16194.750798718529,
+      "stockout_rate": 0.3755952380952381,
+      "fill_rate": 0.8642180232524712,
+      "profit_eur": 83217.16469186754
+    },
+    "proof": {
+      "baked_units": 122636.0,
+      "sold_units": 101669.51799866396,
+      "waste_units": 20966.482001336044,
+      "waste_kg": 4153.250991989567,
+      "waste_cost_eur": 11785.66438735248,
+      "lost_sales_units": 12300.250939738475,
+      "lost_margin_eur": 12950.005407087034,
+      "stockout_rate": 0.32242063492063494,
+      "fill_rate": 0.892074441719835,
+      "profit_eur": 84863.72817899291
+    }
+  },
+  "proof_vs_habit_per_week": {
+    "waste_kg_avoided": 99.83528331328074,
+    "waste_units_avoided": 461.74287884957596,
+    "profit_gain_eur": 377.26195915586237
+  }
+}

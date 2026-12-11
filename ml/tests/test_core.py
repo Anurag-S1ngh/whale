@@ -1,0 +1,51 @@
+import numpy as np
+import pandas as pd
+
+from proof_ml.backtest import simulate
+from proof_ml.censoring import estimate_demand
+from proof_ml.newsvendor import bake_quantity, critical_ratio
+
+
+def test_critical_ratio_matches_margin():
+    # Croissant: price 1.20, cost 0.42 -> CR = 0.78 / 1.20 = 0.65
+    assert np.isclose(critical_ratio(1.20, 0.42), 0.65)
+    # Penalizing waste lowers the ratio, so we bake less.
+    assert critical_ratio(1.20, 0.42, waste_penalty=0.3) < 0.65
+
+
+def test_bake_quantity_interpolates_quantile_curve():
+    quantiles = np.array([0.1, 0.5, 0.9])
+    preds = np.array([[10.0, 20.0, 30.0]])
+    assert bake_quantity(preds, quantiles, 0.5)[0] == 20
+    assert bake_quantity(preds, quantiles, 0.7)[0] == 25
+    assert bake_quantity(preds, quantiles, 0.99)[0] == 30  # clipped to the curve
+
+
+def test_simulate_accounts_waste_and_lost_sales():
+    r = simulate(bake=np.array([10.0, 5.0]), demand=np.array([8.0, 7.0]),
+                 price=np.array([1.0, 1.0]), cost=np.array([0.4, 0.4]), kg=np.array([0.1, 0.1]))
+    assert r["waste_units"] == 2 and r["lost_sales_units"] == 2
+    assert np.isclose(r["profit_eur"], 13 * 1.0 - 15 * 0.4)
+
+
+def _hourly(rows):
+    return pd.DataFrame(rows, columns=["date", "hour", "article", "qty"]).assign(date=lambda d: pd.to_datetime(d["date"]))
+
+
+def test_censoring_flags_busy_item_that_went_silent_but_not_slow_item():
+    rows = []
+    # 20 normal days: shop open 7-19, croissants sell 2/hour all day, tarts 1 at 9am only sometimes.
+    for day in pd.date_range("2022-01-01", periods=20):
+        rows += [(day, h, "CROISSANT", 2) for h in range(7, 20)]
+        rows += [(day, h, "BREAD", 1) for h in range(7, 20)]
+    test_day = pd.Timestamp("2022-01-21")
+    rows += [(test_day, h, "CROISSANT", 2) for h in range(7, 11)]  # sold out at 10:xx
+    rows += [(test_day, h, "BREAD", 1) for h in range(7, 20)]  # shop stayed open
+    hourly = _hourly(rows)
+    daily = hourly.groupby(["date", "article"], as_index=False)["qty"].sum()
+
+    out = estimate_demand(daily, hourly).set_index(["date", "article"])
+    flagged = out.loc[(test_day, "CROISSANT")]
+    assert flagged["stockout"]
+    assert flagged["demand"] > flagged["qty"]
+    assert not out.loc[(test_day, "BREAD")]["stockout"]
