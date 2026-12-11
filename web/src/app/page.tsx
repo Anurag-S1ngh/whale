@@ -3,6 +3,7 @@ import data from "@/data/backtest.json";
 import type { Backtest } from "@/lib/types";
 import { eur, int, kg, pct } from "@/lib/format";
 import { LeftCluster, MobileCluster, RightCluster } from "@/components/illustrations/Clusters";
+import { MouseParallax } from "@/components/motion/MouseParallax";
 import { RollingNumber } from "@/components/motion/RollingNumber";
 import { SavingsPanel } from "@/components/home/SavingsPanel";
 import { PlayIcon } from "@/components/Nav";
@@ -19,7 +20,7 @@ export default function Home() {
     <>
       {/* Hero: narrow centred column, dense clusters of characters bleeding off both edges. */}
       <section className="relative overflow-hidden">
-        <div className="grid w-full items-center lg:min-h-[620px] lg:grid-cols-[1fr_minmax(0,540px)_1fr]">
+        <MouseParallax className="grid w-full items-center lg:min-h-[620px] lg:grid-cols-[1fr_minmax(0,540px)_1fr]">
           <LeftCluster className="-ml-[12%] hidden h-[560px] w-[112%] lg:block" />
           <div className="px-5 pt-6 pb-14 text-center lg:px-2 lg:py-20">
             <MobileCluster className="mx-auto mb-6 h-[150px] w-full max-w-[360px] lg:hidden" />
@@ -44,7 +45,7 @@ export default function Home() {
             </div>
           </div>
           <RightCluster className="hidden h-[560px] w-[112%] lg:block" />
-        </div>
+        </MouseParallax>
       </section>
 
       {/* Results */}

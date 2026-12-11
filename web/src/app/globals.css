@@ -237,6 +237,12 @@ input[type="range"] {
   animation: twinkle var(--dur, 2.8s) ease-in-out var(--delay, 0s) infinite;
 }
 
+/* Mouse parallax: each layer shifts horizontally by --mx (set by MouseParallax) × its --depth. */
+.parallax-layer {
+  transform: translate3d(calc(var(--mx, 0) * var(--depth, 0) * 1px), 0, 0);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

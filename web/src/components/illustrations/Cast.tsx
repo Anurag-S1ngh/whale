@@ -124,6 +124,21 @@ export function Cupcake({ size = 120, bob, sway, blink }: { size?: number; bob?:
   );
 }
 
+export function Toast({ size = 110, bob, sway, blink }: { size?: number; bob?: Motion; sway?: Motion; blink?: Motion }) {
+  return (
+    <Rig size={size} bob={bob} sway={sway}>
+      <Legs x1={40} x2={60} y={92} len={18} />
+      {/* Bread slice: rounded top, square base, crust outline. */}
+      <path d="M 16 92 V 40 C 6 34 8 8 30 8 H 70 C 92 8 94 34 84 40 V 92 Z" fill="#e0a93a" />
+      <path d="M 22 88 V 42 C 14 36 16 14 32 14 H 68 C 84 14 86 36 78 42 V 88 Z" fill="var(--yellow)" />
+      <Eyes x1={42} x2={58} y={48} m={blink} />
+      <Smile cx={50} cy={58} />
+      <circle cx={33} cy={58} r={3.5} fill="#ff9a73" opacity={0.7} />
+      <circle cx={67} cy={58} r={3.5} fill="#ff9a73" opacity={0.7} />
+    </Rig>
+  );
+}
+
 /* ---------- Props ---------- */
 
 export function Coin({ size = 56, spin }: { size?: number; spin?: Motion }) {
@@ -229,4 +244,77 @@ export function Gear({ size = 54, color = "var(--blue)", m }: { size?: number; c
 
 export function Dot({ size = 120, color = "var(--beige)" }: { size?: number; color?: string }) {
   return <div className="rounded-full" style={{ width: size, height: size, background: color }} />;
+}
+
+export function Donut({ size = 64, m }: { size?: number; m?: Motion }) {
+  const sprinkles = [
+    [30, 14, 20, "var(--blue)"],
+    [46, 18, -30, "var(--green)"],
+    [18, 30, 60, "var(--yellow)"],
+    [48, 40, 10, "var(--blue)"],
+    [24, 46, -50, "var(--green)"],
+    [38, 50, 40, "#fff"],
+  ] as const;
+  return (
+    <div className="anim-twinkle" style={{ ...vars({ dur: 5.5, ...m }), width: size }}>
+      <svg viewBox="0 0 64 64" width="100%" aria-hidden="true" focusable="false" className="block">
+        <circle cx={32} cy={32} r={29} fill="#e0a93a" />
+        <path
+          d="M32 6 C 50 6 58 18 58 30 C 58 34 54 34 52 38 C 50 44 44 40 40 46 C 36 52 28 48 24 46 C 18 44 14 46 10 40 C 6 36 6 30 6 28 C 8 14 18 6 32 6 Z"
+          fill="var(--red)"
+        />
+        <circle cx={32} cy={32} r={9} fill="#fff" />
+        {sprinkles.map(([x, y, r, c], i) => (
+          <rect key={i} x={x} y={y} width={8} height={3} rx={1.5} fill={c} transform={`rotate(${r} ${x + 4} ${y + 1.5})`} />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+export function Sparkle({ size = 28, color = "var(--yellow)", m }: { size?: number; color?: string; m?: Motion }) {
+  return (
+    <div className="anim-twinkle" style={{ ...vars({ dur: 2.2, ...m }), width: size }}>
+      <svg viewBox="0 0 40 40" width="100%" aria-hidden="true" focusable="false" className="block">
+        <path d="M20 0 C 22 13 27 18 40 20 C 27 22 22 27 20 40 C 18 27 13 22 0 20 C 13 18 18 13 20 0 Z" fill={color} />
+      </svg>
+    </div>
+  );
+}
+
+/** A till receipt: the app is built on sales data. */
+export function Receipt({ size = 64, m }: { size?: number; m?: Motion }) {
+  return (
+    <div className="anim-sway" style={{ ...vars({ dur: 5, ...m }), width: size }}>
+      <svg viewBox="0 0 60 80" width="100%" aria-hidden="true" focusable="false" className="block overflow-visible">
+        <path
+          d="M6 4 H54 V72 L48 76 L42 72 L36 76 L30 72 L24 76 L18 72 L12 76 L6 72 Z"
+          fill="#fff"
+          stroke={INK}
+          strokeWidth={3}
+          strokeLinejoin="round"
+        />
+        <g stroke={INK} strokeWidth={3} strokeLinecap="round">
+          <path d="M14 18 H38" />
+          <path d="M14 30 H46" />
+          <path d="M14 42 H32" />
+        </g>
+        <path d="M14 56 H46" stroke="var(--green)" strokeWidth={4} strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+}
+
+/** A tiny bar chart: the forecast. */
+export function Bars({ size = 70, m }: { size?: number; m?: Motion }) {
+  return (
+    <div className="anim-bob" style={{ ...vars({ dur: 3.6, ...m }), width: size }}>
+      <svg viewBox="0 0 70 60" width="100%" aria-hidden="true" focusable="false" className="block">
+        <rect x={2} y={2} width={66} height={56} rx={14} fill="#fff" stroke={INK} strokeWidth={3} />
+        <rect x={14} y={30} width={9} height={18} rx={3} fill="var(--yellow)" />
+        <rect x={30} y={18} width={9} height={30} rx={3} fill="var(--blue)" />
+        <rect x={46} y={24} width={9} height={24} rx={3} fill="var(--green)" />
+      </svg>
+    </div>
+  );
 }
