@@ -130,7 +130,8 @@ def matched_service(front: dict[str, list[dict[str, float]]], fill: float) -> di
 def summarize(rp: Replay) -> dict:
     sims = run_policies(rp)
     m = _metrics_all(rp, sims, DEFAULT_COST_RATIO)
-    weeks = rp.rows["date"].nunique() / 7 * (7 / 6.2)  # open ~6.2 days a week
+    dates = rp.rows["date"]
+    weeks = ((dates.max() - dates.min()).days + 1) / 7  # calendar weeks covered by the test period
     h, p = m["habit"], m["proof_replan"]
     stock = rp.rows
     front = frontier(rp)

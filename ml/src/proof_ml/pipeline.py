@@ -28,14 +28,14 @@ from proof_ml.data import (
     load_transactions,
     product_prices,
 )
-from proof_ml.features import build_frame
+from proof_ml.features import PORTABLE_FEATURES, build_frame
 from proof_ml.forecast import DemandForecaster
 from proof_ml.products import NOT_BAKED, weight_kg
 
 TEST_START = pd.Timestamp("2022-04-01")
 ARTIFACTS = Path(__file__).resolve().parents[2] / "artifacts"
 CACHE = ARTIFACTS / "replay.pkl"
-CACHE_VERSION = 4
+CACHE_VERSION = 5
 
 
 @dataclass
@@ -50,6 +50,7 @@ class Replay:
     share: np.ndarray  # (n, 14) typical cumulative share by end of each hour (train-only curve)
     products: list[str]
     model: DemandForecaster
+    portable: DemandForecaster  # for uploads from other bakeries
     version: int = CACHE_VERSION
 
 
@@ -92,6 +93,7 @@ def build() -> Replay:
     train = frame[frame["date"] < TEST_START]
     model = DemandForecaster().fit(train)
     naive = DemandForecaster().fit(frame_naive[frame_naive["date"] < TEST_START])
+    portable = DemandForecaster(features=PORTABLE_FEATURES).fit(frame)
 
     test = frame[frame["date"] >= TEST_START].reset_index(drop=True)
     extra = demand[["date", "article", "qty", "stockout", "last_hour", "close_hour", "short"]].copy()
@@ -118,7 +120,8 @@ def build() -> Replay:
             "habit_base", "scale", "dow"]
     return Replay(rows=rows[keep].copy(), levels=model.quantiles, q_preds=model.predict_quantiles(test),
                   q_naive=q_naive, point=model.predict_point(test), hourly=hourly_demand,
-                  hourly_sold=hourly_sold, share=share, products=products, model=model)
+                  hourly_sold=hourly_sold, share=share, products=products, model=model,
+                  portable=portable)
 
 
 def load(rebuild: bool = False) -> Replay:

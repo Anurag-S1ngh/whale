@@ -1,6 +1,6 @@
 """HTTP API for the Proof web app.
 
-Run: uv run uvicorn proof_ml.api:app --reload --port 8000
+Run: uv run uvicorn proof_ml.api:app --reload --port 8790
 """
 
 from __future__ import annotations
@@ -148,6 +148,6 @@ async def upload(file: Annotated[UploadFile, File()], cost_ratio: float = Query(
     if len(raw) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "File too large (max 20 MB).")
     try:
-        return plan_from_upload(raw, replay().model, cost_ratio, waste_penalty)
+        return plan_from_upload(raw, replay().portable, cost_ratio, waste_penalty)
     except UploadError as e:
         raise HTTPException(400, str(e)) from e

@@ -62,9 +62,9 @@ def parse_csv(raw: bytes) -> pd.DataFrame:
     })
     dates = df[picked["date"]].astype(str)
     if "time" in picked:
-        out["ts"] = pd.to_datetime(dates + " " + df[picked["time"]].astype(str), errors="coerce")
+        out["ts"] = pd.to_datetime(dates + " " + df[picked["time"]].astype(str), errors="coerce", format="mixed")
     else:
-        out["ts"] = pd.to_datetime(dates, errors="coerce")
+        out["ts"] = pd.to_datetime(dates, errors="coerce", format="mixed")
     out["price"] = _parse_price(df[picked["price"]]) if "price" in picked else np.nan
     out = out.dropna(subset=["ts", "qty"])
     out = out[out["qty"] > 0]

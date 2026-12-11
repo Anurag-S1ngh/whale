@@ -25,6 +25,17 @@ FEATURES = [
     "log_scale",
 ]
 
+# For other bakeries: no product identity, no calendar or French holidays (they encode this one
+# town's tourist seasons), only the shop's own recent pattern.
+PORTABLE_FEATURES = [
+    "dow",
+    "closed_yesterday",
+    *[f"lag_{k}_r" for k in LAGS],
+    "dow4_r",
+    "roll7_r",
+    "log_scale",
+]
+
 
 def build_frame(demand: pd.DataFrame, value_col: str = "demand") -> pd.DataFrame:
     """One row per (open date, article) with features, `scale`, and `target` (= value / scale)."""

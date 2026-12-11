@@ -14,16 +14,18 @@ PARAMS = {"n_estimators": 400, "learning_rate": 0.03, "num_leaves": 31, "min_chi
 
 
 class DemandForecaster:
-    def __init__(self, quantiles: np.ndarray = QUANTILES) -> None:
+    def __init__(self, quantiles: np.ndarray = QUANTILES, features: list[str] | None = None) -> None:
         self.quantiles = quantiles
+        self.features = list(features or FEATURES)
         self.q_models: list[lgb.LGBMRegressor] = []
         self.point_model: lgb.LGBMRegressor | None = None
         self.categories: pd.Index | None = None
 
     def _X(self, frame: pd.DataFrame) -> pd.DataFrame:
-        X = frame[FEATURES].copy()
-        # Products the model never saw become NaN; the scale-free features still carry the forecast.
-        X["article"] = pd.Categorical(X["article"].astype(str), categories=self.categories)
+        X = frame[self.features].copy()
+        if "article" in X:
+            # Products the model never saw become NaN; the scale-free features still carry the forecast.
+            X["article"] = pd.Categorical(X["article"].astype(str), categories=self.categories)
         return X
 
     def fit(self, frame: pd.DataFrame) -> DemandForecaster:

@@ -4,7 +4,7 @@
     "2022-09-30"
   ],
   "open_days": 180,
-  "weeks": 29.0,
+  "weeks": 26.1,
   "products": [
     "BAGUETTE",
     "BANETTE",
@@ -113,10 +113,10 @@
   },
   "headline": {
     "waste_cut_pct": 0.4896801723545803,
-    "waste_kg_per_week": 113.67269854022427,
-    "waste_units_per_week": 571.6688769124188,
-    "co2_kg_per_week": 147.77450810229155,
-    "profit_gain_eur_per_week": 458.81355498837945,
+    "waste_kg_per_week": 126.23620673425222,
+    "waste_units_per_week": 634.8517406219352,
+    "co2_kg_per_week": 164.1070687545279,
+    "profit_gain_eur_per_week": 509.52324985488997,
     "fill_rate_habit": 0.8503373643515079,
     "fill_rate_proof": 0.905272423075551
   },
