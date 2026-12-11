@@ -103,9 +103,9 @@ cd web && pnpm lint && pnpm typecheck && pnpm build
 
 - **Web:** any Next.js host. Set `NEXT_PUBLIC_API_URL` to the API's public URL **before** building (it's baked in).
   See `web/.env.example`.
-- **API:** `docker build -f ml/Dockerfile -t whale-api .` from the repo root. The image downloads the data and
-  trains the models at build time (~2–3 min), then serves on port 8790. Set `WHALE_CORS_ORIGINS` to the web app's
-  origin.
+- **API:** `docker build -t whale-api ml` (the `ml/` folder is self-contained). The image downloads the data and
+  trains the models at build time (~2–3 min), then serves on `$PORT` (default 8790) using about 200 MB of memory.
+  Set `WHALE_CORS_ORIGINS` to the web app's origin. CI builds and smoke-tests this image on every push.
 
 ## Data
 

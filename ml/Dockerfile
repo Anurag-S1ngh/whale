@@ -1,21 +1,23 @@
-# Whale API. Build from the repo root:
-#   docker build -f ml/Dockerfile -t whale-api .
+# Whale API. Self-contained: build from the ml/ directory.
+#   docker build -t whale-api ml
 #   docker run -p 8790:8790 -e WHALE_CORS_ORIGINS=https://your-web-app whale-api
 # The dataset is downloaded and the models are trained at build time (~2-3 min).
+# The server listens on $PORT if the host sets it, otherwise 8790.
 FROM python:3.12-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends curl libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
-WORKDIR /app
-COPY scripts/get_data.sh scripts/get_data.sh
-RUN bash scripts/get_data.sh
-
-COPY ml/pyproject.toml ml/uv.lock ml/.python-version ml/
-RUN cd ml && uv sync --frozen --no-dev --no-install-project
-COPY ml/src ml/src
-RUN cd ml && uv sync --frozen --no-dev && uv run --no-dev python -m whale_ml.backtest --rebuild
-
+# Layout mirrors the repo (/app/ml, /app/data/raw) because the code finds the data relative to itself.
 WORKDIR /app/ml
+RUN mkdir -p /app/data/raw && curl -sSfL -o /app/data/raw/bakery_sales.csv \
+    "https://raw.githubusercontent.com/ibaburbek/bakery_sales_pbi/main/Bakery%20sales.csv"
+
+COPY pyproject.toml uv.lock .python-version ./
+RUN uv sync --frozen --no-dev --no-install-project
+COPY src ./src
+RUN uv sync --frozen --no-dev && uv run --no-dev python -m whale_ml.backtest --rebuild
+
+ENV PORT=8790
 EXPOSE 8790
-CMD ["uv", "run", "--no-dev", "uvicorn", "whale_ml.api:app", "--host", "0.0.0.0", "--port", "8790"]
+CMD ["sh", "-c", "uv run --no-dev uvicorn whale_ml.api:app --host 0.0.0.0 --port ${PORT}"]
